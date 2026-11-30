@@ -420,6 +420,5 @@
 				}
 			}
 		}
-		// console.log(prevStack, currentStack);
 	}
 })(jQuery);

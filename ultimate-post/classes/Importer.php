@@ -618,16 +618,13 @@ class Importer {
 					continue;
 				}
 				$this->starter_require_post_permission( $post_type );
-				// wp_insert_post() unslashes its data, so the backslash is added twice here. Without it the stored
-				// block comment holds a bare " or --, the attribute JSON no longer parses, and the saved attributes are lost.
-				$p_content = str_replace( array( 'u0022', 'u002d' ), array( '\u0022', '\u002d' ), (string) $val->content );
-				$p_content = str_replace( array( 'u003c', 'u003e', 'currentPostId' ), array( '<', '>', 'current_PostId' ), $p_content );
+				$p_content = str_replace( 'currentPostId', 'current_PostId', (string) $val->content );
 				$post_id   = wp_insert_post(
 					array(
 						'post_title'   => $title,
 						'post_type'    => $post_type,
 						'post_status'  => 'draft', // Published in the switch, so visitors see nothing before it.
-						'post_content' => $p_content,
+						'post_content' => wp_slash( $p_content ), // wp_insert_post() unslashes; slashing keeps every backslash of the block JSON.
 					)
 				);
 				if ( ! $post_id || is_wp_error( $post_id ) ) {
@@ -672,7 +669,7 @@ class Importer {
 				}
 				if ( isset( $val->meta ) && is_array( $val->meta ) ) {
 					foreach ( $val->meta as $k => $v ) {
-						update_post_meta( $post_id, $k, str_replace( array( 'u0022', 'u002d' ), array( '\u0022', '\u002d' ), $v ) );
+						update_post_meta( $post_id, $k, wp_slash( $v ) ); // update_post_meta() unslashes, so slash first.
 					}
 				}
 				$css_saved = $this->save_post_block_css( $post_id );
@@ -827,7 +824,7 @@ class Importer {
 						$this->starter_require_post_permission( 'wp_navigation' );
 						$new_navID   = wp_insert_post(
 							array(
-								'post_content' => $menu_blocks,
+								'post_content' => wp_slash( $menu_blocks ),
 								'post_title'   => $menu_exists->name,
 								'post_name'    => $menu_exists->slug,
 								'post_status'  => 'publish',
@@ -849,7 +846,7 @@ class Importer {
 					$updated = wp_update_post(
 						array(
 							'ID'           => $builder_id,
-							'post_content' => str_replace( array( 'u0022', 'u002d' ), array( '\u0022', '\u002d' ), $builder_post_content ),
+							'post_content' => wp_slash( $builder_post_content ),
 						),
 						true
 					);
@@ -943,7 +940,7 @@ class Importer {
 						$updated              = wp_update_post(
 							array(
 								'ID'           => $id,
-								'post_content' => str_replace( array( 'u0022', 'u002d' ), array( '\u0022', '\u002d' ), $current_post_content ),
+								'post_content' => wp_slash( $current_post_content ),
 							),
 							true
 						);
@@ -1681,7 +1678,7 @@ class Importer {
 						'post_title'   => $post->post_title,
 						'post_type'    => 'post',
 						'post_status'  => 'publish',
-						'post_content' => str_replace( 'u002d', '\u002d', $post->post_content ),
+						'post_content' => wp_slash( $post->post_content ),
 					)
 				);
 				$image_id = $this->upload_post_cat_media( $img_src, $post_id, $post->post_title );

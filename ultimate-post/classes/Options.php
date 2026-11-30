@@ -71,7 +71,7 @@ class Options {
 	 */
 	public function plugin_action_links_callback( $links ) {
 		$setting_link = array(
-			'ultp_options' => '<a href="' . esc_url( admin_url( 'admin.php?page=ultp-settings#startersites' ) ) . '">' . esc_html__( 'Starter Sites', 'ultimate-post' ) . '</a>',
+			'ultp_options' => '<a href="' . esc_url( admin_url( 'admin.php?page=ultp-settings#home' ) ) . '">' . esc_html__( 'Dashboard', 'ultimate-post' ) . '</a>',
 		);
 
 		// The "Upgrade to Pro" link is added after this by
@@ -101,8 +101,8 @@ class Options {
 
 		add_submenu_page(
 			'ultp-settings',
-			__( 'PostX Dashboard', 'ultimate-post' ),
-			__( 'Getting Started', 'ultimate-post' ),
+			__( 'Dashboard', 'ultimate-post' ),
+			__( 'Dashboard', 'ultimate-post' ),
 			$menupage_cap,
 			'ultp-settings'
 		);
@@ -112,7 +112,7 @@ class Options {
 			'builder'         => esc_html__( 'Site Builder', 'ultimate-post' ),
 			'saved-templates' => esc_html__( 'Saved Templates', 'ultimate-post' ),
 			'custom-font'     => esc_html__( 'Custom Font', 'ultimate-post' ),
-			'addons'          => esc_html__( 'Add-ons', 'ultimate-post' ),
+			'addons'          => esc_html__( 'Addons', 'ultimate-post' ),
 			'blocks'          => esc_html__( 'Blocks', 'ultimate-post' ),
 			'settings'        => esc_html__( 'Settings', 'ultimate-post' ),
 		);

@@ -79,4 +79,40 @@ class Compatibility {
 	public function ultp_revisionary_copy_postmeta_callback( $from_post, $to_post_id, $args ) {
 		return Styles::regenerate_block_css( $to_post_id );
 	}
+
+	/**
+	 * Post types that are not publicly viewable but whose published posts are rendered into public pages.
+	 *
+	 * PostX blocks stored in one of these draw their CSS and answer their AJAX requests (paging, filters)
+	 * for visitors. A post type that is publicly viewable needs no entry. When a theme or plugin keeps PostX
+	 * blocks in a non-public post type and visitors see no styles, add its name to the list below.
+	 *
+	 * @since v.5.1.9
+	 *
+	 * @return string[] Post type names.
+	 */
+	public static function rendered_post_types() {
+		$types = array(
+			// PostX and WordPress core.
+			'ultp_builder',
+			'ultp_templates',
+			'wp_template',
+			'wp_template_part',
+			'wp_block',
+			// Themes and plugins.
+			'blog_parts',
+		);
+
+		/**
+		 * Filter `ultp_ajax_source_post_types`: post types that are not publicly viewable
+		 * but whose published posts are rendered into public pages, such as a theme
+		 * builder's layout type. Visitors get the block styles of these posts and may page
+		 * and filter PostX blocks stored in them.
+		 *
+		 * @param array $types Post type names.
+		 */
+		$types = (array) apply_filters( 'ultp_ajax_source_post_types', $types );
+
+		return array_values( array_unique( array_filter( $types, 'is_string' ) ) );
+	}
 }

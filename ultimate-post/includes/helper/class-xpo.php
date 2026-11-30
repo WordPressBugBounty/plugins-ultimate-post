@@ -309,7 +309,7 @@ class Xpo {
 		);
 
 		// Step 1: Get parameters
-		$base_url      = $params['url'] ?? 'https://www.wpxpo.com/postx/';
+		$base_url      = $params['url'] ?? 'https://www.wpxpo.com/product/postx/';
 		$utm_key       = $params['utmKey'] ?? null;
 		$affiliate     = $params['affiliate'] ?? apply_filters( 'ultp_affiliate_id', '' );
 		$hash          = $params['hash'] ?? 'pricing';

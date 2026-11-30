@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.1.8
+Stable tag: 5.1.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,21 +13,21 @@ Design professional news and magazine sites with post grid, slider, list layouts
 == Description ==
 
 🥇 A Post Grid plugin for WordPress blogs, news, and magazine websites
-📄 Display your blog posts, pages, and custom post types with **Post Grids, Post Lists, Post Sliders, Post Carousels, Post Modules, and more**.
+📄 Display posts, pages, or a public custom post type with **Post Grids, Post Lists, Post Sliders, Post Carousels, Post Modules, and more**.
 💕 Built by **WPXPO**, used by thousands of websites
 📞 Dedicated support team ready to help
 
-😲 [**View Demo**](https://trypostx.wpxpo.com/) | 🔥 [**PostX Pro**](https://www.wpxpo.com/product/postx/) | 📃 [**Starter Templates**](https://www.wpxpo.com/product/postx/templates/) | 📦 [**All Blocks**](https://www.wpxpo.com/product/postx/features/blocks/)
+🔥 [**PostX Pro**](https://www.wpxpo.com/product/postx/) | 📃 [**Starter Templates**](https://www.wpxpo.com/product/postx/templates/)
 
 PostX is a post grid plugin for WordPress that helps you build news, magazine, and blog layouts in the block editor. Display posts in customizable grids and lists, start with free templates and patterns, or choose PostX Pro for additional designs and advanced features.
- 
+
 ## Watch PostX in Action ##
 
 [youtube https://www.youtube.com/watch?v=FYgSe7kgb6M]
 
 ## Free Blocks and Features in PostX ##
 
-The free version includes 35 Gutenberg blocks, 24+ patterns, 30+ templates, and 5 starter sites. These provide a starting point for designing your blog within the WordPress editor.
+The free version includes post blocks for Gutenberg and a selection of free patterns, page templates, and starter sites. In a post block, you can select one public post type at a time.
 
 ✅ **Post Grid:** Choose from seven post grid blocks to display articles in grid-based sections.
 
@@ -43,13 +43,9 @@ The free version includes 35 Gutenberg blocks, 24+ patterns, 30+ templates, and 
 
 ✅ **Pagination:** Add Load More, numeric, or next/previous navigation to post blocks.
 
-✅ **Menu:** Build navigation menus with the Menu block.
-
 ✅ **Taxonomy, Dark/Light and YouTube Gallery:** List categories and tags, add a dark mode switch, and show videos from a YouTube channel or playlist.
 
 ✅ **Row and Wrapper:** Structure page sections and group related blocks.
-
-✅ **Heading and Image:** Add section titles and images to your layouts.
 
 ✅ **List and Button Group:** Present lists and add buttons that guide readers to another page.
 
@@ -59,13 +55,9 @@ The free version includes 35 Gutenberg blocks, 24+ patterns, 30+ templates, and 
 
 ✅ **Tabs:** Organize content into separate tabs.
 
-✅ **Star Rating:** Display a rating alongside your content.
-
-✅ **Social Icons:** Add links to your social profiles.
-
 ✅ **Table of Contents:** Help readers jump to headings within longer posts.
 
-✅ **Dynamic Site Builder:** Create custom home, single-post, archive, category, tag, author, search, date and 404 templates, plus headers and footers with display conditions.
+✅ **Dynamic Site Builder:** Create custom designs for home, single-post, archive, category, tag, author, search, and other pages.
 
 ✅ **Dynamic Content:** Insert post data such as excerpts, dates, and author names into PostX blocks.
 
@@ -75,60 +67,25 @@ The free version includes 35 Gutenberg blocks, 24+ patterns, 30+ templates, and 
 
 ✅ **Page Builder Integrations:** Reuse designs through Saved Templates with Elementor, Divi, WPBakery, Oxygen, Bricks Builder, and Beaver Builder.
 
-✅ **Free Starter Sites:** Import an available free starter site and customize its content and design.
 
-✅ **Free Templates and Patterns:** Insert available free page templates and section designs into your layouts.
+## More Advanced Features in PostX Pro ##
+PostX Pro adds **180+ premium patterns and 36+ premium starter sites**, along with additional page templates and block layouts. More features are listed below:
 
-## Pro Blocks and Design Library in PostX ##
+⭐ **Premium Post Layouts:** Add designs for grids, lists, sliders, and modules, including video popups and image flip effects.
 
-PostX Pro is a separate plugin that adds designs and blocks on top of the free plugin, including 189+ Pro patterns and 36 ready-to-import starter sites.
+⭐ **Mega Menu:** Add navigation panels with custom layouts and content to the Menu block.
 
-⭐ **Premium Post Designs:** 44+ grid, 46+ list and 17+ slider designs in the pattern library.
+⭐ **Advanced Query:** Combine post types and taxonomies, use Quick Query presets, and exclude selected authors or categories.
 
-⭐ **Extra Block Layouts:** Additional layouts for the post grid, list, module, slider, taxonomy and dark/light blocks.
+⭐ **Advanced Filters and Pagination:** Add search, custom taxonomy, and sorting filters, plus more pagination options and infinite scroll.
 
-⭐ **Premium Starter Sites:** Import complete designs for news, magazine, travel, food, and other content websites.
+⭐ **Dynamic Content Integrations:** Display fields from ACF, Meta Box, and Pods in PostX layouts.
 
-⭐ **Premium Templates and Patterns:** Build sections with Pro patterns and additional page templates.
+⭐ **Front End Post Submission:** Let writers submit posts without entering the WordPress dashboard.
 
-## Additional Features in PostX Pro ##
-
-PostX Pro adds these features alongside the free blocks and builder.
-
-⭐ **Mega Menu:** Add mega menu panels with custom layouts and content to the Menu block.
-
-⭐ **News Ticker Types:** Add Marquee and Typewriter tickers and a sticky ticker position.
-
-⭐ **Quick Query:** Use presets such as Trending Today, Weekly Popular Posts, Top of the Month, and Most Comments.
-
-⭐ **More Filters:** Add search, advanced sort and custom taxonomy filters to the Advanced Filter block.
-
-⭐ **Infinite Scroll:** Load additional posts as visitors scroll through supported post blocks.
-
-⭐ **Unique Content Groups:** Prevent the same posts from appearing across multiple blocks.
-
-⭐ **Dynamic Content Integrations:** Display field data from ACF, Meta Box, and Pods with Pro support.
-
-⭐ **Front End Post Submission:** Let writers submit posts from the front end without using the WordPress dashboard.
-
-⭐ **Reading Progress Bar:** Display a visual indicator of how far readers have scrolled.
-
-⭐ **Taxonomy Image and Color:** Assign images and colors to categories, tags, and custom taxonomies.
-
-⭐ **SEO Plugin Integrations:** Display meta descriptions from supported plugins, including Yoast, Rank Math, All-in-One SEO, SEOPress, and Squirrly.
+⭐ **Reading Progress Bar:** Show readers how far they have scrolled through a post.
 
 Explore [**PostX Pro**](https://www.wpxpo.com/product/postx/) for the additional designs and features.
-
-## Why Use PostX for Your Blog? ##
-
-**Build Where You Already Write**: Build layouts in the WordPress editor.
-
-**Give Each Section a Clear Purpose**: Organize stories into grids, lists, and topic sections.
-
-**Start with a Premade Design**: Customize free designs or choose premium designs with Pro.
-
-**Customize Your Post Displays**: Adjust block settings and preview responsive layouts.
-
 
 ## Learn How to Build a News Website with PostX ##
 
@@ -140,40 +97,13 @@ Check out what Paul C (WPTuts) had to say about PostX.
 [youtube https://www.youtube.com/watch?v=fh72g1wPVa0]
 Check out the video of Jack Cao and learn how to create a News Magazine Website for free.
 [youtube https://www.youtube.com/watch?v=X4vKrjcSpI8]
-Check out how Alyssa creates a complete news website in minutes using PostX. 
+Check out how Alyssa creates a complete news website in minutes using PostX.
 [youtube https://www.youtube.com/watch?v=s9w8Mt34_AQ]
 
 == Translations  ==
 
-PostX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin. 
+PostX plugin is compatible with WPML Plugin and also it works perfectly with loco translate plugin.
 You can Translate PostX on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ultimate-post/).
-
-== Liked PostX? ==
-
-- Join our [Facebook Group](https://www.facebook.com/groups/gutenbergpostx).
-- Learn from our tutorials on [YouTube Channel](https://www.youtube.com/channel/UC9I7kzTtG31YlWdG3iL42Jg).
-
-## More Plugins by WPXPO ##
-
-Explore other WPXPO plugins for your website or WooCommerce store.
-
-
-
-➕ **WowAddons:** Add product options and custom fields to WooCommerce products.
-
-🎯 [**WowRecommend:**](https://www.wpxpo.com/product/wowrecommend/) Create WooCommerce product recommendations with flexible filters, sorting, and AI-assisted rule creation.
-
-🧲 **WowOptin:** Create popups and opt-in forms.
-
-💸 **WowRevenue:** Create WooCommerce discount campaigns and product offers.
-
-📦 [**WholesaleX:**](https://wordpress.org/plugins/wholesalex/) Manage wholesale pricing and B2B selling in WooCommerce.
-
-📄 [**WowInvoice:**](https://wordpress.org/plugins/wow-pdf-invoices-packing-slips/) Create PDF invoices and packing slips for WooCommerce orders.
-
-🚚 [**WowShipping:**](https://wordpress.org/plugins/wow-table-rate-shipping/) Set up table rate shipping rules for WooCommerce.
-
-💝 [**WowStore:**](https://wordpress.org/plugins/product-blocks/) Build and customize WooCommerce store pages.
 
 == Author ==
 
@@ -189,73 +119,27 @@ The public development repository is available below. It can contain changes bey
 
 https://bitbucket.org/wpstabon/ultimate-post/src/dev/
 
-== Cookies and post view counts ==
-
-By default, PostX counts views on single-post pages and sets a first-party cookie named `ultp_view_<post_id>` for each viewed post. The cookie stores the value `1` and expires after 24 hours. The post ID is part of its name; it contains no visitor name or email address. While that cookie is present, repeat visits from the same browser do not increase that post's counter. View totals are stored in post metadata in your WordPress database.
-
-To stop PostX from setting new view-count cookies and updating these counters, open PostX > Settings > General Settings, enable "Disable Post View Cookies", and click "Save Settings". Existing cookies are not deleted by this setting; they expire after their original 24-hour lifetime or can be cleared in the browser.
-
-When a visitor clicks the Dark/Light toggle, PostX sets a first-party preference cookie named `ultplocalDLMode` to `ultpdark` or `ultplight`. It remembers that choice for 60 days and contains no visitor name or email address. The browser uses the current hostname and the current page's default directory path because PostX does not specify a Domain or Path attribute. This preference cookie is separate from post view counting and is not affected by "Disable Post View Cookies". Changing the preference refreshes its 60-day lifetime; visitors can remove it through their browser's cookie controls.
-
 == Privacy ==
 
-PostX sets two first-party cookies, described under "Cookies and post view counts" above. It also contacts the external services listed below. Each entry under External services says when a request is made, what is sent, and links the service's terms and privacy policy.
+PostX stores view totals in WordPress. The browser's local storage keeps editor preferences, dashboard notice state, and data loaded from your own site. The Post Comments block uses WordPress's comment form and its optional comment cookies.
 
-* PostX template service (WPXPO): starter sites, patterns, designs and premade templates, only when you open Starter Sites, Site Builder, the editor's "Template Kits" / "Builder Library" button or a block's "Ready-made Design" button, or import an item. Never on activation or on the dashboard Home screen.
-* WordPress.org: when you import a starter site with "Install required plugins" selected.
-* Google Fonts: only after you turn on "Enable Remote Google Fonts" in PostX settings. It is off by default.
-* YouTube: help videos when you press play, YouTube Gallery blocks, and oEmbed data for featured videos.
-* Vimeo: video popup playback and oEmbed data for featured videos.
-
-Social share buttons open the sharing site only when a visitor clicks one. Nothing is sent before the click.
+* `ultp_view_<post_id>`: default on individual posts; stores `1` for 24 hours to avoid recounting a browser. Saving **Disable Post View Cookies** (PostX > Settings > General Settings) stops new cookies and counts; existing cookies expire.
+* `ultplocalDLMode`: saves a visitor's dark/light choice for 60 days after using the toggle, separately from view counting. Both cookies are first-party and contain no name or email.
 
 == External services ==
 
-**Activation and the PostX dashboard Home screen do not automatically request the WPXPO template catalogue or its remote preview images.** Template-screen requests, opt-in Google Fonts, configured YouTube and Vimeo media, and remote media retained in imported content are described below.
+Activation and the PostX dashboard Home screen do not automatically fetch the WPXPO template catalogue or preview images. Browser requests may reveal a visitor’s IP, browser details, referrer, or cookies. Server requests reveal the server IP and may include the site URL and WordPress version.
 
-PostX connects to the services below. Each entry says when, what is sent, and links the service's terms and privacy policy.
+* **[WPXPO template library](https://postxkit.wpxpo.com/).** Opening Starter Sites, Site Builder, or an editor library fetches uncached catalogues and may load preview images before import. Previews and imports may load a live demo and send the selected item ID, request type, PostX version, and starter-site URL. Applicable requests include a saved licence key when Pro is active; the Free editor licence field is empty. Imported content may still load media from its original host. [Privacy](https://www.wpxpo.com/policy/privacy/)
 
-= PostX template service (WPXPO) =
+* **WordPress.org.** Importing a starter site with “Install required plugins” selected sends the listed plugin slugs to WordPress.org to download missing plugins. [Privacy](https://wordpress.org/about/privacy/)
 
-Starter sites, patterns, designs and premade builder templates are loaded from `postxkit.wpxpo.com`, a WPXPO service. The library is large and updated regularly, so it is hosted on this service and loaded when you open these screens; they have nothing to show without it. PostX contacts it **only when you open one of these screens yourself**:
+* **Google Fonts.** Remote fonts are off by default. Enabling them lets pages, the editor, and previews request selected font families and variants from Google. [Privacy](https://policies.google.com/privacy) | [Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)
 
-* PostX > Starter Sites in the dashboard.
-* PostX > Site Builder in the dashboard.
-* The "Template Kits" button (or "Builder Library" on builder templates) in the block editor toolbar.
-* A post block's "Ready-made Design" button in the block editor.
+* **YouTube.** Help-video players load on click. Gallery previews and published galleries may load video data, thumbnails, and players before playback, sending the API key, channel, playlist or handle, and request options. Editor players also send the site origin. Featured videos may send their URL and dimensions from your server for embed details before playback. [Privacy](https://policies.google.com/privacy)
 
-It is also contacted when you preview or import an item from those screens. It is not contacted on activation, on the dashboard Home screen, on other dashboard tabs, in the background, or on your site's front end. Lists are cached locally; a missing or empty list is fetched when you open one of the screens above, and a starter-site cache at least two days old is refreshed when you open one of them.
+* **Vimeo.** Popup players load on click. Rendering a featured video may first send its URL and dimensions from your server for embed details. [Privacy](https://vimeo.com/privacy)
 
-The starter-site list and the premade design list come from two different addresses. Your server requests each one separately and saves the answer in `wp-content/uploads/ultp/`:
-
-* `https://postxkit.wpxpo.com/wp-json/importer/site_lists` returns the starter-site list. The request sends the PostX version.
-* `https://postxkit.wpxpo.com/wp-json/restapi/v2/design` returns the premade design list. The request sends no PostX data.
-
-Previewing or importing a single item uses further requests to the same host: `https://postxkit.wpxpo.com/wp-json/restapi/v2/single-template` and `https://postxkit.wpxpo.com/wp-json/restapi/v2/single-design` from your browser, and `https://postxkit.wpxpo.com/<starter-site>/wp-json/importer/single` and `.../importer/site_all_posts` from your server. PostX sends these requests only to the `postxkit.wpxpo.com` host, over HTTPS.
-
-The data sent depends on the request: starter-site list and content requests include the PostX version; individual template and design requests include the selected item ID; import requests can also include a request type. The selected starter site is identified by its service URL. When PostX Pro is active, applicable import and editor requests may also include its stored licence key. The editor licence field is otherwise empty. The design-list request has no PostX request body. PHP requests also use WordPress's default HTTP User-Agent, which includes the WordPress version and site URL; the service receives the server's IP address and normal request headers.
-
-Your browser requests preview images only on the screens listed above, as those images render, before an import is selected. Clicking a starter site to preview it loads that site's live demo in a frame from `postxkit.wpxpo.com`. Direct browser requests expose the browser's IP address and standard HTTP request information, which may include the referring page. Imported content can retain remote image or media URLs; viewing that content can continue to contact the corresponding host after import. Starter-site imports can also install plugins from WordPress.org (see below). [Terms](https://www.wpxpo.com/terms-and-conditions/) | [Privacy Policy](https://www.wpxpo.com/policy/privacy/)
-
-= WordPress.org (plugin installs) =
-
-When you import a starter site with "Install required plugins" ticked (the plugins are listed first), PostX downloads those plugins from WordPress.org through WordPress's own installer and activates them. PostX identifies each required plugin by its slug and uses WordPress's standard plugin-information and download requests. WordPress.org receives the server's IP address and normal WordPress HTTP headers, which can include the WordPress version and site URL. The dashboard's "Our Plugins" tab installs nothing: its Install and Activate buttons open WordPress's own plugin screens, where you choose what to do. [WordPress.org Privacy Policy](https://wordpress.org/about/privacy/)
-
-= Google Fonts =
-
-Remote Google Fonts are off by default, including on upgrades. PostX sends no request to Google until you turn on "Enable Remote Google Fonts" in PostX settings. After you turn it on, pages, the editor, and font previews that use Google Fonts may request stylesheets from `fonts.googleapis.com` and font files from `fonts.gstatic.com`. Each of these requests sends the visitor's IP address and standard browser request information, plus the requested font family and variants. No Google account is required. Turn the setting off to stop PostX from generating or outputting these remote font requests, and clear any page or CDN caches after changing it. System fonts and fonts you upload locally remain available without this setting; PostX does not automatically download Google Fonts for local hosting. [Google Fonts Terms](https://developers.google.com/fonts/terms) | [Google Terms of Service](https://policies.google.com/terms) | [Google Privacy Policy](https://policies.google.com/privacy) | [Google Fonts privacy FAQ](https://developers.google.com/fonts/faq/privacy)
-
-= YouTube (Google) =
-
-Dashboard, setup-wizard and tutorial help videos load their YouTube player after you click play. Configured YouTube Gallery blocks behave differently: opening their editor preview or rendering them on your site can automatically request video data from `www.googleapis.com/youtube/v3/` and thumbnails from YouTube image hosts such as `img.youtube.com` and `i.ytimg.com`, before a visitor presses play. The Data API requests include the configured API key and channel or playlist ID, or the configured handle as a channel-search query, together with request/count options. Cached video lists can reduce some API requests but do not always prevent channel lookups.
-
-Gallery players can load while previewing a configured gallery, depending on its layout and playback settings; popup players load when selected. The editor's YouTube player URL explicitly includes the editor site's origin (scheme, hostname and port). Browser API, thumbnail and player requests expose the browser's IP address and standard HTTP information, which may include the referring page. A YouTube account is not required for visitors to view a configured gallery.
-
-Post blocks that show a featured YouTube video can also ask WordPress to fetch oEmbed metadata while the page is rendered, before playback, unless a cached response is available. These server requests to YouTube's oEmbed service send the configured video URL and requested dimensions; Google receives the server's IP address and WordPress's default HTTP headers, including its version and site URL. Remove the gallery/API-key configuration or featured-video URL to stop the corresponding PostX requests, and refresh cached pages where needed. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube API Services Terms](https://developers.google.com/youtube/terms/api-services-terms-of-service) | [Google Privacy Policy](https://policies.google.com/privacy)
-
-= Vimeo =
-
-When a visitor plays a Vimeo video in a post block's video popup, the player loads from `player.vimeo.com`, exposing the browser's IP address and normal HTTP request information, which may include the referring page. Post blocks that show a featured Vimeo video can also ask WordPress to fetch oEmbed metadata from `vimeo.com/api/oembed.json` while the page is rendered, before playback, unless a cached response is available. These server requests send the configured video URL and requested dimensions; Vimeo receives the server's IP address and WordPress's default HTTP headers, including its version and site URL. Remove the featured-video URL to stop the corresponding PostX requests and refresh cached pages where needed. [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
 == Installation ==
 
@@ -267,7 +151,7 @@ When a visitor plays a Vimeo video in a post block's video popup, the player loa
 
 = Automatic installation =
 
-Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser. 
+Automatic installation is the easiest option as WordPress handles the file transfers itself and you don’t even need to leave your web browser.
 
 1. Go to your WordPress Plugin installation menu (Dashboard > Plugins > Add New)
 2. In the search field type PostX and press enter.
@@ -307,7 +191,7 @@ No. The free plugin includes a selection of starter sites, templates, and patter
 
 = Do I need PostX Pro to use the free plugin? =
 
-No. Everything in the free plugin works without PostX Pro. PostX Pro is a separate plugin that adds the features and designs listed under PostX Pro above.
+No. The free plugin works on its own. PostX Pro requires the free plugin and adds the features listed above; premium imports and Pro editor controls require a valid Pro licence.
 
 = Where can I request new features? =
 
@@ -337,6 +221,14 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.1.9 – 30 November 2026 =
+* Fix: Pages build faster on block themes: the block style schema is read once per request instead of on every call
+* Fix: Blocks saved in non-public post types, such as a theme's layout parts, load their CSS for logged-out visitors
+* Fix: Block typography, colours and text keep their characters when PostX writes block content (synced patterns, template duplicates and starter site imports)
+* Fix: A category or tag filter keeps the block's Ascending order when the page has no Order filter
+* Fix: Site Builder templates keep template elements, file upload forms and output elements from other plugins' blocks
+* Fix: The add-on settings window and its multiselect dropdown no longer clip or hide options
+
 = 5.1.8 – 19 November 2026 =
 * Update: New plugin name, tags and short description in the readme and plugin header
 * Fix: The noscript fallback of lazy-loaded images is kept in rendered content

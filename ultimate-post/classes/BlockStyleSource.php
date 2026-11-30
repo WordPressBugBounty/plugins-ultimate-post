@@ -25,8 +25,7 @@ final class BlockStyleSource {
 		if ( ! $post || post_password_required( $post ) ) { return false; }
 		$cap = function( $capability ) use ( $post ) { return post_type_exists( $post->post_type ) ? current_user_can( $capability, $post->ID ) : current_user_can( 'edit_others_posts' ); };
 		if ( 'publish' !== $post->post_status ) { return $cap( 'read_post' ); }
-		$types = (array) apply_filters( 'ultp_ajax_source_post_types', array( 'ultp_builder', 'ultp_templates', 'wp_template', 'wp_template_part', 'wp_block' ) );
-		return is_post_type_viewable( $post->post_type ) || in_array( $post->post_type, $types, true ) || $cap( 'edit_post' );
+		return is_post_type_viewable( $post->post_type ) || in_array( $post->post_type, Compatibility::rendered_post_types(), true ) || $cap( 'edit_post' );
 	}
 	private static function source( $id, $context, &$state, $refs, $depth ) {
 		if ( $refs > 20 || $depth > 32 || $state['sources'] >= 50 ) { return array(); }

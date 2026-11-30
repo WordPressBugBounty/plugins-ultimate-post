@@ -12,6 +12,8 @@ final class BlockStyleValues {
 	/** @return string|\WP_Error */
 	public static function serialize( $value, array $definition ) {
 		$kind = $definition['kind'] ?? 'component';
+		// Content saved without wp_slash() lost the backslash of the JSON escape for "--", leaving var(u002du002dname). Read it as var(--name); the grammar below still applies.
+		if ( is_string( $value ) ) { $value = preg_replace( '/var\(\s*u002du002d/', 'var(--', $value ); }
 		if ( 'identifier' === $kind ) { return self::identifier( $value ); }
 		if ( 'url' === $kind ) {
 			if ( ! is_string( $value ) || strlen( $value ) > 2048 || preg_match( '~[\x00-\x1f\x7f"\'<>\\\\;{}]|/\*|\*/~', $value ) ) { return self::error(); }
@@ -55,7 +57,7 @@ final class BlockStyleValues {
 		return null;
 	}
 	/** Validate a complete style value using local control shape, including nested components. */
-	public static function control( $value, array $definition, $key = '', $depth = 0 ) {
+	public static function control( $value, array $definition, $key = '', $depth = 0, $lenient = false ) {
 		if ( $depth > 16 ) { return self::error(); }
 		$type = $definition['type'] ?? '';
 		// A string control whose default is a responsive object (lg / sm / xs, or a value with a unit) may hold one; its children are checked below.
@@ -71,12 +73,13 @@ final class BlockStyleValues {
 			if ( count( $value ) > 100 ) { return self::error(); }
 			$result = array();
 			foreach ( $value as $field => $part ) {
-				if ( ! is_int( $field ) && ! preg_match( '/^[A-Za-z0-9_-]{1,100}$/D', $field ) ) { return self::error(); }
-				if ( in_array( $field, array( 'selector', 'rules', 'wrap', 'css', 'block_css', 'cssTemplate' ), true ) ) { return self::error(); }
+				// Saved content is read leniently: one invalid part (a field name or a value) is left out and the other parts still draw.
+				if ( ! is_int( $field ) && ! preg_match( '/^[A-Za-z0-9_-]{1,100}$/D', $field ) ) { if ( $lenient ) { continue; } return self::error(); }
+				if ( in_array( $field, array( 'selector', 'rules', 'wrap', 'css', 'block_css', 'cssTemplate' ), true ) ) { if ( $lenient ) { continue; } return self::error(); }
 				$child_definition = $definition['fields'][$field] ?? array();
 				if ( isset( $definition['valueEnum'] ) && in_array( $field, array( 'lg', 'sm', 'xs' ), true ) ) { $child_definition['valueEnum'] = $definition['valueEnum']; }
-				$child = self::control( $part, $child_definition, (string) $field, $depth + 1 );
-				if ( is_wp_error( $child ) ) { return $child; }
+				$child = self::control( $part, $child_definition, (string) $field, $depth + 1, $lenient );
+				if ( is_wp_error( $child ) ) { if ( $lenient ) { continue; } return $child; }
 				$result[$field] = $child;
 			}
 			return $result;

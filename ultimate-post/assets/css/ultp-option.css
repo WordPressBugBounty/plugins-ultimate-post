@@ -370,62 +370,19 @@ z-index: 9999;
 	margin-top: 30px !important;
 }
 
-.ultp-templatekit-layout-search-container {
-	display: flex;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 20px;
-	align-items: center;
-	border-bottom: 1px solid #e1e6eb;
-	padding: 8px 40px;
-	background-color: var(--postx-white-color);
-}
-.ultp-templatekit-layout-search-container .ultp-design-search-wrapper {
-	margin-bottom: 0px;
-}
-.ultp-templatekit-search-container {
-	display: flex;
-	column-gap: 25px;
-	align-items: center;
-}
-.ultp-templatekit-search-container > span{
-	color: #575a5d;
-}
-.ultp-templatekit-search-container select {
-	max-width: 170px;
-	height: auto;
-	border: none;
-	box-shadow: none;
-	padding: 0 30px 0 0;
-	color: #091f36;
-	transition: 400ms;
-}
-.ultp-templatekit-search-container select:focus {
-	box-shadow: none;
-}
-.ultp-templatekit-search-container select:hover {
-	color: var(--postx-primary-color);
-}
-
-.ultp-templatekit-layout-container {
-	display: flex;
-	height: fit-content;
-	column-gap: 15px;
-	align-items: center;
-}
-.ultp-templatekit-layout-container > span , .ultp-predefined-patterns .ultp-popup-filter-sync-close > span {
+.ultp-predefined-patterns .ultp-popup-filter-sync-close > span {
 	line-height: 0;
 	padding: 5px;
 	border-radius: 2px;
 }
-.ultp-templatekit-layout-container span svg , .ultp-predefined-patterns .ultp-popup-filter-sync-close span svg {
+.ultp-predefined-patterns .ultp-popup-filter-sync-close span svg {
 	color: #404040;
 	cursor: pointer;
 }
-.ultp-templatekit-layout-container span.ultp-lay-active, .ultp-predefined-patterns .ultp-popup-filter-sync-close span.ultp-lay-active {
+.ultp-predefined-patterns .ultp-popup-filter-sync-close span.ultp-lay-active {
 	background: #404040;
 }
-.ultp-templatekit-layout-container span.ultp-lay-active svg, .ultp-predefined-patterns .ultp-popup-filter-sync-close span.ultp-lay-active svg {
+.ultp-predefined-patterns .ultp-popup-filter-sync-close span.ultp-lay-active svg {
 	color: #ffffff;
 }
 .ultp-popup-wrap .ultp-templatekit-wrap .ultp-premade-grid {
@@ -817,134 +774,41 @@ z-index: 9999;
 /* =========================
 			Custom font
 /* =========================*/
-#ultp-custom-font-id.postbox {
-	background: #fff;
-	border-radius: 4px;
-	border: none;
-	box-shadow: 0 1px 2px 0 rgba(8, 68, 129, 0.2);
-}
-#ultp-custom-font-id.postbox .postbox-header {
-	padding: 15px 20px;
-	border-color: #eaedf2;
-}
-#ultp-custom-font-id.postbox .inside {
-	padding: 20px 20px 30px 20px;
-}
-#ultp-custom-font-id.postbox .postbox-header h2 {
-	font-size: 16px;
-	color: #091f36;
-}
 .ultp-custom-font-copy {
 	display: none;
 }
 .ultp-custom-font {
-	margin-top: 20px;
+	margin-bottom: 16px;
+	min-inline-size: 0;
+	padding: 12px;
+	border: 1px solid #c3c4c7;
 }
-.ultp-custom-font .ultp-custom-font-heading select {
-	margin-left: 15px;
-	border-color: #eaedf2;
-}
-.ultp-custom-font .ultp-custom-font-heading {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	border-radius: 4px;
-	border: solid 1px #eaedf2;
-	background-color: #f7f9ff;
-	padding: 13px 20px;
-}
-.ultp-custom-font .ultp-custom-font-heading .font-label {
-	font-size: 14px;
-	color: #091f36;
-}
-#ultp-custom-font-id .ultp-custom-font-close, #ultp-custom-font-id .ultp-custom-font-edit {
-	color: #091f36;
-	font-size: 14px;
-	cursor: pointer;
-	padding: 7px 12px;
-	border-radius: 4px;
-	border: solid 1px rgba(3, 127, 255, 0.4);
-}
-#ultp-custom-font-id .ultp-custom-font-delete {
-	color: #091f36;
-	font-size: 14px;
-	cursor: pointer;
-	padding: 7px 12px;
-	border-radius: 4px;
-	border: solid 1px rgba(5, 97, 193, 0.3);
-	background-image: linear-gradient(to bottom, rgba(18, 74, 229, 0.2), rgba(138, 186, 217, 0.1));
-}
-#ultp-custom-font-id .ultp-font-upload {
-	font-size: 12px;
-	color: #fff;
-	cursor: pointer;
-	padding: 9px 12px;
-	border-radius: 4px;
-	background-color: #091f36;
-	line-height: normal;
-	border: none;
-	max-height: 38px;
-}
-#ultp-custom-font-id .ultp-font-upload .dashicons {
-	vertical-align: middle;
-	font-size: 14px;
-}
-.ultp-custom-font-content {
-	padding: 20px;
-}
-.ultp-font-file-list {
+.ultp-custom-font-heading {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 15px;
-	margin-bottom: 15px;
+	flex-wrap: wrap;
+	gap: 8px 12px;
 }
-.ultp-font-file-list label {
-	font-size: 14px;
-	color: #091f36;
-	min-width: 70px;
-}
-.ultp-font-file-list input {
-	padding: 10px;
-	border-radius: 4px;
-	border: solid 1px #eaedf2;
-	background: #f7f9ff;
-	width: -webkit-fill-available;
-	line-height: normal;
-	color: #575a5d;
-	max-height: 38px;
-}
-#ultp-custom-font-id .dashicons {
-	line-height: 1;
-	margin-right: 5px;
-}
-.ultp-custom-font-delete {
-	margin-left: 12px;
+.ultp-custom-font-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
 }
 .ultp-custom-font-container:not(.ultp-font-open) .ultp-custom-font-content,
-.ultp-custom-font-container:not(.ultp-font-open) .ultp-custom-font-heading select[name="weight[]"],
-.ultp-custom-font-container:not(.ultp-font-open) .ultp-custom-font-close  {
+.ultp-custom-font-container:not(.ultp-font-open) select[name="weight[]"],
+.ultp-custom-font-container:not(.ultp-font-open) .ultp-custom-font-close {
 	display: none;
 }
-.ultp-custom-font-container:is(.ultp-font-open) .ultp-custom-font-edit ,
-.ultp-custom-font-container:is(.ultp-font-open) .ultp-custom-font-weight {
+.ultp-custom-font-container.ultp-font-open .ultp-custom-font-edit,
+.ultp-custom-font-container.ultp-font-open .ultp-custom-font-weight {
 	display: none;
 }
 .ultp-custom-font-preview {
 	font-size: 20px;
-	color: #575a5d;
 }
 th:has(.ultp-custom-font-preview-th) {
 	width: 30%;
-}
-#ultp-custom-font-id .ultp-font-variation-action {
-	color: #ffffff;
-	background-image: linear-gradient(to bottom, #399aff, #016cdb);;
-	font-size: 14px;
-	line-height: normal;
-	padding: 10px 18px;
-	margin-top: 25px;
-	border: none;
 }
 /* =========================
 	Ultp Builder Video Meta
@@ -1294,62 +1158,6 @@ th:has(.ultp-custom-font-preview-th) {
 }
 
 
-/* Select Component  */
-.starter_filter_select {
-	position: relative;
-	cursor: pointer;
-}
-.starter_filter_select .starter_filter_selected {
-	display: flex;
-	gap: 6px;
-	align-items: center;
-}
-.starter_filter_select .starter_filter_selected svg {
-	height: 10px;
-	width: 12px;
-	margin-top: 2px;
-}
-.starter_filter_select .starter_filter_select_options {
-	position: absolute;
-	width: max-content;
-	box-shadow:0px 0px 5px 1px rgba(8, 68, 129, 0.2);
-	background-color: #fff;
-	top: calc( 100% + 10px );
-	border: none;
-	border-radius: 4px;
-	z-index: 9999;
-	left: 0;
-	overflow: auto;
-	padding: 10px 0;
-}
-.starter_filter_select .starter_filter_select_options::-webkit-scrollbar {
-	/* display: none; */
-}
-.starter_filter_select .starter_filter_select_options::-webkit-scrollbar {
-	background-color: transparent;
-	width: 3px;
-	border-radius: 0;
-}
-.starter_filter_select .starter_filter_select_options:hover::-webkit-scrollbar {
-	width: 3px;
-	border-radius: 0;
-	transition: 400ms;
-	height: 3px;
-}
-.starter_filter_select .starter_filter_select_options:hover::-webkit-scrollbar-thumb {
-	border-radius: 0;
-	width: 3px;
-	background-color: var(--postx-primary-color);
-}
-.starter_filter_select .starter_filter_select_option {
-	transition: all .3s;
-	margin-bottom: 0;
-	padding: 6px 20px 6px 20px;
-}
-.starter_filter_select .starter_filter_select_option:hover {
-	background-color: var(--postx-primary-color);
-	color: #fff;
-}
 /* Animation */
 @keyframes ultp-bg-fill {
 	0% {

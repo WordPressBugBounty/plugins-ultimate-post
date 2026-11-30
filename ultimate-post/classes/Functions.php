@@ -8,6 +8,9 @@
 
 namespace ULTP;
 
+use ULTP\Includes\Compatibility\Kses\Rendered_Content_Allowed_Html;
+use ULTP\Includes\Compatibility\Kses\Svg_Allowed_Html;
+use ULTP\Includes\Compatibility\Kses\Text_Allowed_Html;
 use ULTP\Includes\Helper\Xpo;
 
 defined( 'ABSPATH' ) || exit;
@@ -1400,7 +1403,7 @@ class Functions {
 	 * Svg Icon Source
 	 *
 	 * The file is read once per request and cached by icon name. The markup is filtered with wp_kses()
-	 * against svg_icon_allowed_html() before it is returned, so it is escaped where it is produced.
+	 * against Svg_Allowed_Html::icon() before it is returned, so it is escaped where it is produced.
 	 *
 	 * @since v.1.0.0
 	 * @param STRING $ultp_icons Name of the SVG icon file (without extension).
@@ -1421,95 +1424,11 @@ class Functions {
 		if ( is_string( $icon ) && preg_match( '/^[A-Za-z0-9_-]+$/', $icon ) ) {
 			$raw = $this->get_path_file_contents( ULTP_PATH . 'assets/img/iconpack/' . $icon . '.svg' );
 			if ( is_string( $raw ) ) {
-				$svg = wp_kses( $raw, $this->svg_icon_allowed_html() );
+				$svg = wp_kses( $raw, Svg_Allowed_Html::icon() );
 			}
 		}
 		if ( null !== $key ) {
 			$cache[ $key ] = $svg;
-		}
-		return $svg;
-	}
-
-	/**
-	 * Exactly the elements and attributes the files in assets/img/iconpack/ use (262 files: svg, path
-	 * and circle). Nothing else is allowed, so no script, style, href or event attribute can pass.
-	 * The JSX spellings (strokewidth, fillrule, …) are in a few shipped files; browsers ignore them,
-	 * and they are kept so the icons print as shipped.
-	 *
-	 * @since 5.1.5
-	 * @return ARRAY Tag name => allowed attributes.
-	 */
-	private function svg_icon_allowed_html() {
-		return array(
-			'svg'    => array(
-				'xmlns'   => true,
-				'viewbox' => true,
-				'fill'    => true,
-			),
-			'path'   => array(
-				'd'               => true,
-				'fill'            => true,
-				'fill-rule'       => true,
-				'fillrule'        => true,
-				'clip-rule'       => true,
-				'cliprule'        => true,
-				'stroke'          => true,
-				'stroke-width'    => true,
-				'strokewidth'     => true,
-				'stroke-linecap'  => true,
-				'strokelinecap'   => true,
-				'stroke-linejoin' => true,
-				'strokelinejoin'  => true,
-			),
-			'circle' => array(
-				'cx'              => true,
-				'cy'              => true,
-				'r'               => true,
-				'stroke'          => true,
-				'stroke-width'    => true,
-				'stroke-linecap'  => true,
-				'stroke-linejoin' => true,
-			),
-		);
-	}
-
-	/**
-	 * SVG elements and the presentation attributes inline SVG in saved block content uses. Used by
-	 * rendered_content_allowed_html(). Holds no script, style, foreignObject or on* attribute.
-	 *
-	 * @return ARRAY Tag name => allowed attributes.
-	 */
-	private function svg_allowed_html() {
-		static $svg = null;
-		if ( null !== $svg ) {
-			return $svg;
-		}
-		$svg_attributes = array_fill_keys(
-			array(
-				'xmlns', 'xmlns:xlink', 'version', 'viewbox', 'preserveaspectratio', 'width', 'height', 'x', 'y',
-				'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'fx', 'fy', 'd', 'points', 'transform',
-				'fill', 'fill-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin',
-				'stroke-miterlimit', 'stroke-dasharray',
-				// JSX spellings found in shipped iconpack files; browsers ignore them, kept so icons print as shipped.
-				'strokemiterlimit', 'strokewidth', 'strokelinecap', 'strokelinejoin', 'cliprule', 'fillrule', 'stroke-dashoffset', 'stroke-opacity',
-				'opacity', 'clip-path', 'clip-rule', 'clippathunits', 'mask', 'maskunits', 'filter', 'offset',
-				'stop-color', 'stop-opacity', 'gradientunits', 'gradienttransform', 'spreadmethod', 'patternunits',
-				'patterntransform', 'href', 'xlink:href', 'focusable', 'enable-background', 'overflow', 'display',
-				'visibility', 'color', 'vector-effect', 'font-family', 'font-size', 'font-weight', 'text-anchor',
-				'dominant-baseline', 'dx', 'dy', 'xml:space', 'data-original', 'stddeviation', 'in', 'in2',
-				'result', 'mode', 'values', 'type', 'flood-color', 'flood-opacity', 'operator',
-			),
-			true
-		);
-
-		$svg = array();
-		foreach ( array(
-			'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'defs', 'clippath',
-			'mask', 'lineargradient', 'radialgradient', 'stop', 'use', 'symbol', 'title', 'desc', 'text', 'tspan',
-			'pattern', 'filter', 'fegaussianblur', 'feoffset', 'feblend', 'fecolormatrix', 'feflood',
-			'fecomposite', 'femerge', 'femergenode',
-		) as $svg_tag ) {
-			$svg[ $svg_tag ] = $svg_attributes;
 		}
 		return $svg;
 	}
@@ -2237,195 +2156,14 @@ class Functions {
 	 * Tags and attributes allowed in rendered page content: the core "post" list, plus the form
 	 * controls, embeds, responsive-image attributes and SVG that blocks and template parts render.
 	 *
+	 * The list and its `ultp_rendered_content_allowed_html` filter live in
+	 * Includes\Compatibility\Kses\Rendered_Content_Allowed_Html.
+	 *
 	 * @since 5.1.2
 	 * @return array wp_kses() allowlist.
 	 */
 	public function rendered_content_allowed_html() {
-		static $allowed = null;
-		if ( null !== $allowed ) {
-			return $allowed;
-		}
-
-		// The core "post" list (PostX adds its SVG tags to it in Initialization::ultp_handle_allowed_html()),
-		// plus the rich-text tags PostX blocks allow in their own text attributes.
-		$allowed = wp_kses_allowed_html( 'post' );
-		foreach ( $this->ultp_allowed_html_tags() as $tag => $attributes ) {
-			$allowed[ $tag ] = array_merge( isset( $allowed[ $tag ] ) && is_array( $allowed[ $tag ] ) ? $allowed[ $tag ] : array(), $attributes );
-		}
-		foreach ( $this->ultp_allowed_block_tags() as $tag ) {
-			if ( ! isset( $allowed[ $tag ] ) ) {
-				$allowed[ $tag ] = array();
-			}
-		}
-
-		$form_common = array(
-			'name'         => true,
-			'value'        => true,
-			'disabled'     => true,
-			'required'     => true,
-			'readonly'     => true,
-			'autocomplete' => true,
-			'autofocus'    => true,
-			'form'         => true,
-		);
-		$extra       = array(
-			'form'     => array(
-				'action'     => true,
-				'method'     => true,
-				'novalidate' => true,
-			),
-			'input'    => array_merge(
-				$form_common,
-				array(
-					'type'         => true,
-					'placeholder'  => true,
-					'checked'      => true,
-					'min'          => true,
-					'max'          => true,
-					'step'         => true,
-					'minlength'    => true,
-					'maxlength'    => true,
-					'pattern'      => true,
-					'size'         => true,
-					'list'         => true,
-					'multiple'     => true,
-					'accept'       => true,
-					'inputmode'    => true,
-					'enterkeyhint' => true,
-				)
-			),
-			'select'   => array_merge(
-				$form_common,
-				array(
-					'multiple' => true,
-					'size'     => true,
-				)
-			),
-			'option'   => array(
-				'value'    => true,
-				'selected' => true,
-				'disabled' => true,
-				'label'    => true,
-			),
-			'optgroup' => array(
-				'label'    => true,
-				'disabled' => true,
-			),
-			'textarea' => array_merge(
-				$form_common,
-				array(
-					'placeholder' => true,
-					'rows'        => true,
-					'cols'        => true,
-					'maxlength'   => true,
-				)
-			),
-			'button'   => array_merge( $form_common, array( 'type' => true ) ),
-			'label'    => array( 'for' => true ),
-			'iframe'   => array(
-				'src'             => true,
-				'width'           => true,
-				'height'          => true,
-				'name'            => true,
-				'frameborder'     => true,
-				'allow'           => true,
-				'allowfullscreen' => true,
-				'loading'         => true,
-				'referrerpolicy'  => true,
-				'sandbox'         => true,
-				// The iframe of a WordPress post embed (wp_oembed_get(), [embed]).
-				'marginwidth'     => true,
-				'marginheight'    => true,
-				'scrolling'       => true,
-				'security'        => true,
-			),
-			// The Button block's "download" link option; the Social Share block's share link (`url`,
-			// read by ultp.js and passed to window.open(); its protocol is checked like an href, see
-			// ULTP_Initialization::ultp_kses_uri_attributes()); the video icon's popup options.
-			'a'        => array(
-				'download'       => true,
-				'url'            => true,
-				'enableautoplay' => true,
-			),
-			// The Social Share block's wrapper: post ID and share count, sent by ultp.js to ultp_share_count.
-			// The video icon of post blocks: popup options read by ultp.js and PostX Pro.
-			'div'      => array(
-				'postid'           => true,
-				'count'            => true,
-				'enablevideopopup' => true,
-				'enableautoplay'   => true,
-			),
-			'img'      => array(
-				'srcset'        => true,
-				'sizes'         => true,
-				'loading'       => true,
-				'decoding'      => true,
-				'fetchpriority' => true,
-				'crossorigin'   => true,
-			),
-			// Embed code only: pre_kses removes every other <script> before this list applies, and keeps one
-			// only when its src is an exact script file of a known provider (ULTP_Initialization::ultp_embed_script_sources()).
-			'script'   => array(
-				'src'            => true,
-				'async'          => true,
-				'defer'          => true,
-				'charset'        => true,
-				'type'           => true,
-				'crossorigin'    => true,
-				'referrerpolicy' => true,
-			),
-			// Canvas, such as a chart in pasted HTML. Plain attributes only.
-			'canvas'   => array(
-				'width'  => true,
-				'height' => true,
-			),
-			// The fallback an image plugin adds beside a lazy-loaded <img>. pre_kses (ULTP_Initialization::ultp_pre_kses_rendered_content())
-			// filters its body and puts the tags back, so they must pass here: without them the
-			// fallback image would be left in the page as a second, visible image.
-			'noscript' => array(),
-			'picture'  => array(),
-			'source'   => array(
-				'src'    => true,
-				'srcset' => true,
-				'sizes'  => true,
-				'media'  => true,
-				'type'   => true,
-			),
-		);
-
-		// SVG elements and the presentation attributes icons use (see svg_allowed_html()).
-		foreach ( $this->svg_allowed_html() as $svg_tag => $svg_attributes ) {
-			$extra[ $svg_tag ] = $svg_attributes;
-		}
-
-		foreach ( $extra as $tag => $attributes ) {
-			$allowed[ $tag ] = array_merge( isset( $allowed[ $tag ] ) ? $allowed[ $tag ] : array(), $attributes );
-		}
-
-		// Attributes any element may carry. wp_kses() matches only data-* by prefix, so the ARIA 1.2
-		// attributes are listed one by one.
-		$global = array_fill_keys(
-			array(
-				'id', 'class', 'style', 'title', 'role', 'lang', 'dir', 'hidden', 'tabindex', 'data-*', 'xml:lang',
-				'itemprop', 'itemscope', 'itemtype', 'itemid', 'itemref',
-				'aria-activedescendant', 'aria-atomic', 'aria-autocomplete', 'aria-braillelabel',
-				'aria-brailleroledescription', 'aria-busy', 'aria-checked', 'aria-colcount', 'aria-colindex',
-				'aria-colindextext', 'aria-colspan', 'aria-controls', 'aria-current', 'aria-describedby',
-				'aria-description', 'aria-details', 'aria-disabled', 'aria-errormessage', 'aria-expanded',
-				'aria-flowto', 'aria-haspopup', 'aria-hidden', 'aria-invalid', 'aria-keyshortcuts', 'aria-label',
-				'aria-labelledby', 'aria-level', 'aria-live', 'aria-modal', 'aria-multiline', 'aria-multiselectable',
-				'aria-orientation', 'aria-owns', 'aria-placeholder', 'aria-posinset', 'aria-pressed', 'aria-readonly',
-				'aria-relevant', 'aria-required', 'aria-roledescription', 'aria-rowcount', 'aria-rowindex',
-				'aria-rowindextext', 'aria-rowspan', 'aria-selected', 'aria-setsize', 'aria-sort', 'aria-valuemax',
-				'aria-valuemin', 'aria-valuenow', 'aria-valuetext',
-			),
-			true
-		);
-		foreach ( $allowed as $tag => $attributes ) {
-			$allowed[ $tag ] = array_merge( is_array( $attributes ) ? $attributes : array(), $global );
-		}
-
-		return $allowed;
+		return Rendered_Content_Allowed_Html::get();
 	}
 
 	/**
@@ -3291,54 +3029,27 @@ class Functions {
 	}
 
 	/**
-	 * Custom Text kses
+	 * Tags and attributes allowed in the text a block lets the user type (labels, headings, placeholders).
+	 *
+	 * The list and its `ultp_allowed_html_tags` filter live in Includes\Compatibility\Kses\Text_Allowed_Html.
 	 *
 	 * @since v.4.0.2
-	 * @param MIXED $extras .
-	 * @return ARRAY|BOOL|MIXED|STRING
+	 * @param array $extras Extra tags merged into the list (tag name => allowed attributes).
+	 * @return array wp_kses() allowlist.
 	 */
 	public function ultp_allowed_html_tags( $extras = array() ) {
-		$allowed = array(
-			'a'          => array(
-				'href'  => true,
-				'title' => true,
-			),
-			'abbr'       => array(
-				'title' => true,
-			),
-			'b'          => array(),
-			'br'         => array(),
-			'blockquote' => array(
-				'cite' => true,
-			),
-			'em'         => array(),
-			'i'          => array(),
-			'q'          => array(
-				'cite' => true,
-			),
-			'strong'     => array(
-				'class' => true,
-				'style' => true,
-			),
-			'mark'       => array(
-				'class' => true,
-				'style' => true,
-			),
-		);
-
-		return array_merge( $allowed, $extras );
+		return Text_Allowed_Html::get( $extras );
 	}
 
 	/**
-	 * Allowed Block Tags
+	 * Wrapper tags a block may be set to print. The list lives in Includes\Compatibility\Kses\Text_Allowed_Html.
 	 *
 	 * @since v.4.0.2
-	 * @param STRING $search Optional. Tag name to check.
-	 * @return ARRAY|BOOL Returns array of allowed tags or bool if $search is provided.
+	 * @param string $search Optional. Tag name to check.
+	 * @return array|bool The list, or whether $search is in it when $search is given.
 	 */
 	public function ultp_allowed_block_tags( $search = '' ) {
-		$array_lists = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'p', 'div', 'section', 'article' );
-		return $search ? in_array( $search, $array_lists ) : $array_lists;
+		return Text_Allowed_Html::block_tags( $search );
 	}
 
 	/**

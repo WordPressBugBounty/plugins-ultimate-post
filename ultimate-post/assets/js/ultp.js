@@ -52,13 +52,15 @@
 				return response.data.nonce;
 			}
 
-			console.log("Failed to fetching nonce");
+			console.error("PostX: Failed to fetch nonce.");
 			return null;
 		} catch (xhr) {
-			console.log(
-				"Error occured.please try again" + xhr.statusText + xhr.responseText,
+			console.error(
+				"PostX request failed. Please try again.",
+				xhr.statusText,
+				xhr.responseText,
 			);
-			console.log("Nonce Not Generating Properly");
+			console.error("PostX: Nonce generation failed.");
 			return null;
 		}
 	}
@@ -199,10 +201,10 @@
 					postId: id,
 				},
 				error: function (xhr) {
-					console.log(
-						"Error occured.please try again" +
-							xhr.statusText +
-							xhr.responseText,
+					console.error(
+						"PostX request failed. Please try again.",
+						xhr.statusText,
+						xhr.responseText,
 					);
 				},
 			});
@@ -491,8 +493,10 @@
 				contentUpdated();
 			},
 			error: function (xhr) {
-				console.log(
-					"Error occured.please try again" + xhr.statusText + xhr.responseText,
+				console.error(
+					"PostX request failed. Please try again.",
+					xhr.statusText,
+					xhr.responseText,
 				);
 				parents
 					.closest(".ultp-block-wrapper")
@@ -640,8 +644,10 @@
 			},
 
 			error: function (xhr) {
-				console.log(
-					"Error occured.please try again" + xhr.statusText + xhr.responseText,
+				console.error(
+					"PostX request failed. Please try again.",
+					xhr.statusText,
+					xhr.responseText,
 				);
 				parents.removeClass("ultp-loading-active");
 
@@ -768,10 +774,10 @@
 						contentUpdated();
 					},
 					error: function (xhr) {
-						console.log(
-							"Error occured.please try again" +
-								xhr.statusText +
-								xhr.responseText,
+						console.error(
+							"PostX request failed. Please try again.",
+							xhr.statusText,
+							xhr.responseText,
 						);
 						wrap.removeClass("ultp-loading-active");
 					},
@@ -891,21 +897,6 @@
 	}) {
 		if (!pageNum) return;
 
-		// console.log({
-		// 	exclude,
-		// 	action: "ultp_pagination",
-		// 	paged: pageNum,
-		// 	blockId: blockid,
-		// 	postId: post_ID,
-		// 	blockName,
-		// 	builder,
-		// 	widgetBlockId,
-		// 	filterType: filterType || "",
-		// 	wpnonce: ultpNonce,
-		// 	filterValue,
-		// 	...advFilterData,
-		// });
-
 		ultpAjax({
 			url: ultp_data_frontend.ajax,
 			type: "POST",
@@ -941,10 +932,10 @@
 				contentUpdated();
 			},
 			error(xhr) {
-				console.log(
-					"Error occured. please try again " +
-						xhr.statusText +
-						xhr.responseText,
+				console.error(
+					"PostX request failed. Please try again.",
+					xhr.statusText,
+					xhr.responseText,
 				);
 				wrap.removeClass("ultp-loading-active");
 			},
@@ -1047,7 +1038,6 @@
 				setCurrPage(blockid, pageNum, getCurrPage(blockid));
 			}
 
-			// console.log(advFilterData, "advFilterData");
 			paginationAjaxCall({
 				wrap,
 				pageNum,
@@ -1352,10 +1342,6 @@
 					grid.addClass("ultp-loading-active");
 				},
 				success: function (response) {
-					// console.log(
-					// 	JSON.parse(response.data.filteredData.data_attrs),
-					// 	"response",
-					// );
 					grid
 						.closest(".wp-block-ultimate-post-post-grid-parent")
 						?.find(".ultp-not-found-message")
@@ -1434,10 +1420,10 @@
 					postsLoaded(parent, "replace");
 				},
 				error: function (xhr) {
-					console.log(
-						"Error occured.please try again" +
-							xhr.statusText +
-							xhr.responseText,
+					console.error(
+						"PostX request failed. Please try again.",
+						xhr.statusText,
+						xhr.responseText,
 					);
 					grid.removeClass("ultp-loading-active");
 				},

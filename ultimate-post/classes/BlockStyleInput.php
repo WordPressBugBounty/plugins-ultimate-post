@@ -27,9 +27,9 @@ final class BlockStyleInput {
 					if ( in_array( $key, array( 'selector', 'rules', 'wrap', 'css', 'block_css', 'cssTemplate' ), true ) ) { if ( 'request' === $mode ) { return BlockStyleValues::error(); } continue; }
 					if ( 'blockId' === $key ) { $value = '' === $value ? '' : BlockStyleValues::identifier( $value ); }
 					elseif ( 'dcFields' === $key && isset( $schema[$name][$key] ) ) { $value = self::dynamic_fields( $value ); }
-					elseif ( isset( $schema[$name][$key]['fields'] ) && 'array' === $schema[$name][$key]['type'] ) { $value = self::repeater( $value, $schema[$name][$key] ); }
+					elseif ( isset( $schema[$name][$key]['fields'] ) && 'array' === $schema[$name][$key]['type'] ) { $value = self::repeater( $value, $schema[$name][$key], 'request' !== $mode ); }
 					elseif ( isset( $schema[$name][$key] ) && ( self::has_styles( $schema[$name][$key] ) || in_array( $key, array( 'dcGroupStyles', 'dcFieldStyles' ), true ) ) ) {
-						$value = BlockStyleValues::control( $value, $schema[$name][$key], $key );
+						$value = BlockStyleValues::control( $value, $schema[$name][$key], $key, 0, 'request' !== $mode );
 						// A saved value that is not accepted draws nothing; it must not turn into the control's default.
 						if ( is_wp_error( $value ) && 'request' !== $mode ) { $clean[$key] = ''; continue; }
 					}
@@ -69,16 +69,17 @@ final class BlockStyleInput {
 		}
 		return $output;
 	}
-	private static function repeater( $rows, $definition ) {
+	private static function repeater( $rows, $definition, $lenient = false ) {
 		if ( ! is_array( $rows ) || count( $rows ) > self::MAX_ROWS ) { return BlockStyleValues::error(); }
 		$output = array();
 		foreach ( $rows as $row ) {
-			if ( ! is_array( $row ) ) { return BlockStyleValues::error(); }
+			// A saved row that is not usable keeps its place, so the rows after it keep their repeat index.
+			if ( ! is_array( $row ) ) { if ( $lenient ) { $output[] = array(); continue; } return BlockStyleValues::error(); }
 			$values = array();
 			foreach ( $definition['fields'] as $field => $control ) {
 				if ( ! array_key_exists( $field, $row ) || ! self::has_styles( $control ) ) { continue; }
-				$value = BlockStyleValues::control( $row[$field], $control, $field );
-				if ( is_wp_error( $value ) ) { return $value; }
+				$value = BlockStyleValues::control( $row[$field], $control, $field, 0, $lenient );
+				if ( is_wp_error( $value ) ) { if ( $lenient ) { continue; } return $value; }
 				$values[$field] = $value;
 			}
 			$output[] = $values;

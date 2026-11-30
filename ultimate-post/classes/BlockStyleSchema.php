@@ -5,8 +5,49 @@ namespace ULTP;
 defined( 'ABSPATH' ) || exit;
 
 final class BlockStyleSchema {
-	/** @return array|\WP_Error */
+	/**
+	 * Last valid schema of this request and the `ultp_block_style_schema` callbacks it was built with.
+	 *
+	 * @var array|null
+	 */
+	private static $cache = null;
+
+	/**
+	 * Loading and validating the definitions is costly and a page asks for them many times, so a
+	 * valid result is reused for the rest of the request. Adding or removing a callback on
+	 * `ultp_block_style_schema` builds it again; an error is never reused.
+	 *
+	 * @return array|\WP_Error
+	 */
 	public static function get() {
+		$callbacks = self::schema_callbacks();
+		if ( null !== self::$cache && self::$cache['callbacks'] === $callbacks ) {
+			return self::$cache['schema'];
+		}
+		$schema      = self::load();
+		self::$cache = null;
+		if ( is_array( $schema ) ) {
+			self::$cache = array(
+				'callbacks' => $callbacks,
+				'schema'    => $schema,
+			);
+		}
+		return $schema;
+	}
+
+	/**
+	 * Callbacks hooked to `ultp_block_style_schema`. Holding them keeps a removed closure from being
+	 * mistaken for a new one that reuses its object id.
+	 *
+	 * @return array
+	 */
+	private static function schema_callbacks() {
+		global $wp_filter;
+		return isset( $wp_filter['ultp_block_style_schema'] ) && $wp_filter['ultp_block_style_schema'] instanceof \WP_Hook ? $wp_filter['ultp_block_style_schema']->callbacks : array();
+	}
+
+	/** @return array|\WP_Error */
+	private static function load() {
 		$file   = ULTP_PATH . 'assets/blocks/style-schema.json';
 		$schema = is_readable( $file ) ? json_decode( file_get_contents( $file ), true ) : null;
 		$schema = apply_filters( 'ultp_block_style_schema', $schema );

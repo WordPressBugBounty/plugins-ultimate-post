@@ -4,14 +4,14 @@
 	// -------------------------------
 	// -------- Custom Font ----------
 	// -------------------------------z
-	$(".ultp-font-variation-action").on("click", function (e) {
-		const content = $(".ultp-custom-font-copy")[0].outerHTML;
-		$(this).before(
-			content.replace(
-				"ultp-custom-font-copy",
-				"ultp-custom-font ultp-font-open",
-			),
-		);
+	$(".ultp-font-variation-action").on("click", function () {
+		const variation = $(this)
+			.siblings(".ultp-custom-font-copy")
+			.clone()
+			.removeClass("ultp-custom-font-copy")
+			.addClass("ultp-custom-font ultp-font-open")
+			.insertBefore(this);
+		variation.find('select[name="weight[]"]').trigger("focus");
 	});
 	$(document).on("click", ".ultp-custom-font-close", function (e) {
 		$(this)
@@ -21,7 +21,7 @@
 	$(document).on("click", ".ultp-custom-font-edit", function (e) {
 		$(this).closest(".ultp-custom-font-container").addClass("ultp-font-open");
 	});
-	$(document).on("click", ".ultp-custom-font-delete", function (e) {
+	$(document).on("click", ".ultp-custom-font-delete", function () {
 		$(this).closest(".ultp-custom-font").remove();
 	});
 	$(document).on("click", ".ultp-font-upload", function (e) {
@@ -170,57 +170,40 @@
 		changeSidebar();
 	});
 
-	// Settings Option
-	if ("?page=ultp-settings" == window.location.search) {
-		const hash = window.location.hash;
-		if (hash) {
-			if (hash.indexOf("demoid") < 0) {
-				$("#toplevel_page_ultp-settings ul li").removeClass("current");
-				$("#toplevel_page_ultp-settings ul li a[href$=" + hash + "]")
-					.closest("li")
-					.addClass("current");
-				if (hash == "#home") {
-					$("#toplevel_page_ultp-settings ul li.wp-first-item").addClass(
-						"current",
-					);
-				} else {
-					$(
-						"#toplevel_page_ultp-settings ul li a[href$=" + hash + "]",
-					).addClass("current");
-				}
-			}
+	// Keep the WordPress submenu in sync with dashboard navigation from either menu.
+	function syncDashboardSubmenu() {
+		if (
+			new URLSearchParams(window.location.search).get("page") !==
+			"ultp-settings"
+		) {
+			return;
 		}
+
+		const hash = window.location.hash || "#home";
+		if (hash.includes("demoid")) {
+			return;
+		}
+
+		document
+			.querySelectorAll("#toplevel_page_ultp-settings ul li a")
+			.forEach(function (link) {
+				const url = new URL(link.href, window.location.href);
+				const selected =
+					url.searchParams.get("page") === "ultp-settings" &&
+					(url.hash || "#home") === hash;
+				link.closest("li").classList.toggle("current", selected);
+				link.classList.toggle("current", selected);
+				if (selected) {
+					link.setAttribute("aria-current", "page");
+				} else {
+					link.removeAttribute("aria-current");
+				}
+			});
 	}
 
-	$(document).on(
-		"click",
-		"#ultp-dashboard-ultp-settings-tab li a, #toplevel_page_ultp-settings ul li a",
-		function (e) {
-			let value = $(this).attr("href");
-			if (value) {
-				value = value.split("#");
-				if (
-					typeof value[1] != "undefined" &&
-					value[1].indexOf("demoid") < 0 &&
-					value[1]
-				) {
-					$("#toplevel_page_ultp-settings ul li a")
-						.closest("ul")
-						.find("li")
-						.removeClass("current");
-					$(this).closest("li").addClass("current"); // Submenu click
-					$("#toplevel_page_ultp-settings ul li a[href$=" + value[1] + "]")
-						.closest("li")
-						.addClass("current"); // Dash Nav Menu click
-					if (value[1] == "home") {
-						$("#toplevel_page_ultp-settings ul li.wp-first-item").addClass(
-							"current",
-						);
-					}
-				}
-			}
-		},
-	);
+	syncDashboardSubmenu();
+	window.addEventListener("hashchange", syncDashboardSubmenu);
+	window.addEventListener("popstate", syncDashboardSubmenu);
 
 	$(".page-title-action").on("click", function (e) {
 		if ($(".ultp-pro-needed").length > 0) {
@@ -296,8 +279,10 @@
 				that.removeClass("ultp-spinner");
 			},
 			error: function (xhr) {
-				console.log(
-					"Error occured.please try again" + xhr.statusText + xhr.responseText,
+				console.error(
+					"PostX request failed. Please try again.",
+					xhr.statusText,
+					xhr.responseText,
 				);
 			},
 		});

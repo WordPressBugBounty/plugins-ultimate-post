@@ -280,7 +280,7 @@ class Custom_Font {
 	function init_metabox_callback() {
 		add_meta_box(
 			'ultp-custom-font-id',
-			__( 'Font Vaiations', 'ultimate-post' ),
+			__( 'Font Variations', 'ultimate-post' ),
 			array( $this, 'custom_font_callback' ),
 			'ultp_custom_font',
 			'advanced'
@@ -290,11 +290,13 @@ class Custom_Font {
 
 	function set_data( $arr = array(), $font_name = '' ) {
 		?>
-		<div class="ultp-custom-font-container ultp-custom-font<?php echo empty( $arr ) ? '-copy' : ''; ?>">
+		<fieldset class="ultp-custom-font-container ultp-custom-font<?php echo empty( $arr ) ? '-copy' : ''; ?>">
+			<legend><?php esc_html_e( 'Font variation', 'ultimate-post' ); ?></legend>
 			<div class="ultp-custom-font-heading">
 				<div>
-					<label class="font-label"><?php echo esc_html__( 'Weight:  ', 'ultimate-post' ); ?> <span class="ultp-custom-font-weight"> <?php echo esc_html( isset( $arr['weight'] ) ? $arr['weight'] : '' ); ?> </span></label>
-					<select name="weight[]">
+					<strong><?php echo esc_html__( 'Weight', 'ultimate-post' ); ?></strong>
+					<span class="ultp-custom-font-weight"><?php echo esc_html( $arr['weight'] ?? '' ); ?></span>
+					<select name="weight[]" aria-label="<?php esc_attr_e( 'Weight', 'ultimate-post' ); ?>">
 						<?php $weight = isset( $arr['weight'] ) ? $arr['weight'] : ''; ?>
 						<option <?php selected( $weight, 'normal' ); ?> value="normal"><?php echo esc_html__( 'Normal', 'ultimate-post' ); ?></option>
 						<option <?php selected( $weight, '100' ); ?> value="100"><?php echo esc_html__( '100', 'ultimate-post' ); ?></option>
@@ -317,39 +319,46 @@ class Custom_Font {
 				?>
 				<span <?php echo '' !== $preview_style ? 'style="' . esc_attr( $preview_style ) . '"' : ''; ?> class="ultp-custom-font-preview"><?php echo esc_html__( 'The quick brown fox jumps over the lazy dog', 'ultimate-post' ); ?></span>
 				<div class="ultp-custom-font-actions">
-					<span class="ultp-custom-font-edit"><span class="dashicons dashicons-edit"></span><?php echo esc_html__( 'Edit', 'ultimate-post' ); ?></span>
-					<span class="ultp-custom-font-close"><span class="dashicons dashicons-no-alt"></span><?php echo esc_html__( 'Close', 'ultimate-post' ); ?></span>
-					<span class="ultp-custom-font-delete"><span class="dashicons dashicons-trash"></span><?php echo esc_html__( 'Delete', 'ultimate-post' ); ?></span>
+					<button type="button" class="button ultp-custom-font-edit"><?php echo esc_html__( 'Edit', 'ultimate-post' ); ?></button>
+					<button type="button" class="button ultp-custom-font-close"><?php echo esc_html__( 'Close', 'ultimate-post' ); ?></button>
+					<button
+						type="button"
+						class="button ultp-custom-font-delete"
+					><?php esc_html_e( 'Delete', 'ultimate-post' ); ?></button>
 				</div>
 			</div>
 			<div class="ultp-custom-font-content">
-				<div class="ultp-font-file-list">
-					<label><?php echo esc_html__( 'WOFF File', 'ultimate-post' ); ?></label>
-					<input type="text" name="woff[]" value="<?php echo esc_attr( isset( $arr['woff'] ) ? $arr['woff'] : '' ); ?>" placeholder="<?php echo esc_html__( 'The web open Font Format, Used by Modern Browsers', 'ultimate-post' ); ?>"/>
-					<span class="button ultp-font-upload"><span class="dashicons dashicons-upload"></span><?php echo esc_html__( 'Upload', 'ultimate-post' ); ?></span>
-				</div>
-				<div class="ultp-font-file-list">
-					<label><?php echo esc_html__( 'WOFF2 File', 'ultimate-post' ); ?></label>
-					<input type="text" name="woff2[]" value="<?php echo esc_attr( isset( $arr['woff2'] ) ? $arr['woff2'] : '' ); ?>" placeholder="<?php echo esc_html__( 'The web open Font Format 2, Used by Super Modern Browsers', 'ultimate-post' ); ?>"/>
-					<span class="button ultp-font-upload"><span class="dashicons dashicons-upload"></span><?php echo esc_html__( 'Upload', 'ultimate-post' ); ?></span>
-				</div>
-				<div class="ultp-font-file-list">
-					<label><?php echo esc_html__( 'TTF File', 'ultimate-post' ); ?></label>
-					<input type="text" name="ttf[]" value="<?php echo esc_attr( isset( $arr['ttf'] ) ? $arr['ttf'] : '' ); ?>" placeholder="<?php echo esc_html__( 'TrueType Fonts, Used for better supporting Safari, Android, iOS', 'ultimate-post' ); ?>"/>
-					<span class="button ultp-font-upload"><span class="dashicons dashicons-upload"></span><?php echo esc_html__( 'Upload', 'ultimate-post' ); ?></span>
-				</div>
-				<div class="ultp-font-file-list">
-					<label><?php echo esc_html__( 'SVG File', 'ultimate-post' ); ?></label>
-					<input type="text" name="svg[]" value="<?php echo esc_attr( isset( $arr['svg'] ) ? $arr['svg'] : '' ); ?>" placeholder="<?php echo esc_html__( 'SVG font allow SVG to be used as glyphs when displaying text, Used by Legacy iOS', 'ultimate-post' ); ?>"/>
-					<span class="button ultp-font-upload"><span class="dashicons dashicons-upload"></span><?php echo esc_html__( 'Upload', 'ultimate-post' ); ?></span>
-				</div>
-				<div class="ultp-font-file-list">
-					<label><?php echo esc_html__( 'EOT File', 'ultimate-post' ); ?></label>
-					<input type="text" name="eot[]" value="<?php echo esc_attr( isset( $arr['eot'] ) ? $arr['eot'] : '' ); ?>" placeholder="<?php echo esc_html__( 'Embedded OpenType, Used by IE6-IE9 Browsers', 'ultimate-post' ); ?>"/>
-					<span class="button ultp-font-upload"><span class="dashicons dashicons-upload"></span><?php echo esc_html__( 'Upload', 'ultimate-post' ); ?></span>
-				</div>
+				<?php
+				$fields = array(
+					'woff'  => array( __( 'WOFF File', 'ultimate-post' ), __( 'The web open Font Format, Used by Modern Browsers', 'ultimate-post' ) ),
+					'woff2' => array( __( 'WOFF2 File', 'ultimate-post' ), __( 'The web open Font Format 2, Used by Super Modern Browsers', 'ultimate-post' ) ),
+					'ttf'   => array( __( 'TTF File', 'ultimate-post' ), __( 'TrueType Fonts, Used for better supporting Safari, Android, iOS', 'ultimate-post' ) ),
+					'svg'   => array( __( 'SVG File', 'ultimate-post' ), __( 'SVG font allow SVG to be used as glyphs when displaying text, Used by Legacy iOS', 'ultimate-post' ) ),
+					'eot'   => array( __( 'EOT File', 'ultimate-post' ), __( 'Embedded OpenType, Used by IE6-IE9 Browsers', 'ultimate-post' ) ),
+				);
+				?>
+				<table class="form-table">
+					<tbody>
+						<?php foreach ( $fields as $format => list( $label, $placeholder ) ) : ?>
+							<tr class="ultp-font-file-list">
+								<th scope="row"><?php echo esc_html( $label ); ?></th>
+								<td>
+									<input
+										type="text"
+										class="regular-text"
+										name="<?php echo esc_attr( $format ); ?>[]"
+										aria-label="<?php echo esc_attr( $label ); ?>"
+										value="<?php echo esc_attr( $arr[ $format ] ?? '' ); ?>"
+										placeholder="<?php echo esc_attr( $placeholder ); ?>"
+									/>
+									<button type="button" class="button ultp-font-upload"><?php esc_html_e( 'Upload', 'ultimate-post' ); ?></button>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
 			</div>
-		</div>
+		</fieldset>
 		<?php
 	}
 
@@ -365,7 +374,7 @@ class Custom_Font {
 				$this->set_data( $val, $post->post_title );
 			}
 		}
-		echo '<span class="button ultp-font-variation-action">' . esc_html__( 'Add Variation', 'ultimate-post' ) . '</span>';
+		echo '<button type="button" class="button button-primary ultp-font-variation-action">' . esc_html__( 'Add Variation', 'ultimate-post' ) . '</button>';
 	}
 
 

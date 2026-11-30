@@ -388,7 +388,7 @@ class Blocks {
 		$builder_id = isset( $_POST['builder_id'] ) ? sanitize_text_field( wp_unslash( $_POST['builder_id'] ) ) : '';
 		$author     = isset( $_POST['author'] ) ? map_deep( wp_unslash( $_POST['author'] ), 'sanitize_text_field' ) : false;
 		$orderby    = isset( $_POST['orderby'] ) ? sanitize_text_field( wp_unslash( $_POST['orderby'] ) ) : ''; // default orderbyt title requested from support
-		$order      = isset( $_POST['order'] ) ? sanitize_text_field( wp_unslash( $_POST['order'] ) ) : 'DESC';
+		$order      = isset( $_POST['order'] ) ? sanitize_text_field( wp_unslash( $_POST['order'] ) ) : ''; // Empty when there is no Order filter, so the block's own saved order is kept.
 		$search     = isset( $_POST['search'] ) ? wp_slash( sanitize_text_field( wp_unslash( $_POST['search'] ) ) ) : ''; // Kept slashed: WP_Query unslashes "s" itself.
 		$adv_sort   = isset( $_POST['adv_sort'] ) ? sanitize_text_field( wp_unslash( $_POST['adv_sort'] ) ) : '';
 
@@ -632,9 +632,11 @@ class Blocks {
 							$value['attrs']['queryTaxValue'] = wp_json_encode( $taxonomy );
 							$value['attrs']['queryRelation'] = 'AND';
 							$value['attrs']['queryAuthor']   = $adv_filter_data['author'];
-							$value['attrs']['queryOrder']    = $adv_filter_data['order'];
 							$value['attrs']['querySearch']   = $adv_filter_data['search'];
 							$value['attrs']['queryQuick']    = $adv_filter_data['adv_sort'];
+							if ( ! empty( $adv_filter_data['order'] ) ) {
+								$value['attrs']['queryOrder'] = $adv_filter_data['order'];
+							}
 							if ( ! empty( $adv_filter_data['orderby'] ) ) {
 								$value['attrs']['queryOrderBy'] = $adv_filter_data['orderby'];
 							}
@@ -669,7 +671,7 @@ class Blocks {
 
 					if ( $filter_attributes['isAdv'] ) {
 						$filter_attributes['queryAuthor']  = $adv_filter_data['author'];
-						$filter_attributes['queryOrder']   = $adv_filter_data['order'];
+						$filter_attributes['queryOrder']   = ! empty( $adv_filter_data['order'] ) ? $adv_filter_data['order'] : ( $attr['queryOrder'] ?? '' );
 						$filter_attributes['querySearch']  = $adv_filter_data['search'];
 						$filter_attributes['queryQuick']   = $adv_filter_data['adv_sort'];
 						$filter_attributes['queryOrderBy'] = 
@@ -859,15 +861,8 @@ class Blocks {
 			return $this->current_user_can_post( 'read_post', $post ) ? $post : null;
 		}
 
-		/**
-		 * Filter `ultp_ajax_source_post_types`: post types that are not publicly viewable
-		 * but whose published posts are rendered into public pages, such as a theme
-		 * builder's layout type. Visitors may page and filter PostX blocks stored in them.
-		 *
-		 * @param array $types Post type names.
-		 */
-		$rendered_types = (array) apply_filters( 'ultp_ajax_source_post_types', array( 'ultp_builder', 'ultp_templates', 'wp_template', 'wp_template_part', 'wp_block' ) );
-		if ( is_post_type_viewable( $post->post_type ) || in_array( $post->post_type, $rendered_types, true ) ) {
+		// The list of non-public post types that render into public pages lives in Compatibility::rendered_post_types().
+		if ( is_post_type_viewable( $post->post_type ) || in_array( $post->post_type, Compatibility::rendered_post_types(), true ) ) {
 			return $post;
 		}
 

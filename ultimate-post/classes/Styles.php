@@ -702,7 +702,8 @@ class Styles {
 			wp_update_post(
 				array(
 					'ID'           => $post_id,
-					'post_content' => serialize_blocks( $updated_blocks ),
+					// wp_update_post() unslashes its data, so slash it again or the backslashes of the block JSON escapes (for "--", quotes, "&") are lost.
+					'post_content' => wp_slash( serialize_blocks( $updated_blocks ) ),
 				)
 			);
 		}

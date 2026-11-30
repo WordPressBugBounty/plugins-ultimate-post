@@ -511,17 +511,24 @@ class Dashboard {
 					return $this->template_action_refused();
 				}
 				$fromBuilder     = 'builder' === $section;
+				$is_template     = 'ultp_templates' === $r_post->post_type;
 				$post_id         = $s_id;
 				$current_user    = wp_get_current_user();
 				$new_post_author = $current_user->ID;
 				if ( isset( $r_post ) && $r_post != null ) {
 					$args = array(
 						'post_author'  => $new_post_author,
-						'post_content' => str_replace( array( 'u0022', 'u002d' ), array( '\u0022', '\u002d' ), $r_post->post_content ),
+						'post_content' => wp_slash( $r_post->post_content ), // wp_insert_post() unslashes; the stored JSON escapes must keep their backslashes.
 						'post_excerpt' => $r_post->post_excerpt,
 						'post_name'    => $r_post->post_name,
-						'post_status'  => $fromBuilder ? 'draft' : $r_post->post_status,
-						'post_title'   => $r_post->post_title,
+						'post_status'  => ( $fromBuilder || $is_template ) ? 'draft' : $r_post->post_status,
+						'post_title'   => $is_template
+							? sprintf(
+								/* translators: %s: Original saved template title. */
+								__( '%s Copy', 'ultimate-post' ),
+								$r_post->post_title
+							)
+							: $r_post->post_title,
 						'post_type'    => $r_post->post_type,
 					);
 				}

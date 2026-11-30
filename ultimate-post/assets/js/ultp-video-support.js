@@ -259,7 +259,7 @@
 			setTimeout(() => {
 				videoElement[0]
 					.play()
-					.catch((e) => console.log("Autoplay prevented:", e));
+					.catch((e) => console.error("Autoplay prevented:", e));
 			}, 500);
 		}
 
