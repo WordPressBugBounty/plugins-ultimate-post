@@ -277,17 +277,6 @@ class Notice {
 	}
 
 	/**
-	 * Banner JS
-	 *
-	 * @deprecated The countdown script is now the file assets/js/ultp-notice-countdown.js. This queues it.
-	 *
-	 * @return void
-	 */
-	public function ultp_banner_notice_js() {
-		Notice_Assets::enqueue_countdown_script();
-	}
-
-	/**
 	 * Dashboard Content Notice
 	 *
 	 * @param bool $return_bool True to only report whether a content notice would show.

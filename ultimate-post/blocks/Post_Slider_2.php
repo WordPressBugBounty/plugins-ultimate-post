@@ -166,7 +166,6 @@ class Post_Slider_2 {
 		$wraper_before       = $wraper_after = $post_loop = '';
 		$attr['queryNumber'] = ultimate_post()->get_post_number( 5, $attr['queryNumber'], $attr['queryNumPosts'] );
 		$recent_posts        = new \WP_Query( ultimate_post()->get_query( $attr ) );
-		$pageNum             = ultimate_post()->get_page_number( $attr, $recent_posts->found_posts );
 		// Dummy Img Url
 		$dummy_url = ULTP_URL . 'assets/img/ultp-fallback-img.png';
 

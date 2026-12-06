@@ -83,8 +83,4 @@ final class BlockStyleSchema {
 		}
 		return true;
 	}
-	public static function fingerprint() {
-		$schema = self::get();
-		return is_wp_error( $schema ) ? '' : hash( 'sha256', wp_json_encode( $schema ) );
-	}
 }

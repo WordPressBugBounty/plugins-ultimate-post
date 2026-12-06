@@ -447,7 +447,6 @@ class Advanced_Filter {
 	}
 
 	public function select_content( $attr ) {
-		$block_name = 'filter-select';
 		$attr       = wp_parse_args( $attr, $this->get_select_attributes() );
 
 		$post_types = isset( $attr['postTypes'] ) ? $attr['postTypes'] : '';
@@ -630,7 +629,6 @@ class Advanced_Filter {
 		 * @return array
 		 */
 	public function clear_content( $attr ) {
-		$block_name = 'filter-clear';
 		$attr = wp_parse_args( $attr, $this->get_clear_attributes() );
 
 		$attr['blockId']         = ultimate_post()->sanitize_attr( $attr, 'blockId', 'sanitize_html_class', 'missing_block_id' );

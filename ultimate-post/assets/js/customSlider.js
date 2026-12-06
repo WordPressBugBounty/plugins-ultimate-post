@@ -8,10 +8,7 @@
 			return;
 		}
 		/*Functions Scope*/
-		let thisTicker = $(this),
-			intervalID,
-			timeoutID,
-			isPause = false;
+		let thisTicker = $(this);
 		let pauseVal = true;
 
 		/*Always wrap, used in many place*/

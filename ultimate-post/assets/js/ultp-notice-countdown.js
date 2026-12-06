@@ -84,7 +84,7 @@ jQuery(function($) {
 					endAt = parseInt(storedData.endAt, 10) || 0;
 				}
 			}
-		} catch (error) {
+		} catch {
 			endAt = 0;
 		}
 
@@ -98,7 +98,7 @@ jQuery(function($) {
 						duration: duration,
 					})
 				);
-			} catch (error) {
+			} catch {
 				// No-op.
 			}
 		}

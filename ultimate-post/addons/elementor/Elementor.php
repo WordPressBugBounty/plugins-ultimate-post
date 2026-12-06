@@ -29,7 +29,9 @@ final class ULTP_Elementor_Extension {
 	}
 
 	public function widget_scripts() {
-		wp_register_script( 'ultp-script', ULTP_URL . 'assets/js/ultp.min.js', array( 'jquery', 'wp-api-fetch' ), ultimate_post()->get_setting( 'save_version' ), true );
+		$version = ultimate_post()->get_setting( 'save_version' );
+		wp_register_script( 'ultp-search-block', ULTP_URL . 'assets/js/ultp-advanced-search.js', array( 'jquery', 'wp-api-fetch' ), $version, true );
+		wp_register_script( 'ultp-script', ULTP_URL . 'assets/js/ultp.min.js', array( 'jquery', 'ultp-search-block' ), $version, true );
 		wp_enqueue_script( 'ultp-script' );
 		wp_localize_script(
 			'ultp-script',

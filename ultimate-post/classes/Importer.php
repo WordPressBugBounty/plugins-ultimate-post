@@ -517,7 +517,7 @@ class Importer {
 	 * @return void
 	 */
 	private function starter_require_post_permission( $post_type ) {
-		if ( ! Functions::can_create_post_type( $post_type, true ) ) {
+		if ( ! $this->starter_can_create_type( $post_type ) ) {
 			throw new \RuntimeException( __( 'You are not allowed to create and publish this imported content type.', 'ultimate-post' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- returned by the import rollback, not HTML.
 		}
 	}
@@ -539,7 +539,28 @@ class Importer {
 	 * @return bool
 	 */
 	private function starter_can_import_form( $post_type ) {
-		return $this->starter_form_plugin_active( $post_type ) && Functions::can_create_post_type( $post_type, true );
+		return $this->starter_form_plugin_active( $post_type ) && $this->starter_can_create_type( $post_type );
+	}
+
+	/**
+	 * Whether the current user may create and publish a post type during the import.
+	 *
+	 * MailChimp for WP registers its form type with its own capability names, which no role is given. It
+	 * lets people manage its forms with the capability it names in `mc4wp_admin_required_capability`
+	 * (`manage_options` by default), so that is checked for it instead.
+	 *
+	 * @param string $post_type Target post type.
+	 * @return bool
+	 */
+	private function starter_can_create_type( $post_type ) {
+		if ( 'mc4wp-form' === $post_type ) {
+			if ( ! get_post_type_object( $post_type ) ) {
+				return false;
+			}
+			$capability = (string) apply_filters( 'mc4wp_admin_required_capability', 'manage_options' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook owned by the MailChimp for WP plugin.
+			return '' !== $capability && current_user_can( $capability );
+		}
+		return Functions::can_create_post_type( $post_type, true );
 	}
 
 	/**

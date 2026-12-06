@@ -338,11 +338,6 @@ final class Request_Validation {
 						'enum' => array( 'publish', 'draft' ),
 					),
 				);
-			case 'premade_wishlist_save':
-				return array(
-					'id'   => $id,
-					'type' => $string,
-				);
 			default:
 				return array();
 		}

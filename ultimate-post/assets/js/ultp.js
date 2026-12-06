@@ -1,7 +1,6 @@
 (function ($) {
 	"use strict";
 
-	const isFront = $("body.postx-admin-page").length == 0;
 	// *************************************
 	// Nonce Generation for AJAX
 	// *************************************
@@ -13,7 +12,7 @@
 	function readStoredNonce() {
 		try {
 			return sessionStorage.getItem(ULTP_NONCE_KEY);
-		} catch (e) {
+		} catch {
 			return null;
 		}
 	}
@@ -21,7 +20,7 @@
 	function storeNonce(value) {
 		try {
 			sessionStorage.setItem(ULTP_NONCE_KEY, value);
-		} catch (e) {
+		} catch {
 			// Not cacheable in this browser; every call refetches instead.
 		}
 	}
@@ -29,7 +28,7 @@
 	function clearStoredNonce() {
 		try {
 			sessionStorage.removeItem(ULTP_NONCE_KEY);
-		} catch (e) {
+		} catch {
 			// Nothing was stored, so nothing to clear.
 		}
 	}
@@ -272,14 +271,14 @@
 	}
 	scrollTopButton();
 
-	$(".ultp-collapsible-open").on("click", function (e) {
+	$(".ultp-collapsible-open").on("click", function () {
 		$(this)
 			.closest(".ultp-collapsible-toggle")
 			.removeClass("ultp-toggle-collapsed");
 		$(this).parents(".ultp-block-toc").find(".ultp-block-toc-body").show();
 	});
 
-	$(".ultp-collapsible-hide").on("click", function (e) {
+	$(".ultp-collapsible-hide").on("click", function () {
 		$(this)
 			.closest(".ultp-collapsible-toggle")
 			.addClass("ultp-toggle-collapsed");
@@ -319,7 +318,7 @@
 	$(document).on(
 		"click",
 		".ultp-filter-navigation .flexMenu-popup .filter-item",
-		function (e) {
+		function () {
 			$(".flexMenu-viewMore").removeClass("active");
 			$(".flexMenu-viewMore")
 				.children("ul.flexMenu-popup")
@@ -356,7 +355,7 @@
 	$(document).off(
 		"click",
 		".ultp-pagination-ajax-action li, .ultp-loadmore-action, .ultp-prev-action, .ultp-next-action",
-		function (e) {},
+		function () {},
 	);
 	$(document).on("click", ".ultp-prev-action, .ultp-next-action", function (e) {
 		e.preventDefault();
@@ -1794,22 +1793,6 @@
 		date.setTime(date.getTime() + expires * 24 * 60 * 60 * 1000);
 		let expiresAt = "expires=" + date.toUTCString();
 		document.cookie = cookieName + "=" + cookieValue + ";" + expiresAt + ";";
-	}
-
-	/**************    get registered cookie      **************/
-	function getCookie(cookieName) {
-		let c_name = cookieName + "=";
-		let c_array = document.cookie.split(";");
-		for (let i = 0; i < c_array.length; i++) {
-			let item = c_array[i];
-			while (item.charAt(0) == " ") {
-				item = item.substring(1);
-			}
-			if (item.indexOf(c_name) == 0) {
-				return item.substring(c_name.length, item.length);
-			}
-		}
-		return "";
 	}
 
 	/************** handle dark light color swap      **************/

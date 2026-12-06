@@ -308,13 +308,14 @@ class ULTP_Initialization {
 
 		/* === Installation Wizard === */
 		if ( $is_wizard ) {
-			wp_enqueue_script( 'ultp-initial-setup-script', ULTP_URL . 'assets/js/ultp_initial_setup_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request' ), ULTP_VER, true );
+			wp_enqueue_style( 'wp-components' );
+			wp_enqueue_script( 'ultp-initial-setup-script', ULTP_URL . 'assets/js/ultp_initial_setup_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components' ), ULTP_VER, true );
 			wp_set_script_translations( 'ultp-initial-setup-script', 'ultimate-post', ULTP_PATH . 'languages/' );
 		}
 
 		/* === Builder And Setting Pannel === */
 		if ( 'post' === $screen->base && 'ultp_builder' === $post_type ) {
-			wp_enqueue_script( 'ultp-conditions-script', ULTP_URL . 'addons/builder/assets/js/conditions.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-components', 'wp-plugins', 'wp-data', 'wp-editor', 'wp-blocks' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-conditions-script', ULTP_URL . 'addons/builder/assets/js/conditions.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-components', 'wp-plugins', 'wp-data', 'wp-editor', 'wp-blocks', 'wp-hooks' ), ULTP_VER, true );
 			wp_localize_script(
 				'ultp-conditions-script',
 				'ultp_condition',
@@ -330,7 +331,7 @@ class ULTP_Initialization {
 		/* === Dashboard === */
 		if ( $is_settings ) {
 			wp_enqueue_style( 'wp-components' );
-			wp_enqueue_script( 'ultp-dashboard-script', ULTP_URL . 'assets/js/ultp_dashboard_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components', 'wp-blocks', 'updates' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-dashboard-script', ULTP_URL . 'assets/js/ultp_dashboard_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components', 'wp-blocks', 'wp-data', 'wp-hooks' ), ULTP_VER, true );
 			wp_localize_script(
 				'ultp-dashboard-script',
 				'ultp_dashboard_pannel',
@@ -372,7 +373,7 @@ class ULTP_Initialization {
 		if ( $pagenow === 'widgets.php' ) {
 			$depends = 'wp-edit-widgets';
 		}
-		wp_enqueue_script( 'ultp-blocks-editor-script', ULTP_URL . 'assets/js/editor.blocks.js', array( 'wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', $depends ), ULTP_VER, true );
+		wp_enqueue_script( 'ultp-blocks-editor-script', ULTP_URL . 'assets/js/editor.blocks.js', array( 'wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-api-fetch', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-hooks', $depends ), ULTP_VER, true );
 		wp_enqueue_style( 'ultp-blocks-editor-css', ULTP_URL . 'assets/css/blocks.editor.css', array(), ULTP_VER );
 		if ( is_rtl() ) {
 			wp_enqueue_style( 'ultp-blocks-editor-rtl-css', ULTP_URL . 'assets/css/rtl.css', array(), ULTP_VER );

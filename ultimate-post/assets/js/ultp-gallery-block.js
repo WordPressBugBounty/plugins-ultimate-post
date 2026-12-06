@@ -634,7 +634,7 @@
 					const availW = containerW - gapsTotal;
 
 					let cursorLeft = 0;
-					row.cells.forEach(({ $item, ratio }, idx) => {
+					row.cells.forEach(({ $item, ratio }) => {
 						const cellW = availW * (ratio / row.ratioSum);
 
 						$item.css({

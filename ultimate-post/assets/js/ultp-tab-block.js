@@ -102,7 +102,6 @@
 				? tabNavMain.height()
 				: tabNavMain.width();
 
-			let singleElementWidth = navContainerSize / tabNavMain?.children().length;
 			let navParenTContainer = isTabVertical
 				? tabNavContainer.height()
 				: tabNavContainer.width();
@@ -137,7 +136,6 @@
 						? tabNavMain.height()
 						: tabNavMain.width();
 
-					singleElementWidth = navContainerSize / tabNavMain?.children().length;
 
 					navParenTContainer = isTabVertical
 						? tabNavContainer.height()
@@ -200,7 +198,7 @@
 						.css({ transform: transformStyle });
 				});
 
-				leftArrow.off("click").on("click", function (event) {
+				leftArrow.off("click").on("click", function () {
 					const size = isTabVertical
 						? $(this).siblings().find(".ultp-tabs-nav").height()
 						: $(this).siblings().find(".ultp-tabs-nav").width();

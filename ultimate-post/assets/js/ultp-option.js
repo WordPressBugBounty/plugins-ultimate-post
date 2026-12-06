@@ -13,18 +13,18 @@
 			.insertBefore(this);
 		variation.find('select[name="weight[]"]').trigger("focus");
 	});
-	$(document).on("click", ".ultp-custom-font-close", function (e) {
+	$(document).on("click", ".ultp-custom-font-close", function () {
 		$(this)
 			.closest(".ultp-custom-font-container")
 			.removeClass("ultp-font-open");
 	});
-	$(document).on("click", ".ultp-custom-font-edit", function (e) {
+	$(document).on("click", ".ultp-custom-font-edit", function () {
 		$(this).closest(".ultp-custom-font-container").addClass("ultp-font-open");
 	});
 	$(document).on("click", ".ultp-custom-font-delete", function () {
 		$(this).closest(".ultp-custom-font").remove();
 	});
-	$(document).on("click", ".ultp-font-upload", function (e) {
+	$(document).on("click", ".ultp-font-upload", function () {
 		const that = $(this);
 		$(this).addClass("rty");
 		const ultpCustomFont = wp
@@ -142,13 +142,13 @@
 	// 	}
 	// });
 
-	$(document).on("click", ".ultp-popup-close", function (e) {
+	$(document).on("click", ".ultp-popup-close", function () {
 		if (!$(this).hasClass("popup-center")) {
 			$(this).closest(".ultp-popup-container").removeClass("active");
 		}
 	});
 
-	$(document).on("click", ".ultp-block-settings", function (e) {
+	$(document).on("click", ".ultp-block-settings", function () {
 		$(this).parent().find(".ultp-popup-container").addClass("active");
 	});
 
@@ -214,14 +214,14 @@
 			}
 		}
 	});
-	$(".ultp-popup-close").on("click", function (e) {
+	$(".ultp-popup-close").on("click", function () {
 		$(this).closest(".ultp-popup-container").removeClass("active");
 	});
 	// *************************************
 	// Ultp Builder Image
 	// *************************************
 	// If any Default Video Have not Caption Default caption should be empty
-	$("#ultp-add-input").on("change", function (e) {
+	$("#ultp-add-input").on("change", function () {
 		const inputVal = $(this).val();
 		if (inputVal == "") {
 			jQuery("#ultp-add-caption").val("");
@@ -229,7 +229,6 @@
 	});
 
 	$(".ultp-add-media").on("click", function () {
-		let videoView = jQuery(".ultp-video-src > source");
 		let ultpFeatVideo = wp
 			.media({
 				title: "Insert Video",
@@ -258,7 +257,7 @@
 	// Disable Google Font Action
 	// *************************************
 
-	$(document).on("click", "#postx-regenerate-css", function (e) {
+	$(document).on("click", "#postx-regenerate-css", function () {
 		const that = $(this);
 		$.ajax({
 			url: ultp_option_panel.ajax,

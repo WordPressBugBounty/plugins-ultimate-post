@@ -37,8 +37,7 @@ body.rtl {
 	margin-left: 5px;
 }
 .rtl .ultp-field-color .ultp-clear,
-.rtl .ultp-field-select .ultp-multiple-value > span,
-.rtl .ultp-edit-btn .ultp-base-control-btn.dashicons-image-rotate{
+.rtl .ultp-field-select .ultp-multiple-value > span {
 	margin-right: 0;
 	margin-left: 4px;
 }

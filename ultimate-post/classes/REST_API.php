@@ -117,23 +117,6 @@ class REST_API {
 			)
 		);
 		register_rest_route(
-			'ultp/v2',
-			'/premade_wishlist_save/',
-			array(
-				array(
-					'methods'             => 'POST',
-					'callback'            => array( $this, 'premade_wishlist_save' ),
-					'permission_callback' => function ( $request ) {
-						// The wishlist is one site-wide option: changing it is for administrators.
-						// Mirrors the write condition in premade_wishlist_save().
-						$is_write = ! empty( $request['id'] ) && 'fetchData' !== $request['type'];
-						return current_user_can( $is_write ? 'manage_options' : 'edit_others_posts' );
-					},
-					'args'                => Request_Validation::args( 'premade_wishlist_save' ),
-				),
-			)
-		);
-		register_rest_route(
 			'ultp',
 			'/ultp_search_data/',
 			array(
@@ -185,52 +168,6 @@ class REST_API {
 			)
 		);
 	}
-
-	/**
-	 * Save and get premade_wishlist_save
-	 *
-	 * Handle REST API request.
-	 *
-	 * @since 4.0.0
-	 * @param ARRAY $server $request The REST request object.
-	 * @return array The response data.
-	 */
-	public function premade_wishlist_save( $server ) {
-		$valid = Request_Validation::validate( $server->get_params(), 'premade_wishlist_save' );
-		if ( is_wp_error( $valid ) ) {
-			return $valid;
-		}
-		$post         = $server->get_params();
-		$id           = isset( $post['id'] ) ? ultimate_post()->ultp_rest_sanitize_params( $post['id'] ) : '';
-		$action       = isset( $post['action'] ) ? ultimate_post()->ultp_rest_sanitize_params( $post['action'] ) : '';
-		$wishListArr  = get_option( 'ultp_premade_wishlist', array() );
-		$request_type = isset( $post['type'] ) ? ultimate_post()->ultp_rest_sanitize_params( $post['type'] ) : '';
-
-		// Older saves left gaps in the keys, which encode as a JSON object. Keep the same IDs as a plain list.
-		$wishListArr = is_array( $wishListArr ) ? array_values( $wishListArr ) : array();
-
-		if ( $id && $request_type != 'fetchData' && current_user_can( 'manage_options' ) ) {
-			if ( $action == 'remove' ) {
-				$index = array_search( $id, $wishListArr );
-				if ( $index !== false ) {
-					unset( $wishListArr[ $index ] );
-					$wishListArr = array_values( $wishListArr );
-				}
-			} elseif ( ! in_array( $id, $wishListArr ) ) {
-					array_push( $wishListArr, $id );
-			}
-			update_option( 'ultp_premade_wishlist', $wishListArr );
-		}
-		return rest_ensure_response(
-			array(
-				'success'     => true,
-				'message'     => $action == 'remove' ? __( 'Item has been removed from wishlist.', 'ultimate-post' ) : __( 'Item added to wishlist.', 'ultimate-post' ),
-				'wishListArr' => wp_json_encode( $wishListArr ),
-			)
-		);
-	}
-
-
 
 	/**
 	 * Search_settings_action

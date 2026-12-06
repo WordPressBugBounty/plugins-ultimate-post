@@ -122,68 +122,6 @@ class Functions {
 	}
 
 	/**
-	 * Get all reusable block IDs referenced in a post's content
-	 *
-	 * @since v.1.1.0
-	 * @param INT|STRING $post_id .
-	 * @return ARRAY
-	 */
-	public function get_reusable_ids( $post_id ) {
-		$reusable_id = array();
-		if ( $post_id ) {
-			$post = get_post( $post_id );
-			if ( isset( $post->post_content ) ) {
-				if (
-					has_blocks( $post->post_content ) &&
-					strpos( $post->post_content, 'wp:block' ) &&
-					strpos( $post->post_content, '"ref"' ) !== false
-				) {
-					$max_depth    = 20; // Nesting levels, counting innerBlocks and pattern-within-pattern steps.
-					$max_patterns = 50; // Patterns whose content is loaded, including this post.
-					// IDs already loaded, so a pattern that references itself or an ancestor is not expanded again.
-					$visited = array( (int) $post->ID => true );
-
-					// Each ref is recorded as written, as the top-level loop always did. A published
-					// wp_block is then loaded once and its own refs are collected from its content.
-					$collect = function ( $blocks, $depth ) use ( &$collect, &$reusable_id, &$visited, $max_depth, $max_patterns ) {
-						foreach ( $blocks as $block ) {
-							if ( isset( $block['attrs']['ref'] ) ) {
-								$reusable_id[] = $block['attrs']['ref'];
-
-								$pattern_id = absint( $block['attrs']['ref'] );
-								if (
-									$pattern_id &&
-									! isset( $visited[ $pattern_id ] ) &&
-									$depth < $max_depth &&
-									count( $visited ) < $max_patterns
-								) {
-									$pattern = get_post( $pattern_id );
-									if (
-										$pattern instanceof \WP_Post &&
-										'wp_block' === $pattern->post_type &&
-										'publish' === $pattern->post_status &&
-										strpos( $pattern->post_content, '"ref"' ) !== false
-									) {
-										$visited[ $pattern_id ] = true;
-										$collect( parse_blocks( $pattern->post_content ), $depth + 1 );
-									}
-								}
-							}
-
-							if ( ! empty( $block['innerBlocks'] ) && $depth < $max_depth ) {
-								$collect( $block['innerBlocks'], $depth + 1 );
-							}
-						}
-					};
-
-					$collect( parse_blocks( $post->post_content ), 0 );
-				}
-			}
-		}
-		return $reusable_id;
-	}
-
-	/**
 	 * Reuse a healthy authenticated transport; initialize only absent or failed connections.
 	 *
 	 * @param string|false $context Filesystem context directory.
@@ -1341,7 +1279,6 @@ class Functions {
 	 */
 	public function pagination( $pages = '', $paginationNav = '', $paginationText = '', $paginationAjax = true, $baseUrl = '', $blockId = '' ) {
 		$html      = '';
-		$showitems = 3;
 		$paged     = is_front_page() ? get_query_var( 'page' ) : get_query_var( 'paged' );
 		$paged     = $paged ? $paged : 1;
 
@@ -1460,19 +1397,6 @@ class Functions {
 			return $match[1];
 		}
 		return null;
-	}
-
-	/**
-	 * A style="…" attribute an add-on returned through a filter, with its value escaped again.
-	 * Anything that is not a single style attribute is dropped.
-	 *
-	 * @since 5.1.2
-	 * @param mixed $attribute Filter result, such as style="color: red".
-	 * @return string The style attribute, or ''.
-	 */
-	public function esc_filtered_style( $attribute ) {
-		$value = $this->filtered_style_value( $attribute );
-		return null === $value ? '' : 'style="' . esc_attr( $value ) . '"';
 	}
 
 	/**
@@ -1677,7 +1601,6 @@ class Functions {
 				if ( is_category() ) {
 					$catSlug = array( get_queried_object()->slug );
 				}
-				$image = '';
 				if ( ! empty( $catSlug ) ) {
 					foreach ( $catSlug as $cat ) {
 						$parent_term = get_term_by( 'slug', $cat, $tax_slug );
@@ -2631,7 +2554,8 @@ class Functions {
 	public function register_scripts_common() {
 		if ( ! ( isset( $GLOBALS['wp_scripts'] ) && isset( $GLOBALS['wp_scripts']->registered ) && isset( $GLOBALS['wp_scripts']->registered['ultp-script'] ) ) ) {
 			wp_enqueue_style( 'ultp-style', ULTP_URL . 'assets/css/style.min.css', array(), ULTP_VER );
-			wp_enqueue_script( 'ultp-script', ULTP_URL . 'assets/js/ultp.min.js', array( 'jquery', 'wp-api-fetch' ), ULTP_VER, true );
+			wp_register_script( 'ultp-search-block', ULTP_URL . 'assets/js/ultp-advanced-search.js', array( 'jquery', 'wp-api-fetch' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-script', ULTP_URL . 'assets/js/ultp.min.js', array( 'jquery', 'ultp-search-block' ), ULTP_VER, true );
 			// Lets an add-on load styles and scripts that go with the block stylesheet and script.
 			do_action( 'ultp_common_assets_enqueued' );
 			wp_localize_script(

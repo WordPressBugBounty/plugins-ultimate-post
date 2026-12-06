@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.1.9
+Stable tag: 5.2.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -221,6 +221,15 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.2.0 – 6 December 2026 =
+* Update: Refreshed dashboard, add-on settings and setup wizard, built with WordPress's own editor components
+* Update: Editor settings panels (typography, border, box shadow, dimension, alignment, range, select, media and more) now use WordPress's own controls for better accessibility and consistency
+* Update: New topbar settings with preset colour and preset typography options
+* Update: The dashboard intro video card shows a poster image behind the play icon
+* Fix: Starter site imports no longer skip MailChimp forms
+* Fix: Font Size and Line Height fields line up in the preset typography popover
+* Fix: The editor build works on case-sensitive file systems
+
 = 5.1.9 – 30 November 2026 =
 * Fix: Pages build faster on block themes: the block style schema is read once per request instead of on every call
 * Fix: Blocks saved in non-public post types, such as a theme's layout parts, load their CSS for logged-out visitors

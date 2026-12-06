@@ -11,7 +11,7 @@
 			if (typeof val === "string") {
 				try {
 					return JSON.parse(val);
-				} catch (e) {
+				} catch {
 					return fallback;
 				}
 			}
@@ -75,7 +75,7 @@
 					}
 				}
 				return input;
-			} catch (e) {
+			} catch {
 				return input;
 			}
 		}
