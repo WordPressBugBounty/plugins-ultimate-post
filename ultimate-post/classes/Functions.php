@@ -122,6 +122,72 @@ class Functions {
 	}
 
 	/**
+	 * Get all reusable block IDs referenced in a post's content, including those
+	 * nested in inner blocks and in other synced patterns.
+	 *
+	 * Not used by this plugin. Kept because themes and other plugins call it, through
+	 * ultimate_post()->get_reusable_ids(), to load the CSS of the patterns a post uses.
+	 *
+	 * @since v.1.1.0
+	 * @param INT|STRING $post_id .
+	 * @return ARRAY
+	 */
+	public function get_reusable_ids( $post_id ) {
+		$reusable_id = array();
+		if ( $post_id ) {
+			$post = get_post( $post_id );
+			if ( isset( $post->post_content ) ) {
+				if (
+					has_blocks( $post->post_content ) &&
+					strpos( $post->post_content, 'wp:block' ) &&
+					strpos( $post->post_content, '"ref"' ) !== false
+				) {
+					$max_depth    = 20; // Nesting levels, counting innerBlocks and pattern-within-pattern steps.
+					$max_patterns = 50; // Patterns whose content is loaded, including this post.
+					// IDs already loaded, so a pattern that references itself or an ancestor is not expanded again.
+					$visited = array( (int) $post->ID => true );
+
+					// Each ref is recorded as written, as the top-level loop always did. A published
+					// wp_block is then loaded once and its own refs are collected from its content.
+					$collect = function ( $blocks, $depth ) use ( &$collect, &$reusable_id, &$visited, $max_depth, $max_patterns ) {
+						foreach ( $blocks as $block ) {
+							if ( isset( $block['attrs']['ref'] ) ) {
+								$reusable_id[] = $block['attrs']['ref'];
+
+								$pattern_id = absint( $block['attrs']['ref'] );
+								if (
+									$pattern_id &&
+									! isset( $visited[ $pattern_id ] ) &&
+									$depth < $max_depth &&
+									count( $visited ) < $max_patterns
+								) {
+									$pattern = get_post( $pattern_id );
+									if (
+										$pattern instanceof \WP_Post &&
+										'wp_block' === $pattern->post_type &&
+										'publish' === $pattern->post_status &&
+										strpos( $pattern->post_content, '"ref"' ) !== false
+									) {
+										$visited[ $pattern_id ] = true;
+										$collect( parse_blocks( $pattern->post_content ), $depth + 1 );
+									}
+								}
+							}
+
+							if ( ! empty( $block['innerBlocks'] ) && $depth < $max_depth ) {
+								$collect( $block['innerBlocks'], $depth + 1 );
+							}
+						}
+					};
+
+					$collect( parse_blocks( $post->post_content ), 0 );
+				}
+			}
+		}
+		return $reusable_id;
+	}
+
+	/**
 	 * Reuse a healthy authenticated transport; initialize only absent or failed connections.
 	 *
 	 * @param string|false $context Filesystem context directory.

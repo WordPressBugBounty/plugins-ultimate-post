@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -221,6 +221,9 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.2.1 – 8 December 2026 =
+* Fix: Sites using Blocksy Companion Pro no longer show a fatal error on the front end
+
 = 5.2.0 – 6 December 2026 =
 * Update: Refreshed dashboard, add-on settings and setup wizard, built with WordPress's own editor components
 * Update: Editor settings panels (typography, border, box shadow, dimension, alignment, range, select, media and more) now use WordPress's own controls for better accessibility and consistency
