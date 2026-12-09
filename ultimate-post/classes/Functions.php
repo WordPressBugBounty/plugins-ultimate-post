@@ -37,6 +37,20 @@ class Functions {
 	private static $instance = null;
 
 	/**
+	 * Post IDs found for block IDs during this request; 0 means none.
+	 *
+	 * @var array
+	 */
+	private $page_post_ids = array();
+
+	/**
+	 * Synced pattern post IDs referenced by each post, found during this request.
+	 *
+	 * @var array
+	 */
+	private $synced_pattern_refs = array();
+
+	/**
 	 * Setup class.
 	 *
 	 * @since v.1.0.0
@@ -2662,17 +2676,130 @@ class Functions {
 	 * @return NULL
 	 */
 	public function get_page_post_id( $blockId ) {
-		if ( is_wp_error( BlockStyleValues::identifier( $blockId ) ) ) { return $this->get_ID(); }
-		global $wpdb;
-		// CSS caches cannot establish block ownership. Bind and escape content search, then verify the actual tree.
-		$like = '%' . $wpdb->esc_like( $blockId ) . '%';
-		$candidates = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type <> 'revision' AND post_status <> 'trash' ORDER BY ID DESC LIMIT 1000", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		foreach ( $candidates as $id ) {
-			$blocks = BlockStyleSource::get_blocks( (int) $id );
-			if ( ! is_wp_error( $blocks ) && $this->style_tree_has_id( $blocks, $blockId ) ) { return (int) $id; }
+		if ( is_wp_error( BlockStyleValues::identifier( $blockId ) ) ) {
+			return $this->get_ID();
 		}
-		return $this->get_ID();
+		if ( ! isset( $this->page_post_ids[ $blockId ] ) ) {
+			$this->page_post_ids[ $blockId ] = $this->find_page_post_id( $blockId );
+		}
+		return $this->page_post_ids[ $blockId ] ? $this->page_post_ids[ $blockId ] : $this->get_ID();
 	}
+
+	/**
+	 * Find the post whose saved content holds a block, cheapest lookup first.
+	 *
+	 * Every candidate is verified against the post's block tree, so the lookups below only
+	 * decide the search order. A full content search cannot use an index and is slow on large
+	 * sites, so it runs last and its result is cached.
+	 *
+	 * @param string $block_id Validated block ID.
+	 * @return int Post ID, or 0 when no post holds the block.
+	 */
+	private function find_page_post_id( $block_id ) {
+		// The post being displayed usually holds the block. On archives the queried object is a term or user, not a post.
+		$queried = isset( $GLOBALS['wp_query'] ) && $GLOBALS['wp_query'] instanceof \WP_Query ? get_queried_object() : null;
+		$current = array_unique( array_filter( array_map( 'intval', array( $this->get_ID(), $queried instanceof \WP_Post ? $queried->ID : 0, get_the_ID() ) ) ) );
+		$id      = $this->first_block_owner( $current, $block_id );
+		if ( ! $id ) {
+			// A block inside a synced pattern is saved in the pattern post, which the displayed post references.
+			$refs = array();
+			foreach ( $current as $post_id ) {
+				$refs = array_merge( $refs, $this->synced_pattern_refs( $post_id ) );
+			}
+			$id = $this->first_block_owner( array_unique( $refs ), $block_id );
+		}
+		if ( $id ) {
+			return $id;
+		}
+
+		$cache_key = 'ultp_block_owner_' . md5( $block_id );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) && isset( $cached['id'] ) ) {
+			if ( 0 === (int) $cached['id'] ) {
+				return 0;
+			}
+			$id = $this->first_block_owner( array( (int) $cached['id'] ), $block_id );
+			if ( $id ) {
+				return $id;
+			}
+		}
+
+		global $wpdb;
+		// Saved block stylesheets name their blocks; meta_key is indexed, so this is a cheap hint.
+		$hints = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_ultp_css' AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 20", '%' . $wpdb->esc_like( '.ultp-block-' . $block_id ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$id    = $this->first_block_owner( $hints, $block_id );
+		if ( ! $id ) {
+			$candidates = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s AND post_type <> 'revision' AND post_status <> 'trash' ORDER BY ID DESC LIMIT 1000", '%' . $wpdb->esc_like( $block_id ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$id         = $this->first_block_owner( $candidates, $block_id );
+		}
+		// A found post is re-verified on every read; a miss is kept briefly so new content is picked up.
+		set_transient( $cache_key, array( 'id' => $id ), $id ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+		return $id;
+	}
+
+	/**
+	 * First candidate whose own saved content holds the block.
+	 *
+	 * Matches the content search: not a revision, not trashed, block ID present in the raw
+	 * content, and the block is in the post's block tree.
+	 *
+	 * @param array  $candidates Post IDs.
+	 * @param string $block_id   Validated block ID.
+	 * @return int Post ID, or 0.
+	 */
+	private function first_block_owner( $candidates, $block_id ) {
+		foreach ( $candidates as $candidate ) {
+			$post = get_post( (int) $candidate );
+			if ( ! $post || 'revision' === $post->post_type || 'trash' === $post->post_status || false === stripos( (string) $post->post_content, $block_id ) ) {
+				continue;
+			}
+			$blocks = BlockStyleSource::get_blocks( (int) $post->ID );
+			if ( ! is_wp_error( $blocks ) && $this->style_tree_has_id( $blocks, $block_id ) ) {
+				return (int) $post->ID;
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * Synced pattern posts a post references, including patterns nested in patterns.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array Pattern post IDs.
+	 */
+	private function synced_pattern_refs( $post_id ) {
+		if ( ! isset( $this->synced_pattern_refs[ $post_id ] ) ) {
+			$this->synced_pattern_refs[ $post_id ] = array();
+			$post                                  = get_post( $post_id );
+			if ( $post && false !== strpos( (string) $post->post_content, '<!-- wp:block ' ) ) {
+				$blocks = BlockStyleSource::get_blocks( (int) $post->ID );
+				if ( ! is_wp_error( $blocks ) ) {
+					$this->synced_pattern_refs[ $post_id ] = $this->block_refs( $blocks );
+				}
+			}
+		}
+		return $this->synced_pattern_refs[ $post_id ];
+	}
+
+	/**
+	 * Collect `core/block` refs from a block tree.
+	 *
+	 * @param array $blocks Block tree from BlockStyleSource::get_blocks().
+	 * @return array Referenced post IDs.
+	 */
+	private function block_refs( $blocks ) {
+		$refs = array();
+		foreach ( $blocks as $block ) {
+			if ( 'core/block' === ( $block['blockName'] ?? '' ) && isset( $block['attrs']['ref'] ) && is_numeric( $block['attrs']['ref'] ) ) {
+				$refs[] = (int) $block['attrs']['ref'];
+			}
+			if ( ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
+				$refs = array_merge( $refs, $this->block_refs( $block['innerBlocks'] ) );
+			}
+		}
+		return $refs;
+	}
+
 	private function style_tree_has_id( $blocks, $id ) {
 		foreach ( $blocks as $block ) {
 			if ( 0 === strpos( $block['blockName'], 'ultimate-post/' ) && ( $block['attrs']['blockId'] ?? null ) === $id ) { return true; }

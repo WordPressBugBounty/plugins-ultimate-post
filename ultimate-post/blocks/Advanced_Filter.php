@@ -96,6 +96,31 @@ class Advanced_Filter {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register' ) );
+		add_filter( 'render_block_data', array( $this, 'inherit_current_post_id' ), 10, 3 );
+	}
+
+	/**
+	 * Give a select filter the post ID saved on its advanced filter block.
+	 *
+	 * The editor saves `currentPostId` on the advanced filter block but not on the select
+	 * filters inside it, so without this each select filter searches for the post that holds it.
+	 *
+	 * @param array          $parsed_block Block being rendered.
+	 * @param array          $source_block Block before filtering.
+	 * @param \WP_Block|null $parent_block Parent block when rendered as an inner block.
+	 * @return array
+	 */
+	public function inherit_current_post_id( $parsed_block, $source_block = array(), $parent_block = null ) {
+		if (
+			is_array( $parsed_block ) && isset( $parsed_block['blockName'] ) && 'ultimate-post/filter-select' === $parsed_block['blockName']
+			&& isset( $parsed_block['attrs'] ) && is_array( $parsed_block['attrs'] ) && empty( $parsed_block['attrs']['currentPostId'] )
+			&& isset( $parent_block->parsed_block['attrs'] ) && is_array( $parent_block->parsed_block['attrs'] )
+			&& $parent_block instanceof \WP_Block && 'ultimate-post/advanced-filter' === $parent_block->name
+			&& ! empty( $parent_block->parsed_block['attrs']['currentPostId'] ) && is_scalar( $parent_block->parsed_block['attrs']['currentPostId'] )
+		) {
+			$parsed_block['attrs']['currentPostId'] = (string) $parent_block->parsed_block['attrs']['currentPostId'];
+		}
+		return $parsed_block;
 	}
 
 	/**

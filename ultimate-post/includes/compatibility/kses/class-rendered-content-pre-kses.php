@@ -26,7 +26,9 @@ class Rendered_Content_Pre_Kses {
 	 * @since 5.1.9
 	 */
 	public function __construct() {
-		add_filter( 'pre_kses', array( $this, 'ultp_pre_kses_rendered_content' ), 10, 2 );   // no <style>/<script> code shown as text in rendered content.
+		// Priority 9: before core's wp_pre_kses_less_than() (10), which encodes the `<!--` of a comment that
+		// has a `<` before its first `>`, and so prints the comment as text.
+		add_filter( 'pre_kses', array( $this, 'ultp_pre_kses_rendered_content' ), 9, 2 );   // no <style>/<script> code shown as text in rendered content.
 	}
 
 	/**
@@ -49,6 +51,8 @@ class Rendered_Content_Pre_Kses {
 	 *   leave the noscript's raw-text state early and read the rest as markup.
 	 * - The CSS of a <style>, such as the one the Pagination block saves from the Site Editor's Patterns
 	 *   screen, is added with wp_add_inline_style() instead, so it still applies.
+	 * - An HTML comment is kept, with every `<` and `>` in it encoded. Nothing inside a comment is shown by
+	 *   the browser, so this changes nothing on the page, and wp_kses() can no longer print it as text.
 	 *
 	 * If the filtering cannot finish, nothing is returned.
 	 *
@@ -58,7 +62,7 @@ class Rendered_Content_Pre_Kses {
 	 * @return string
 	 */
 	public function ultp_pre_kses_rendered_content( $content, $allowed_html ) {
-		if ( ! is_string( $content ) || ! is_array( $allowed_html ) || ! preg_match( '/<\/?(?:script|noscript)\b|<style\b/i', $content ) ) {
+		if ( ! is_string( $content ) || ! is_array( $allowed_html ) || ! preg_match( '/<\/?(?:script|noscript)\b|<style\b|<!--/i', $content ) ) {
 			return $content;
 		}
 		if ( ultimate_post()->rendered_content_allowed_html() !== $allowed_html ) {
@@ -67,8 +71,13 @@ class Rendered_Content_Pre_Kses {
 
 		// Removing an element can join the text on either side into a new tag, such as
 		// `<scr<script>x</script>ipt>`, so repeat the filter until a pass changes nothing.
+		// An HTML comment is matched first and whole, so a comment that mentions an element, such as
+		// `<!-- the <script> below -->`, is not cut at that text along with its `-->` and the markup after it.
+		// Its body is read up to the first `-->` (or the end) without backtracking, so a long comment cannot
+		// reach the PCRE backtrack limit, which would make the filter return nothing.
 		$pattern = '@'
-			. '(?P<style><style\b[^>]*>)(?P<css>.*?)</style\b[^>]*>'
+			. '(?P<comment><!--)(?P<comment_body>[^-]*+(?:-(?!->)[^-]*+)*+)(?:-->|\z)'
+			. '|(?P<style><style\b[^>]*>)(?P<css>.*?)</style\b[^>]*>'
 			. '|<style\b[^>]*>'
 			. '|(?P<embed><script\b[^>]*>)\s*</script\b[^>]*>'
 			. '|<script\b[^>]*>.*?</script\b[^>]*>'
@@ -102,10 +111,23 @@ class Rendered_Content_Pre_Kses {
 	 * Replacement for one match of the pattern in ultp_pre_kses_rendered_content().
 	 *
 	 * @since 5.1.4
-	 * @param array $element preg match, with the named groups style, css, embed, noscript and body.
+	 * @param array $element preg match, with the named groups comment, comment_body, style, css, embed,
+	 *                       noscript and body.
 	 * @return string Text to keep in place of the match.
 	 */
 	private function ultp_filter_rendered_element( $element ) {
+		if ( ! empty( $element['comment'] ) ) {
+			/*
+			 * Kept as a comment, with every `<` and `>` in it encoded:
+			 * - No element can start inside it, and `<!-->` or `--!>`, where the browser ends a comment early,
+			 *   no longer end it.
+			 * - wp_pre_kses_less_than() no longer encodes the comment's own `<!--` because of a `<` in it.
+			 * - The legacy wp_kses() parser ends a comment that spans lines at its first `>`, and prints the
+			 *   rest as text. The only `>` left is the one of `-->`.
+			 * A comment that is never closed is closed at the end of the content, so it is not printed as text.
+			 */
+			return '<!--' . str_replace( array( '<', '>' ), array( '&lt;', '&gt;' ), $element['comment_body'] ) . '-->';
+		}
 		if ( ! empty( $element['style'] ) ) {
 			$this->enqueue_content_css( $element['css'] );
 			return '';
