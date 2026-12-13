@@ -510,7 +510,7 @@ class Advanced_Filter {
 					'role'                => 'button',
 					'data-blockId'        => $attr['blockId'],
 					'data-is-active'      => 'false',
-					'data-builder'        => esc_attr( ultimate_post()->get_builder_attr( 'archiveBuilderFilter' ) ),
+					'data-builder'        => ultimate_post()->encode_shortcode_brackets( esc_attr( ultimate_post()->get_builder_attr( 'archiveBuilderFilter' ) ) ),
 					'data-current-postid' => $current_page_post_id,
 					'data-filter-label'   => isset( $attr['allText'] ) ? $attr['allText'] : 'All',
 				)
@@ -577,7 +577,7 @@ class Advanced_Filter {
 					'data-blockId'        => $attr['blockId'],
 					'aria-expanded'       => 'false',
 					'aria-label'          => 'Select Filter (' . $attr['type'] . ')',
-					'data-builder'        => esc_attr( ultimate_post()->get_builder_attr( 'archiveBuilderFilter' ) ),
+					'data-builder'        => ultimate_post()->encode_shortcode_brackets( esc_attr( ultimate_post()->get_builder_attr( 'archiveBuilderFilter' ) ) ),
 					'data-current-postid' => $current_page_post_id,
 					'data-filter-label'   => isset( $def_value['name'] ) ? $def_value['name'] : 'All',
 				)

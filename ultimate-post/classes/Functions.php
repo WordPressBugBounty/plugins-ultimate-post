@@ -459,6 +459,26 @@ class Functions {
 	}
 
 	/**
+	 * Neutralize shortcode delimiters in already-escaped, request-derived text.
+	 *
+	 * Builder templates are re-scanned by do_shortcode() in get_post_content(), so square
+	 * brackets that reach the rendered output — as element text or as an attribute value — are
+	 * parsed as shortcodes on the next pass. esc_html()/esc_attr() encode < > & " ' but leave
+	 * [ and ] intact, so an attacker-controlled value such as the search query can smuggle
+	 * shortcode syntax through. Encoding the brackets to their HTML entities keeps the visible
+	 * text and any JS-read attribute value identical (the browser decodes &#91;/&#93; back to
+	 * [ and ]) while making the later do_shortcode() pass unable to read them as a shortcode.
+	 * Call this AFTER esc_html()/esc_attr(); those do not touch [ or ], so no double-encoding.
+	 *
+	 * @since v.5.2.3
+	 * @param string $text Already HTML- or attribute-escaped text.
+	 * @return string Text with [ and ] encoded as &#91; and &#93;.
+	 */
+	public function encode_shortcode_brackets( $text ) {
+		return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), (string) $text );
+	}
+
+	/**
 	 * Builder Attributes
 	 *
 	 * @since v.1.0.0
@@ -492,7 +512,7 @@ class Functions {
 		if ( $type == 'archiveBuilderFilter' ) {
 			return $builder_data ? $builder_data : '';
 		}
-		return $builder_data ? 'data-builder="' . esc_attr( $builder_data ) . '"' : '';
+		return $builder_data ? 'data-builder="' . $this->encode_shortcode_brackets( esc_attr( $builder_data ) ) . '"' : '';
 	}
 
 

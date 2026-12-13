@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.2.2
+Stable tag: 5.2.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -221,6 +221,9 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.2.3 – 13 December 2026 =
+* Security: The Breadcrumb and Archive Title blocks on search results pages no longer let a search term be read as a shortcode
+
 = 5.2.2 – 9 December 2026 =
 * Fix: Menu block now switches to the hamburger icon below its breakpoint on the front end
 * Fix: Slow page loads and timeouts on large sites using Advanced Filters

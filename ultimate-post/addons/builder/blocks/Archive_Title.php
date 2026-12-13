@@ -138,14 +138,14 @@ class Archive_Title {
 			$overlay_style = apply_filters( 'ultp_archive_title_overlay_style', '', $attr, $data );
 			$overlay_style = ultimate_post()->filtered_style_value( $overlay_style );
 
-			$name = ( $attr['titleShow'] && $data['title'] ) ? '<' . tag_escape( $attr['titleTag'] ) . ' class="ultp-archive-name" ' . ( null !== $name_style ? 'style="' . esc_attr( $name_style ) . '"' : '' ) . '>' . $prefix . esc_html( $data['title'] ) . '</' . tag_escape( $attr['titleTag'] ) . '>' : '';
+			$name = ( $attr['titleShow'] && $data['title'] ) ? '<' . tag_escape( $attr['titleTag'] ) . ' class="ultp-archive-name" ' . ( null !== $name_style ? 'style="' . esc_attr( $name_style ) . '"' : '' ) . '>' . $prefix . ultimate_post()->encode_shortcode_brackets( esc_html( $data['title'] ) ) . '</' . tag_escape( $attr['titleTag'] ) . '>' : '';
 
 			$excerpt = ( $attr['excerptShow'] && $data['desc'] ) ? '<div class="ultp-archive-desc">' . wp_kses_post( $data['desc'] ) . '</div>' : '';
 
 				// Prefix
 		switch ( $attr['layout'] ) {
 			case 1:
-				$img        = ( $attr['showImage'] && $data['image'] ) ? '<img class="ultp-archive-image" src="' . esc_url( $data['image'] ) . '" alt="' . esc_attr( $data['title'] ) . '"/>' : '';
+				$img        = ( $attr['showImage'] && $data['image'] ) ? '<img class="ultp-archive-image" src="' . esc_url( $data['image'] ) . '" alt="' . ultimate_post()->encode_shortcode_brackets( esc_attr( $data['title'] ) ) . '"/>' : '';
 				$post_loop .= $img . $name . $excerpt;
 				break;
 			case 2:
