@@ -51,6 +51,7 @@ class Author_Box {
 				Author Name Settings
 			============================*/
 			'authorNameTag'   => 'h4',
+			'authorLinkDisable' => false,
 
 			/*
 			============================
@@ -138,7 +139,9 @@ class Author_Box {
 							$content         .= '<div class="ultp-post-author-details">';
 								$content     .= '<div class="ultp-post-author-title">';
 									$content .= $attr['writtenByShow'] ? '<span class="ultp-post-author-written-by">' . wp_kses( $attr['writtenByText'], ultimate_post()->ultp_allowed_html_tags() ) . '</span>' : '';
-									$content .= '<' . tag_escape( $attr['authorNameTag'] ) . ' class="ultp-post-author-name"><a href="' . esc_url( get_author_posts_url( $_post->post_author ) ) . '">' . esc_html( $post_author ? $post_author->display_name : '' ) . '</a></' . tag_escape( $attr['authorNameTag'] ) . '>';
+									$author_name = esc_html( $post_author ? $post_author->display_name : '' );
+									$author_name = ! empty( $attr['authorLinkDisable'] ) ? '<span>' . $author_name . '</span>' : '<a href="' . esc_url( get_author_posts_url( $_post->post_author ) ) . '">' . $author_name . '</a>';
+									$content    .= '<' . tag_escape( $attr['authorNameTag'] ) . ' class="ultp-post-author-name">' . $author_name . '</' . tag_escape( $attr['authorNameTag'] ) . '>';
 								$content     .= '</div>';
 
 								$content .= ( $attr['metaShow'] && $attr['metaPosition'] == 'top' ? $author_meta : '' );

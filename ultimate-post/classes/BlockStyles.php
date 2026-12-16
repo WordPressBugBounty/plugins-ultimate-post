@@ -280,9 +280,13 @@ class BlockStyles {
 		return in_array( $unit, array( '', 'px', '%', 'em', 'rem', 'vh', 'vw', 'vmin', 'vmax', 'ch', 'ex', 'pt' ), true ) ? $unit : '';
 	}
 
-	/** The unit stored for a device, then the shared unit, then the fallback; an empty unit counts as unset, as in the editor. */
+	/**
+	 * The unit stored for a device, then the shared unit, then the desktop unit, then the fallback; an
+	 * empty unit counts as unset, as in the editor. A range without a unit picker stores a unit only for
+	 * desktop (its default), so tablet and mobile take that one.
+	 */
 	private function device_unit( $value, $device, $fallback ) {
-		foreach ( array( 'u' . $device, 'unit' ) as $field ) {
+		foreach ( array( 'u' . $device, 'unit', 'ulg' ) as $field ) {
 			if ( ! empty( $value[ $field ] ) && is_string( $value[ $field ] ) ) {
 				return $value[ $field ];
 			}

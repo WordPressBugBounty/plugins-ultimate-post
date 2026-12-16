@@ -338,6 +338,40 @@ final class Request_Validation {
 						'enum' => array( 'publish', 'draft' ),
 					),
 				);
+			case 'builder_export_action':
+				return array(
+					'id' => array(
+						'type'     => 'integer',
+						'minimum'  => 1,
+						'required' => true,
+					),
+				);
+			case 'builder_import_action':
+				$meta_value = array( 'type' => array( 'string', 'integer', 'number' ) );
+				return array(
+					'title'   => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'type'    => array(
+						'type'     => 'string',
+						'enum'     => array( 'header', 'footer', 'archive', 'singular', '404', 'front_page' ),
+						'required' => true,
+					),
+					'content' => array(
+						'type'     => 'string',
+						'required' => true,
+					),
+					'meta'    => array(
+						'type'                 => 'object',
+						'properties'           => array(
+							'container_width' => $meta_value,
+							'sidebar'         => $meta_value,
+							'widget_area'     => $meta_value,
+						),
+						'additionalProperties' => false,
+					),
+				);
 			default:
 				return array();
 		}

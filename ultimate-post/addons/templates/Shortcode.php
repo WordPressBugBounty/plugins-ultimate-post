@@ -80,8 +80,9 @@ class Shortcode {
 						}
 
 						$content .= $content_post->post_content;
-						$content  = do_blocks( $content );
-						$content  = do_shortcode( $content );
+						// Shortcodes before blocks, so visitor input in block output (search query, comments) is never parsed as a shortcode.
+						$content = do_shortcode( $content );
+						$content = do_blocks( $content );
 						$content  = str_replace( ']]>', ']]&gt;', $content );
 						$content  = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );
 						$content  = preg_replace( '/^(?:<br\s*\/?>\s*)+/', '', $content );

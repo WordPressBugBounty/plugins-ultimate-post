@@ -15,6 +15,7 @@ class Advanced_Search {
 			'blockId'                 => '',
 			// General Content Setting
 			'searchFormStyle'         => 'input1',
+			'searchBtnReverse'        => false,
 			'searchPopup'             => false,
 			'searchPopupIconStyle'    => 'popup-icon1',
 			'searchAjaxEnable'        => true,
@@ -151,7 +152,7 @@ class Advanced_Search {
 	public function renderSearchForm( $searchFormStyle, $searchBtnText, $searchBtnIcon, $attr ) {
 		$dt          = is_search() ? get_search_query( true ) : '';
 		$searchForm  = '';
-		$searchForm .= '<div class="ultp-searchform-content ultp-searchform-' . esc_attr( $searchFormStyle ) . '">';
+		$searchForm .= '<div class="ultp-searchform-content ultp-searchform-' . esc_attr( $searchFormStyle ) . ( ! empty( $attr['searchBtnReverse'] ) ? ' ultp-search-btn-reverse' : '' ) . '">';
 		$searchForm .= '<div class="ultp-search-inputwrap"> <input type="text" value="' . esc_attr( $dt ) . '" class="ultp-searchres-input"  placeholder="' . esc_attr( $attr['searchInputPlaceholder'] ) . '"/> <span class="ultp-search-clear" data-blockid="' . esc_attr( $attr['blockId'] ) . '">' . wp_kses( ultimate_post()->get_svg_icon( 'close_line' ), ultimate_post()->rendered_content_allowed_html() ) . '</span> </div>';
 		$searchForm .= wp_kses( $this->renderSearchButton( false, $attr['searchBtnText'], $attr['searchBtnIcon'], $attr['searchButtonText'] ), ultimate_post()->rendered_content_allowed_html() );
 		$searchForm .= '</div>';

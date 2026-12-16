@@ -101,7 +101,7 @@ final class BlockStyleSource {
 		error_log( 'PostX: block styles for source ' . $id . ' were not generated (limits: ' . BlockStyleInput::MAX_NODES . ' blocks, ' . BlockStyleInput::MAX_BYTES . ' bytes, depth 32): ' . $error->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 	}
 	public static function preview_authorized( $id ) {
-		return is_int( $id ) && is_user_logged_in() && self::can_edit( $id ) && is_preview() && isset( $_GET['preview_id'], $_GET['preview_nonce'] ) && self::target( wp_unslash( $_GET['preview_id'] ) ) === $id && is_string( $_GET['preview_nonce'] ) && wp_verify_nonce( wp_unslash( $_GET['preview_nonce'] ), 'post_preview_' . $id );
+		return is_int( $id ) && is_user_logged_in() && self::can_edit( $id ) && is_preview() && isset( $_GET['preview_id'], $_GET['preview_nonce'] ) && self::target( sanitize_text_field( wp_unslash( $_GET['preview_id'] ) ) ) === $id && is_string( $_GET['preview_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['preview_nonce'] ) ), 'post_preview_' . $id );
 	}
 	/** Current user's autosave wins; legacy CSS transients are never consulted. */
 	public static function get_preview_css( $post_id ) {

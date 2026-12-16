@@ -53,11 +53,14 @@ class Promo_Links {
 
 		$offer = self::live_offer( self::campaign( 'plugin_link_offers', array() ) );
 		if ( $offer ) {
-			$url  = Xpo::generate_utm_link(
-				array(
-					'utmKey' => $offer['utm_key'],
-				)
+			$utm_args = array(
+				'utmKey' => $offer['utm_key'],
 			);
+			if ( ! empty( $offer['url'] ) ) {
+				$utm_args['url']  = $offer['url'];
+				$utm_args['hash'] = '';
+			}
+			$url  = Xpo::generate_utm_link( $utm_args );
 			$text = $offer['text'];
 		}
 

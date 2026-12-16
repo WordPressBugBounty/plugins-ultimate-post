@@ -48,11 +48,36 @@ class ULTP_Initialization {
 		new Kses_Filters();               // SVG tags, CSS properties and functions, and the `url` attribute kept by wp_kses().
 		new Rendered_Content_Pre_Kses();  // no <style>/<script> code shown as text in rendered content.
 
+		add_action( 'init', array( $this, 'register_jsx_runtime_fallback' ), 1 );    // `react-jsx-runtime` before WP 6.6.
 		add_action( 'enqueue_block_editor_assets', array( $this, 'register_block_scripts_editor_area' ) );    // Only editor.
+		add_action( 'enqueue_block_assets', array( $this, 'enqueue_block_editor_canvas_styles' ) );    // Editor iframe canvas.
 		add_action( 'admin_enqueue_scripts', array( $this, 'register_option_panel_scripts_callback' ) );    // Option Panel.
 		register_activation_hook( ULTP_PATH . 'ultimate-post.php', array( $this, 'plugin_activation_hook' ) );
 		add_action( 'activated_plugin', array( $this, 'ultp_plugin_activation' ) ); // Plugin Activation Call.
 		// new Notice();
+	}
+
+	/**
+	 * Register the `react-jsx-runtime` script where WordPress doesn't (before 6.6).
+	 *
+	 * The bundles load the JSX runtime from WordPress (`window.ReactJSXRuntime`) instead of
+	 * shipping their own copy. WordPress 6.6+ registers that script; on older versions a small
+	 * fallback built on `window.React` is registered under the same handle and added to the
+	 * `wp-element` dependencies, so every script that loads the bundles, the Pro add-on's
+	 * included, gets it.
+	 *
+	 * @since 5.2.4
+	 * @return void
+	 */
+	public function register_jsx_runtime_fallback() {
+		$scripts = wp_scripts();
+		if ( isset( $scripts->registered['react-jsx-runtime'] ) ) {
+			return;
+		}
+		wp_register_script( 'react-jsx-runtime', ULTP_URL . 'assets/js/react-jsx-runtime-fallback.js', array( 'react' ), ULTP_VER, false );
+		if ( isset( $scripts->registered['wp-element'] ) && ! in_array( 'react-jsx-runtime', $scripts->registered['wp-element']->deps, true ) ) {
+			$scripts->registered['wp-element']->deps[] = 'react-jsx-runtime';
+		}
 	}
 
 	/**
@@ -309,13 +334,13 @@ class ULTP_Initialization {
 		/* === Installation Wizard === */
 		if ( $is_wizard ) {
 			wp_enqueue_style( 'wp-components' );
-			wp_enqueue_script( 'ultp-initial-setup-script', ULTP_URL . 'assets/js/ultp_initial_setup_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-initial-setup-script', ULTP_URL . 'assets/js/ultp_initial_setup_min.js', array( 'react-jsx-runtime', 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components' ), ULTP_VER, true );
 			wp_set_script_translations( 'ultp-initial-setup-script', 'ultimate-post', ULTP_PATH . 'languages/' );
 		}
 
 		/* === Builder And Setting Pannel === */
 		if ( 'post' === $screen->base && 'ultp_builder' === $post_type ) {
-			wp_enqueue_script( 'ultp-conditions-script', ULTP_URL . 'addons/builder/assets/js/conditions.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-components', 'wp-plugins', 'wp-data', 'wp-editor', 'wp-blocks', 'wp-hooks' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-conditions-script', ULTP_URL . 'addons/builder/assets/js/conditions.js', array( 'react-jsx-runtime', 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-components', 'wp-plugins', 'wp-data', 'wp-editor', 'wp-blocks', 'wp-hooks' ), ULTP_VER, true );
 			wp_localize_script(
 				'ultp-conditions-script',
 				'ultp_condition',
@@ -331,7 +356,7 @@ class ULTP_Initialization {
 		/* === Dashboard === */
 		if ( $is_settings ) {
 			wp_enqueue_style( 'wp-components' );
-			wp_enqueue_script( 'ultp-dashboard-script', ULTP_URL . 'assets/js/ultp_dashboard_min.js', array( 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components', 'wp-blocks', 'wp-data', 'wp-hooks' ), ULTP_VER, true );
+			wp_enqueue_script( 'ultp-dashboard-script', ULTP_URL . 'assets/js/ultp_dashboard_min.js', array( 'react-jsx-runtime', 'wp-i18n', 'wp-element', 'wp-api-fetch', 'wp-api-request', 'wp-components', 'wp-blocks', 'wp-data', 'wp-hooks' ), ULTP_VER, true );
 			wp_localize_script(
 				'ultp-dashboard-script',
 				'ultp_dashboard_pannel',
@@ -361,6 +386,25 @@ class ULTP_Initialization {
 	}
 
 	/**
+	 * Load the block styles inside the iframed editor canvas.
+	 *
+	 * Styles enqueued on enqueue_block_editor_assets stay outside the iframe; the canvas
+	 * only gets styles enqueued on enqueue_block_assets. Same handles, so no duplicates.
+	 *
+	 * @return void
+	 */
+	public function enqueue_block_editor_canvas_styles() {
+		if ( ! is_admin() ) {
+			return;
+		}
+		wp_enqueue_style( 'ultp-style', ULTP_URL . 'assets/css/style.min.css', array(), ULTP_VER );
+		wp_enqueue_style( 'ultp-blocks-editor-css', ULTP_URL . 'assets/css/blocks.editor.css', array(), ULTP_VER );
+		if ( is_rtl() ) {
+			wp_enqueue_style( 'ultp-blocks-editor-rtl-css', ULTP_URL . 'assets/css/rtl.css', array(), ULTP_VER );
+		}
+	}
+
+	/**
 	 * Enqueue backend CSS and JS scripts for the block editor.
 	 *
 	 * @since v.1.0.0
@@ -373,7 +417,7 @@ class ULTP_Initialization {
 		if ( $pagenow === 'widgets.php' ) {
 			$depends = 'wp-edit-widgets';
 		}
-		wp_enqueue_script( 'ultp-blocks-editor-script', ULTP_URL . 'assets/js/editor.blocks.js', array( 'wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-api-fetch', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-hooks', $depends ), ULTP_VER, true );
+		wp_enqueue_script( 'ultp-blocks-editor-script', ULTP_URL . 'assets/js/editor.blocks.js', array( 'react-jsx-runtime', 'wp-i18n', 'wp-element', 'wp-blocks', 'wp-components', 'wp-api-fetch', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-hooks', $depends ), ULTP_VER, true );
 		wp_enqueue_style( 'ultp-blocks-editor-css', ULTP_URL . 'assets/css/blocks.editor.css', array(), ULTP_VER );
 		if ( is_rtl() ) {
 			wp_enqueue_style( 'ultp-blocks-editor-rtl-css', ULTP_URL . 'assets/css/rtl.css', array(), ULTP_VER );
@@ -416,6 +460,7 @@ class ULTP_Initialization {
 			'ultp_data',
 			array(
 				'url'                => ULTP_URL,
+				'wp_version'         => get_bloginfo( 'version' ),
 				'ajax'               => admin_url( 'admin-ajax.php' ),
 				'security'           => wp_create_nonce( 'ultp-admin-nonce' ),
 				'hide_import_btn'    => ultimate_post()->get_setting( 'hide_import_btn' ),

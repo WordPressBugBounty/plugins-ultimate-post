@@ -14,7 +14,7 @@ if ( $attr['catShow'] ) {
 		$cat_taxonomy   = apply_filters( 'ultp_post_category_taxonomy', 'category', $attr );
 		$cat_taxonomy   = is_string( $cat_taxonomy ) && '' !== $cat_taxonomy ? $cat_taxonomy : 'category';
 		$category      .= '<div class="ultp-category-in' . ( '' !== $cat_wrap_class ? ' ' . esc_attr( $cat_wrap_class ) : '' ) . '">';
-			$cat        = get_the_terms( $post_id, $cat_taxonomy );
+			$cat        = ultimate_post()->sort_terms_hierarchically( get_the_terms( $post_id, $cat_taxonomy ) );
 	if ( ! empty( $cat ) ) {
 		$max_tax = isset( $attr['maxTaxonomy'] ) && $attr['maxTaxonomy'] ? ( $attr['maxTaxonomy'] == '0' ? 0 : $attr['maxTaxonomy'] ) : 30;
 

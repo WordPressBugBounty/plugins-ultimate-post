@@ -236,6 +236,16 @@ class Xpo {
 				'medium'   => 'bfcm-plugin-meta',
 				'campaign' => 'postx-dashboard',
 			),
+			'regular_sale_meta'     => array(
+				'source'   => 'db-postx',
+				'medium'   => 'plugin-meta',
+				'campaign' => 'postx-dashboard',
+			),
+			'holiday_sale_meta'     => array(
+				'source'   => 'db-postx',
+				'medium'   => 'holiday-plugin-meta',
+				'campaign' => 'postx-dashboard',
+			),
 			'base_price_meta'       => array(
 				'source'   => 'db-postx-plugin-meta',
 				'medium'   => 'base-price',

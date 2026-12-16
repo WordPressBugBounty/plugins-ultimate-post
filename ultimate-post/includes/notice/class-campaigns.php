@@ -46,12 +46,16 @@ final class Campaigns {
 			'ultp_helloBar_base_price_2026',
 			'ultp_helloBar_birthday_sale_2026_v1',
 			'ultp_helloBar_black_friday_2026_v1',
+			'ultp_helloBar_regular_sale_2026_v1',
+			'ultp_helloBar_holiday_sale_2026_v1',
 		);
 	}
 
 	/**
 	 * Sales for the "Upgrade to Pro" link on the Plugins page. The first live one replaces the link's
 	 * text and UTM key; outside them it reads "Upgrade to Pro". Dates as for campaigns.
+	 * An optional `url` sends the link to that page, with no #pricing anchor, instead of the PostX
+	 * product page.
 	 *
 	 * @return array[]
 	 */
@@ -74,6 +78,20 @@ final class Campaigns {
 				'end'     => '2026-12-06 23:59 Asia/Dhaka',
 				'text'    => __( 'Upgrade to Pro & Save Up to 60% This Black Friday!', 'ultimate-post' ),
 				'utm_key' => 'black_friday_meta',
+			),
+			array(
+				'start'   => '2026-12-14 00:00 Asia/Dhaka',
+				'end'     => '2026-12-21 23:59 Asia/Dhaka',
+				'text'    => __( 'Upgrade to Pro - Up to 40% Off', 'ultimate-post' ),
+				'utm_key' => 'regular_sale_meta',
+				'url'     => 'https://www.wpxpo.com/product/postx/pricing/',
+			),
+			array(
+				'start'   => '2026-12-22 00:00 Asia/Dhaka',
+				'end'     => '2027-01-17 23:59 Asia/Dhaka',
+				'text'    => __( 'Upgrade to Pro - Up to 50% Off', 'ultimate-post' ),
+				'utm_key' => 'holiday_sale_meta',
+				'url'     => 'https://www.wpxpo.com/product/postx/pricing/',
 			),
 		);
 	}

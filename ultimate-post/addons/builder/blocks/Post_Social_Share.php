@@ -121,6 +121,9 @@ class Post_Social_Share {
 			'mail'      => 'mailto:?body=' . $post_link,
 			'reddit'    => 'https://www.reddit.com/submit?url=' . $post_link,
 			'skype'     => 'https://web.skype.com/share?url=' . $post_link,
+			'telegram'  => 'https://t.me/share/url?url=' . $post_link,
+			'bluesky'   => 'https://bsky.app/intent/compose?text=' . $post_link,
+			'threads'   => 'https://www.threads.net/intent/post?text=' . $post_link,
 		);
 		return isset( $shareLink[ $key ] ) ? $shareLink[ $key ] : '';
 	}

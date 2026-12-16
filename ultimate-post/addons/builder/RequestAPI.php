@@ -84,6 +84,34 @@ class RequestAPI {
 				),
 			)
 		);
+		register_rest_route(
+			'ultp/v2',
+			'/builder_export/',
+			array(
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, 'builder_export_action' ),
+					'permission_callback' => function () {
+						return current_user_can( 'manage_options' );
+					},
+					'args'                => Request_Validation::args( 'builder_export_action' ),
+				),
+			)
+		);
+		register_rest_route(
+			'ultp/v2',
+			'/builder_import/',
+			array(
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, 'builder_import_action' ),
+					'permission_callback' => function () {
+						return current_user_can( 'manage_options' );
+					},
+					'args'                => Request_Validation::args( 'builder_import_action' ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -141,6 +169,101 @@ class RequestAPI {
 		return $arg;
 	}
 
+
+	/**
+	 * Builder template meta carried by export and import, keyed by its name in the export file.
+	 *
+	 * @var array
+	 */
+	private $transfer_meta = array(
+		'container_width' => '_ultp_container_width',
+		'sidebar'         => '_ultp_builder_sidebar',
+		'widget_area'     => '_ultp_builder_widget_area',
+	);
+
+	/**
+	 * Export one Site Builder template as data for a JSON file.
+	 *
+	 * Conditions are left out: they point at this site's posts, terms and authors. CSS is left out
+	 * too; import regenerates it from the blocks.
+	 *
+	 * @param \WP_REST_Request $server Request.
+	 * @return array|\WP_Error Export data.
+	 */
+	public function builder_export_action( $server ) {
+		$valid = Request_Validation::validate( $server->get_params(), 'builder_export_action' );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		$id   = absint( $server->get_param( 'id' ) );
+		$post = get_post( $id );
+		if ( ! $post || 'ultp_builder' !== $post->post_type ) {
+			return new \WP_Error( 'ultp_template_not_found', __( 'Template not found.', 'ultimate-post' ), array( 'status' => 404 ) );
+		}
+		$type = get_post_meta( $id, '_ultp_builder_type', true );
+		$meta = array();
+		foreach ( $this->transfer_meta as $key => $meta_key ) {
+			$meta[ $key ] = (string) get_post_meta( $id, $meta_key, true );
+		}
+		return array(
+			'success' => true,
+			'data'    => array(
+				'kind'    => 'ultp_builder_template',
+				'version' => 1,
+				'plugin'  => ULTP_VER,
+				'title'   => $post->post_title,
+				'type'    => $type ? $type : 'archive',
+				'content' => $post->post_content,
+				'meta'    => $meta,
+			),
+		);
+	}
+
+	/**
+	 * Import a Site Builder template from an export file, as a draft without conditions.
+	 *
+	 * The content goes through wp_insert_post(), so it is filtered like any post content for a user
+	 * without unfiltered_html. Block CSS is regenerated from the imported blocks.
+	 *
+	 * @param \WP_REST_Request $server Request.
+	 * @return array|\WP_Error New template ID.
+	 */
+	public function builder_import_action( $server ) {
+		$valid = Request_Validation::validate( $server->get_params(), 'builder_import_action' );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+		$params  = $server->get_params();
+		$post_id = wp_insert_post(
+			array(
+				'post_type'    => 'ultp_builder',
+				'post_status'  => 'draft',
+				'post_title'   => sanitize_text_field( $params['title'] ),
+				'post_content' => wp_slash( $params['content'] ), // wp_insert_post() unslashes; block JSON escapes must keep their backslashes.
+				'post_author'  => get_current_user_id(),
+			),
+			true
+		);
+		if ( is_wp_error( $post_id ) ) {
+			return $post_id;
+		}
+		update_post_meta( $post_id, '_ultp_builder_type', sanitize_key( $params['type'] ) );
+		$meta = isset( $params['meta'] ) && is_array( $params['meta'] ) ? $params['meta'] : array();
+		foreach ( $this->transfer_meta as $key => $meta_key ) {
+			if ( isset( $meta[ $key ] ) && '' !== (string) $meta[ $key ] ) {
+				update_post_meta( $post_id, $meta_key, sanitize_text_field( (string) $meta[ $key ] ) );
+			}
+		}
+		$styles = Styles::regenerate_block_css( $post_id );
+		if ( is_wp_error( $styles ) ) {
+			return $styles;
+		}
+		return array(
+			'success' => true,
+			'id'      => $post_id,
+			'message' => __( 'Template imported as a draft. Set its conditions, then publish it.', 'ultimate-post' ),
+		);
+	}
 
 	/**
 	 * Get Add Default Condition Data

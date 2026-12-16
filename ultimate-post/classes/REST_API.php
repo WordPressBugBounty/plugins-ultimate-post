@@ -517,7 +517,7 @@ class REST_API {
 				// Taxonomy. An add-on may take the terms from another taxonomy (same filter as the front end).
 				$cat_taxonomy = apply_filters( 'ultp_post_category_taxonomy', 'category', $prams );
 				$cat_taxonomy = is_string( $cat_taxonomy ) && '' !== $cat_taxonomy ? $cat_taxonomy : 'category';
-				$cat          = taxonomy_exists( $cat_taxonomy ) ? get_the_terms( $post_id, $cat_taxonomy ) : false;
+				$cat          = taxonomy_exists( $cat_taxonomy ) ? ultimate_post()->sort_terms_hierarchically( get_the_terms( $post_id, $cat_taxonomy ) ) : false;
 
 				if ( ! empty( $cat ) ) {
 					$v = array();

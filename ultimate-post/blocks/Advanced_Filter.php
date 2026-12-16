@@ -64,6 +64,49 @@ class Advanced_Filter {
 	);
 
 	/**
+	 * Put the user's own option text (the `optionLabels` attribute) in place of the default.
+	 *
+	 * Applies to the order, order-by and advanced sort filters. Handles both shapes the option
+	 * builders return: value => text, and a list of array( 'id' => ..., 'name' => ... ).
+	 *
+	 * @param array $data Options.
+	 * @param array $attr Block attributes.
+	 * @return array
+	 */
+	private function apply_option_labels( $data, $attr ) {
+		if ( ! is_array( $data ) || ! in_array( $attr['type'], array( 'order', 'order_by', 'adv_sort' ), true ) || empty( $attr['optionLabels'] ) ) {
+			return $data;
+		}
+		$labels = json_decode( (string) $attr['optionLabels'], true );
+		if ( ! is_array( $labels ) ) {
+			return $data;
+		}
+		$clean = array();
+		foreach ( $labels as $key => $text ) {
+			if ( is_scalar( $text ) && '' !== trim( (string) $text ) ) {
+				$clean[ strtolower( (string) $key ) ] = sanitize_text_field( (string) $text );
+			}
+		}
+		if ( empty( $clean ) ) {
+			return $data;
+		}
+		foreach ( $data as $key => $item ) {
+			if ( is_array( $item ) && isset( $item['id'], $item['name'] ) ) {
+				$id = strtolower( (string) $item['id'] );
+				if ( '_all' !== $id && isset( $clean[ $id ] ) ) {
+					$data[ $key ]['name'] = $clean[ $id ];
+				}
+			} elseif ( is_scalar( $item ) ) {
+				$id = strtolower( (string) $key );
+				if ( '_all' !== $id && isset( $clean[ $id ] ) ) {
+					$data[ $key ] = $clean[ $id ];
+				}
+			}
+		}
+		return $data;
+	}
+
+	/**
 	 * Filter_select_options
 	 *
 	 * @param MIXED | $options (ARRAY).
@@ -137,6 +180,7 @@ class Advanced_Filter {
 			'dropdownOptionsType' => 'all',
 			'dropdownOptions'     => '["_all"]',
 			'allText'             => 'All',
+			'optionLabels'        => '{}',
 			'sPlaceholderText'    => 'Search...',
 			'searchEnabled'       => false,
 			'inlineMultiSelect'   => true,
@@ -228,7 +272,6 @@ class Advanced_Filter {
 
 				if ( ! is_wp_error( $categories ) && ! empty( $categories ) ) {
 					foreach ( $categories as $category ) {
-						$res['_all']            = $allText;
 						$res[ $category->slug ] = $category->name;
 					}
 				}
@@ -251,15 +294,16 @@ class Advanced_Filter {
 				}
 				break;
 			case 'author':
-				if ( ! empty( $ids ) && $ids !== '_all' ) {
-					$authors = ultimate_post()->get_public_authors(
-						array(
-							'number'   => -1,
-							'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ),
-							'include'  => $ids,
-						),
-						$post_types
-					);
+				$author_args = array(
+					'number'   => -1,
+					'role__in' => array( 'administrator', 'editor', 'author', 'contributor' ),
+				);
+				if ( 'all' !== $option && ! empty( $ids ) && '_all' !== $ids ) {
+					$author_args['include'] = wp_parse_id_list( $ids );
+				}
+				// "All" options lists every public author; "Specific" lists only the chosen ones.
+				if ( 'all' === $option || isset( $author_args['include'] ) ) {
+					$authors = ultimate_post()->get_public_authors( $author_args, $post_types );
 
 					foreach ( $authors as $author ) {
 						$res[ $author->ID ] = $author->display_name;
@@ -269,13 +313,13 @@ class Advanced_Filter {
 				break;
 			case 'order':
 				foreach ( $order as $order_item ) {
-					if ( in_array( $order_item['id'], $data_ids, true ) ) {
+					if ( 'all' === $option || in_array( $order_item['id'], $data_ids, true ) ) {
 						$res[ $order_item['id'] ] = $order_item['name'];
 					}
 				}
 				break;
 			case 'order_by':
-				$orders = explode( ',', $ids );
+				$orders = 'all' === $option ? wp_list_pluck( $this->order_by, 'id' ) : explode( ',', $ids );
 				foreach ( $this->order_by as $order_by ) {
 					foreach ( $orders as $order ) {
 						if ( $order_by['id'] === $order ) {
@@ -503,6 +547,9 @@ class Advanced_Filter {
 			if ( null === $data ) {
 				return '';
 			}
+			// Inline style shows each option as its own button: no "All" button.
+			unset( $data['_all'] );
+			$data = $this->apply_option_labels( $data, $attr );
 
 			$btn_wrapper_attrs = get_block_wrapper_attributes(
 				array(
@@ -566,6 +613,7 @@ class Advanced_Filter {
 			if ( null === $data ) {
 				return '';
 			}
+			$data = $this->apply_option_labels( $data, $attr );
 
 			$def_value = ! empty( current( $data ) ) ? current( $data ) : null;
 

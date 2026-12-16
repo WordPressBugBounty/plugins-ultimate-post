@@ -417,9 +417,10 @@ class Functions {
 	 * @param STRING | $alt .
 	 * @param STRING | $srcset .
 	 * @param STRING | $lazy .
+	 * @param BOOL   | $dimensions Print width/height to reserve space (CLS).
 	 * @return STRING
 	 */
-	public function get_image( $attach_id, $size = 'full', $class = '', $alt = '', $srcset = '', $lazy = '' ) {
+	public function get_image( $attach_id, $size = 'full', $class = '', $alt = '', $srcset = '', $lazy = '', $dimensions = true ) {
 		$img_alt     = get_post_meta( $attach_id, '_wp_attachment_image_alt', true );
 		$alt         = $img_alt ? $img_alt : $alt;
 		$alt         = $alt ? ' alt="' . esc_attr( $alt ) . '" ' : '';
@@ -427,7 +428,14 @@ class Functions {
 		$size        = ( ultimate_post()->get_setting( 'disable_image_size' ) == 'yes' && strpos( $size, 'ultp_layout_' ) !== false ) ? 'full' : $size;
 		$lazy_data   = $lazy ? ' loading="lazy"' : '';
 		$srcset_data = $srcset ? ' srcset="' . esc_attr( wp_get_attachment_image_srcset( $attach_id ) ) . '"' : '';
-		return '<img ' . $srcset_data . $lazy_data . $class . $alt . ' src="' . esc_url( (string) wp_get_attachment_image_url( $attach_id, $size ) ) . '" />';
+		$size_data   = '';
+		if ( $dimensions ) {
+			$img_src = wp_get_attachment_image_src( $attach_id, $size );
+			if ( $img_src && ! empty( $img_src[1] ) && ! empty( $img_src[2] ) ) {
+				$size_data = ' width="' . absint( $img_src[1] ) . '" height="' . absint( $img_src[2] ) . '"';
+			}
+		}
+		return '<img ' . $srcset_data . $lazy_data . $size_data . $class . $alt . ' src="' . esc_url( (string) wp_get_attachment_image_url( $attach_id, $size ) ) . '" />';
 	}
 
 	/**
@@ -736,6 +744,54 @@ class Functions {
 	}
 
 	/**
+	 * Keep "Random" order stable across a block's pages.
+	 *
+	 * Plain `rand` reshuffles on every request, so Load More / page 2 / Next repeat posts that page 1
+	 * already showed. A seed made from the block ID and the current time window gives the first render
+	 * and its AJAX pages the same order. The order still changes when the window rolls over.
+	 *
+	 * @param array $args Query args.
+	 * @param array $attr Block attributes.
+	 * @return array Query args.
+	 */
+	public function seed_random_order( $args, $attr ) {
+		if ( ! is_array( $args ) || ! isset( $args['orderby'] ) || 'rand' !== $args['orderby'] ) {
+			return $args;
+		}
+		/**
+		 * Seconds one random order lasts for a block. 0 restores a fresh shuffle on every request.
+		 *
+		 * @param int   $window Seconds. Default one hour.
+		 * @param array $attr   Block attributes.
+		 */
+		$window = absint( apply_filters( 'ultp_random_order_window', HOUR_IN_SECONDS, $attr ) );
+		if ( ! $window ) {
+			return $args;
+		}
+		$block_id               = isset( $attr['blockId'] ) ? (string) $attr['blockId'] : '';
+		$args['ultp_rand_seed'] = absint( crc32( $block_id . '|' . floor( time() / $window ) ) );
+		if ( ! has_filter( 'posts_orderby', array( $this, 'seeded_random_orderby' ) ) ) {
+			add_filter( 'posts_orderby', array( $this, 'seeded_random_orderby' ), 10, 2 );
+		}
+		return $args;
+	}
+
+	/**
+	 * Swap `RAND()` for `RAND(seed)` on queries that seed_random_order() marked.
+	 *
+	 * @param string    $orderby ORDER BY clause.
+	 * @param \WP_Query $query   The query.
+	 * @return string
+	 */
+	public function seeded_random_orderby( $orderby, $query ) {
+		$seed = $query instanceof \WP_Query ? $query->get( 'ultp_rand_seed' ) : '';
+		if ( '' === $seed || false === strpos( $orderby, 'RAND()' ) ) {
+			return $orderby;
+		}
+		return str_replace( 'RAND()', 'RAND(' . absint( $seed ) . ')', $orderby );
+	}
+
+	/**
 	 * Apply access after every extension/early-return query path; empty selections fail closed.
 	 *
 	 * @param array $args Query arguments.
@@ -1014,7 +1070,7 @@ class Functions {
 				$archive_query['orderby'] = 'relevance';
 			}
 
-			return $this->restrict_query_access( apply_filters( 'ultp_archive_query', $archive_query ), $preview );
+			return $this->restrict_query_access( $this->seed_random_order( apply_filters( 'ultp_archive_query', $archive_query ), $attr ), $preview );
 		}
 
 		// When you use load more pagination block for a grid that did not have load more feature,
@@ -1242,7 +1298,7 @@ class Functions {
 		// $query_args['test'] = is_array( $post_type ) && ! empty( $post_type ) ? $post_type : ( 'archiveBuilder' === $post_type ? 'post' : ( is_string( $post_type ) ? json_decode( $post_type ) : $post_type ) );
 		$query_args['wpnonce'] = wp_create_nonce( 'ultp-public-nonce' );
 
-		return $this->restrict_query_access( apply_filters( 'ultp_frontend_query', $query_args ), $preview );
+		return $this->restrict_query_access( $this->seed_random_order( apply_filters( 'ultp_frontend_query', $query_args ), $attr ), $preview );
 	}
 
 	/**
@@ -1468,6 +1524,60 @@ class Functions {
 			$cache[ $key ] = $svg;
 		}
 		return $svg;
+	}
+
+	/**
+	 * A post's terms with each child right after its parent: Parent, Child, Parent 2, Child 2.
+	 *
+	 * Siblings keep the order they came in. A child whose parent is not among the terms stays where a
+	 * top-level term would be. Anything that is not a list of terms comes back unchanged.
+	 *
+	 * @since 5.1.2
+	 * @param mixed $terms Terms, as get_the_terms() returns them.
+	 * @return mixed
+	 */
+	public function sort_terms_hierarchically( $terms ) {
+		if ( ! is_array( $terms ) || count( $terms ) < 2 ) {
+			return $terms;
+		}
+		$ids = array();
+		foreach ( $terms as $term ) {
+			if ( ! $term instanceof \WP_Term ) {
+				return $terms;
+			}
+			$ids[ $term->term_id ] = true;
+		}
+		$children = array();
+		$roots    = array();
+		foreach ( $terms as $term ) {
+			if ( $term->parent && isset( $ids[ $term->parent ] ) && $term->parent !== $term->term_id ) {
+				$children[ $term->parent ][] = $term;
+			} else {
+				$roots[] = $term;
+			}
+		}
+		$sorted = array();
+		$seen   = array();
+		$add    = function ( $term ) use ( &$add, &$sorted, &$seen, $children ) {
+			if ( isset( $seen[ $term->term_id ] ) ) {
+				return;
+			}
+			$seen[ $term->term_id ] = true;
+			$sorted[]               = $term;
+			if ( isset( $children[ $term->term_id ] ) ) {
+				foreach ( $children[ $term->term_id ] as $child ) {
+					$add( $child );
+				}
+			}
+		};
+		foreach ( $roots as $term ) {
+			$add( $term );
+		}
+		// A parent loop leaves terms unvisited: keep them, in their original order.
+		foreach ( $terms as $term ) {
+			$add( $term );
+		}
+		return $sorted;
 	}
 
 	/**
@@ -2147,8 +2257,11 @@ class Functions {
 		} else {
 			global $wp_embed;
 			$content = $wp_embed->autoembed( $content );
-			$content = do_blocks( $content );
+			// Shortcodes before blocks, as core's get_the_block_template_html() does: block output can hold
+			// visitor input (search query, comments), and running do_shortcode() over it would let that
+			// input run shortcodes.
 			$content = do_shortcode( $content );
+			$content = do_blocks( $content );
 		}
 		$content = str_replace( ']]>', ']]&gt;', $content );
 		$content = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );
@@ -2634,7 +2747,7 @@ class Functions {
 	 * format. Without an answer the default text is kept.
 	 *
 	 * @param string   $filter   Filter that answers the other formats: `ultp_builder_post_date_format` or
-	 *                           `ultp_builder_advance_meta_date_format`.
+	 *                           `ultp_builder_advance_meta_date_format`. Any other name returns the default text.
 	 * @param string   $format   Saved format value (metaDateFormat of the block).
 	 * @param bool     $modified True for the modified date, false for the published date.
 	 * @param int|null $post_id  Post the date belongs to, as get_the_date() takes it (null for the current post).
@@ -2643,7 +2756,13 @@ class Functions {
 	 */
 	public function get_builder_date( $filter, $format, $modified, $post_id, $attr ) {
 		$default = $modified ? get_the_modified_date( 'M j, Y', $post_id ) : get_the_date( 'M j, Y', $post_id );
-		return apply_filters( $filter, $default, $format, $post_id, $attr );
+		if ( 'ultp_builder_advance_meta_date_format' === $filter ) {
+			return apply_filters( 'ultp_builder_advance_meta_date_format', $default, $format, $post_id, $attr );
+		}
+		if ( 'ultp_builder_post_date_format' === $filter ) {
+			return apply_filters( 'ultp_builder_post_date_format', $default, $format, $post_id, $attr );
+		}
+		return $default;
 	}
 
 	/**
@@ -3492,6 +3611,9 @@ class Functions {
 			'skype'                    => 'skype_logo_icon_solid',
 			'tiktok_lite_solid'        => 'tiktok_logo_icon_line',
 			'tiktok_solid'             => 'tiktok_logo_icon_circle_solid',
+			'telegram'                 => 'telegram_logo_icon_solid',
+			'bluesky'                  => 'bluesky_logo_icon_solid',
+			'threads'                  => 'threads_logo_icon_solid',
 			'whatsapp'                 => 'whatsapp_logo_icon_solid',
 			'wordpress_lite_solid'     => 'wordpress_logo_icon_solid',
 			'wordpress_solid'          => 'wordpress_logo_icon_2_solid',

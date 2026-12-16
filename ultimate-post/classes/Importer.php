@@ -694,7 +694,7 @@ class Importer {
 					}
 				}
 				$css_saved = $this->save_post_block_css( $post_id );
-				if ( empty( $css_saved['success'] ) ) { throw new \RuntimeException( (string) $css_saved['message'] ); }
+				if ( empty( $css_saved['success'] ) ) { throw new \RuntimeException( (string) $css_saved['message'] ); } // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- caught internally and returned as JSON text, never printed as HTML.
 				$inserted_meta[ $post_id ] = get_post_meta( $post_id, '_ultp_css', true );
 			}
 		}
@@ -1062,7 +1062,7 @@ class Importer {
 		// Content conversion and reference remapping are complete before these derivatives are written.
 		foreach ( $state['pending']['publish'] as $post_id ) {
 			$generated = $this->save_post_block_css( $post_id );
-			if ( empty( $generated['success'] ) ) { throw new \RuntimeException( (string) $generated['message'] ); }
+			if ( empty( $generated['success'] ) ) { throw new \RuntimeException( (string) $generated['message'] ); } // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- caught internally and returned as JSON text, never printed as HTML.
 		}
 
 		// Reserve the original names reversibly. Old IDs/items are deleted only after the entire switch commits.
