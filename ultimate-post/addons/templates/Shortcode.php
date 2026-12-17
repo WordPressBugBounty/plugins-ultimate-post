@@ -87,9 +87,10 @@ class Shortcode {
 						$content  = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );
 						$content  = preg_replace( '/^(?:<br\s*\/?>\s*)+/', '', $content );
 
+						// The content is filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser).
 						// The template's CSS stays outside wp_kses(), which would turn the `>` of a child selector
 						// into `&gt;`. It comes from build_css_for_inline_print(), which sanitises it with CSS_Sanitizer::ultp_esc_css().
-						return $css_html . '<div class="ultp-shortcode" data-postid="' . esc_attr( $id ) . '">' . wp_kses( $content, ultimate_post()->rendered_content_allowed_html() ) . '</div>';
+						return $css_html . '<div class="ultp-shortcode" data-postid="' . esc_attr( $id ) . '">' . ultimate_post()->kses_rendered_content( $content ) . '</div>';
 					} finally {
 						// Runs on every exit, including an exception thrown while rendering, so the ID is never left on the stack.
 						unset( self::$expanding_templates[ $expand_key ] );

@@ -406,13 +406,16 @@
 				)
 			: 10;
 		const galleryItems = container.find(".ultp-gallery-item");
-		const loadMoreCount = loadMoreButton[0]
+		const loadMoreCountRaw = loadMoreButton[0]
 			? Number(
 					getComputedStyle(loadMoreButton[0])
 						.getPropertyValue("--ultp-gallery-count")
 						.trim(),
 				)
-			: 0;
+			: NaN;
+		// Without Load More (or when its count style is missing) show every item, not none.
+		const loadMoreCount =
+			loadMoreCountRaw > 0 ? loadMoreCountRaw : galleryItems.length;
 
 		let rootImgCount = loadMoreCount;
 

@@ -95,11 +95,11 @@ class Next_Previous {
 		$wrapper_before      .= '<div ' . ( $attr['advanceId'] ? 'id="' . esc_attr( $attr['advanceId'] ) . '" ' : '' ) . ' class="wp-block-ultimate-post-' . esc_attr( $block_name ) . ' ultp-block-' . esc_attr( $attr['blockId'] ) . ( $attr['className'] ? ' ' . esc_attr( $attr['className'] ) : '' ) . '' . ( $attr['align'] ? ' align' . esc_attr( $attr['align'] ) : '' ) . '">';
 			$wrapper_before  .= '<div class="ultp-block-wrapper">';
 				$content     .= '<div class="ultp-block-nav ' . esc_attr( $next_prev_img ) . '">';
-					$content .= wp_kses( $this->renderHtml( $attr, $arrowLeft, $arrowRight, true ), ultimate_post()->rendered_content_allowed_html() );
+					$content .= ultimate_post()->kses_rendered_content( $this->renderHtml( $attr, $arrowLeft, $arrowRight, true ) );
 		if ( $attr['navDivider'] && $attr['dividerBorderShape'] ) {
 			$content .= '<span class="ultp-divider"></span>';
 		}
-					$content .= wp_kses( $this->renderHtml( $attr, $arrowLeft, $arrowRight, false ), ultimate_post()->rendered_content_allowed_html() );
+					$content .= ultimate_post()->kses_rendered_content( $this->renderHtml( $attr, $arrowLeft, $arrowRight, false ) );
 				$content     .= '</div>';
 			$wrapper_after   .= '</div>';
 		$wrapper_after       .= '</div>';
@@ -124,7 +124,7 @@ class Next_Previous {
 				'title'       => '',
 			);
 			if ( $attr['imageShow'] && has_post_thumbnail( $post_data->ID ) ) {
-				$ctx['image'] = wp_kses( get_the_post_thumbnail( $post_data->ID ), ultimate_post()->rendered_content_allowed_html() );
+				$ctx['image'] = ultimate_post()->kses_rendered_content( get_the_post_thumbnail( $post_data->ID ) );
 			}
 			if ( $attr['dateShow'] ) {
 				$ctx['date'] = esc_html( get_the_date( get_option( 'date_format' ), $post_data->ID ) );

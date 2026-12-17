@@ -54,8 +54,8 @@ function ultp_postx_template_divi_modules() {
 						$post_content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 						// The template's CSS (Divi builder preview only), printed by WordPress and outside
 						// wp_kses(), which would turn the `>` of a child selector into `&gt;`; then the
-						// template's rendered content, filtered by wp_kses().
-						$content = $css . wp_kses( $post_content, ultimate_post()->rendered_content_allowed_html() );
+						// template's rendered content, filtered by wp_kses() with its <noscript> fallbacks kept.
+						$content = $css . ultimate_post()->kses_rendered_content( $post_content );
 					}
 					wp_reset_postdata();
 				}

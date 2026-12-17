@@ -67,7 +67,8 @@ class Post_Excerpt {
 	}
 
 	public function excerpt_word( $charlength = 200 ) {
-		$html = '';
+		$html       = '';
+		$charlength = is_numeric( $charlength ) ? (int) $charlength : 200; // A text value would make mb_substr() throw.
 		++$charlength;
 		$excerpt = get_the_excerpt();
 		if ( mb_strlen( $excerpt ) > $charlength ) {

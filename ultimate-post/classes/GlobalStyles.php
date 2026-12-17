@@ -163,16 +163,28 @@ final class GlobalStyles {
 		if ( ! $found ) {
 			$typos = self::DEFAULT_TYPOS;
 		}
-		$google  = 'yes' === ultimate_post()->get_setting( 'enable_google_fonts' );
-		$imports = array();
-		$vars    = '';
+		$google     = 'yes' === ultimate_post()->get_setting( 'enable_google_fonts' );
+		$imports    = array();
+		$font_faces = array();
+		$vars       = '';
 		foreach ( self::TYPO_KEYS as $key ) {
 			$typo = $typos[ $key ] ?? null;
 			if ( ! is_array( $typo ) ) {
 				continue;
 			}
 			$family = self::value( $typo['family'] ?? '', 'family' );
-			if ( '' !== $family && $google && ! in_array( $family, self::SYSTEM_FONTS, true ) && 0 !== strpos( $family, 'var(' ) ) {
+			// A custom font (PostX > Custom Fonts) is served from its own files: write its @font-face rules
+			// and never ask Google Fonts for it. Off unless a site turns it on with the filter: up to 5.2.4 a
+			// preset never loaded a custom font's files, so turning it on for every site changed the text of
+			// sites whose preset family shares its name with a custom font they uploaded for other uses.
+			if ( '' !== $family && ! isset( $font_faces[ $family ] ) && 0 !== strpos( $family, 'var(' )
+				&& apply_filters( 'ultp_global_style_load_custom_font', false, $family, $key ) ) {
+				$faces = self::custom_font_faces( $family );
+				if ( '' !== $faces ) {
+					$font_faces[ $family ] = $faces;
+				}
+			}
+			if ( '' !== $family && $google && ! isset( $font_faces[ $family ] ) && ! in_array( $family, self::SYSTEM_FONTS, true ) && 0 !== strpos( $family, 'var(' ) ) {
 				$variant = self::weight( $typo['weight'] ?? null ) . ( 'italic' === self::value( $typo['style'] ?? '', 'component' ) ? 'i' : '' );
 				$imports[ $family ][ $variant ] = true;
 			}
@@ -199,7 +211,70 @@ final class GlobalStyles {
 			ksort( $weights );
 			$css .= "@import url('https://fonts.googleapis.com/css?family=" . str_replace( '%20', '+', rawurlencode( (string) $family ) ) . ':' . implode( ',', array_keys( $weights ) ) . "');";
 		}
-		return $css . ':root { ' . $vars . '}';
+		// @font-face after every @import, which must come first in a stylesheet.
+		return $css . implode( '', $font_faces ) . ':root { ' . $vars . '}';
+	}
+
+	/**
+	 * The @font-face rules of a custom font (post type ultp_custom_font) whose title is $family, or ''.
+	 *
+	 * Same lookup and output as BlockStyles writes for a block that uses the font, so a preset and a
+	 * block that pick the same custom font load the same files.
+	 *
+	 * @param string $family Font family, as stored in the preset.
+	 * @return string
+	 */
+	private static function custom_font_faces( $family ) {
+		static $cache = array();
+		if ( isset( $cache[ $family ] ) ) {
+			return $cache[ $family ];
+		}
+		$cache[ $family ] = '';
+		if ( 'true' !== ultimate_post()->get_setting( 'ultp_custom_font' ) ) {
+			return '';
+		}
+		$posts = get_posts(
+			array(
+				'post_type'   => 'ultp_custom_font',
+				'post_status' => 'publish',
+				'title'       => $family,
+				'numberposts' => 1,
+				'order'       => 'ASC',
+			)
+		);
+		if ( ! $posts ) {
+			return '';
+		}
+		$faces = get_post_meta( $posts[0]->ID, '_ultp_font_settings', true );
+		if ( ! is_array( $faces ) ) {
+			return '';
+		}
+		$quoted = "'" . str_replace( array( '\\', "'", '<', '>', "\n", "\r", "\f" ), array( '\\\\', "\\'", '\\3c ', '\\3e ', '\\a ', '\\d ', '\\c ' ), $family ) . "'";
+		$css    = '';
+		foreach ( array_slice( $faces, 0, 100 ) as $face ) {
+			if ( ! is_array( $face ) ) {
+				continue;
+			}
+			$sources = array();
+			foreach ( array(
+				'woff'  => 'woff',
+				'woff2' => 'woff2',
+				'ttf'   => 'TrueType',
+				'svg'   => 'svg',
+				'eot'   => 'eot',
+			) as $field => $format ) {
+				$url = BlockStyleValues::serialize( $face[ $field ] ?? '', array( 'kind' => 'url' ) );
+				if ( is_string( $url ) && '' !== $url ) {
+					$sources[] = 'url("' . $url . '") format(\'' . $format . '\')';
+				}
+			}
+			$weight = isset( $face['weight'] ) ? (string) $face['weight'] : 'normal';
+			if ( $sources && preg_match( '/^(?:normal|bold|[1-9][0-9]{0,2}|1000)$/D', $weight ) ) {
+				$css .= '@font-face{font-family:' . $quoted . ';font-weight:' . $weight . ';font-display:auto;src:' . implode( ',', $sources ) . ';}';
+			}
+		}
+		$cache[ $family ] = $css;
+		return $css;
 	}
 
 	/** Colour and body-background rules, emitted only when the site enables them. */

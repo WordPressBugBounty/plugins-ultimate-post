@@ -104,7 +104,7 @@ class Author_Box {
 			// Author Image
 			$author_image  = '<div class="ultp-post-author-image-section">';
 			// get_userdata() returns false when the post has no valid author (author 0 or a deleted user).
-			$author_image .= wp_kses( get_avatar( $post_author ? $post_author->ID : null, $attr['imgRatio'] ), ultimate_post()->rendered_content_allowed_html() );
+			$author_image .= ultimate_post()->kses_rendered_content( get_avatar( $post_author ? $post_author->ID : null, $attr['imgRatio'] ) );
 			$author_image .= '</div>';
 
 			// The photo sits before the details by default. The two image slots let a replacement move it after them.

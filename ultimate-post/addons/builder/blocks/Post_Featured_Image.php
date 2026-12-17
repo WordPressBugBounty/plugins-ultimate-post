@@ -88,7 +88,7 @@ class Post_Featured_Image {
 					$wrapper_before     .= '<div class="ultp-image-wrapper">';
 						$wrapper_before .= '<div  class="ultp-builder-' . ( $isvideo ? 'video' : 'image' ) . '">';
 							$content    .= '<div class="ultp-' . ( $isvideo ? 'video' : 'image' ) . '-block' . $media_class . '">';
-							$content    .= wp_kses( $isvideo ? $embeded : $img_content, ultimate_post()->rendered_content_allowed_html() );
+							$content    .= ultimate_post()->kses_rendered_content( $isvideo ? $embeded : $img_content );
 						$wrapper_after  .= $media_after . '</div>';
 						$wrapper_after  .= '</div>';
 					$wrapper_after      .= '</div>';

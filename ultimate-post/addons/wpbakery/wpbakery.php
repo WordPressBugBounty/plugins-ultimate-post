@@ -41,8 +41,8 @@ if ( ! class_exists( 'PostX_WPBakery_Widget' ) ) {
 						$the_query->the_post();
 						// The same steps as the_content(), returned instead of echoed, so no output buffer is needed.
 						$post_content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
-						// The template's rendered content, filtered by wp_kses().
-						$output .= wp_kses( $post_content, ultimate_post()->rendered_content_allowed_html() );
+						// The template's rendered content, filtered by wp_kses() with its <noscript> fallbacks kept.
+						$output .= ultimate_post()->kses_rendered_content( $post_content );
 					}
 					wp_reset_postdata();
 				}

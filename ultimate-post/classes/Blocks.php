@@ -218,7 +218,7 @@ class Blocks {
 						$value['attrs']['queryExclude'] = wp_json_encode( $queryArr );
 					}
 					$attr = array_merge( $attr, $value['attrs'] );
-					echo wp_kses( $objectBlock->content( $attr, true ), ultimate_post()->rendered_content_allowed_html() );
+					echo ultimate_post()->kses_rendered_content( $objectBlock->content( $attr, true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses() in kses_rendered_content().
 					die();
 				}
 			}

@@ -280,7 +280,12 @@ class Dashboard {
 						$the_query->the_post();
 						$final = array(
 							'id'     => get_the_ID(),
-							'title'  => get_the_title(),
+							// Plain text for the React list, which escapes it: get_the_title() returns HTML
+							// (e.g. "-" texturized to "&#8211;"), which would show as literal entities. A custom
+							// font keeps its raw title, the exact family name its preview and blocks use.
+							'title'  => 'ultp_custom_font' === $pType
+								? (string) get_post_field( 'post_title', get_the_ID(), 'raw' )
+								: html_entity_decode( get_the_title(), ENT_QUOTES, get_bloginfo( 'charset' ) ),
 							'date'   => get_the_modified_date( 'Y/m/d h:i a' ),
 							'status' => get_post_status(),
 							'edit'   => get_edit_post_link(),

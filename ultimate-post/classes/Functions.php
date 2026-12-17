@@ -9,6 +9,7 @@
 namespace ULTP;
 
 use ULTP\Includes\Compatibility\Kses\Rendered_Content_Allowed_Html;
+use ULTP\Includes\Compatibility\Kses\Rendered_Content_Pre_Kses;
 use ULTP\Includes\Compatibility\Kses\Svg_Allowed_Html;
 use ULTP\Includes\Compatibility\Kses\Text_Allowed_Html;
 use ULTP\Includes\Helper\Xpo;
@@ -1978,6 +1979,21 @@ class Functions {
 
 
 	/**
+	 * Encode HTML for a data-* attribute whose value front-end JS inserts as HTML.
+	 *
+	 * esc_attr() leaves existing entities as they are, so a saved `&lt;img onerror=…&gt;` reaches the
+	 * script as a real tag once the browser decodes the attribute. Encoding every `&` again makes the
+	 * browser hand the script exactly $html: tags already filtered stay, encoded text stays text.
+	 *
+	 * @since 5.2.5
+	 * @param string $html HTML that is already safe to insert (filtered by wp_kses() or escaped).
+	 * @return string Value for a double-quoted HTML attribute.
+	 */
+	public function esc_html_data_attr( $html ) {
+		return htmlspecialchars( (string) $html, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', true );
+	}
+
+	/**
 	 * Get Filter HTML
 	 *
 	 * @since v.1.0.0
@@ -1990,7 +2006,7 @@ class Functions {
 	 */
 	public function filter_html( $filterText = '', $filterType = '', $filterValue = '[]', $filterMobileText = '...', $filterMobile = true ) {
 		$html  = '';
-		$html .= '<ul ' . ( $filterMobile ? 'class="ultp-flex-menu"' : '' ) . ' data-name="' . ( $filterMobileText ? esc_attr( $filterMobileText ) : '&nbsp;' ) . '">';
+		$html .= '<ul ' . ( $filterMobile ? 'class="ultp-flex-menu"' : '' ) . ' data-name="' . ( $filterMobileText ? $this->esc_html_data_attr( esc_html( $filterMobileText ) ) : '&nbsp;' ) . '">'; // flexMenu inserts data-name as HTML, in a title="" and as the link text.
 		$cat   = $this->taxonomy( $filterType );
 		if ( $filterText ) {
 			// Already passed through wp_kses() by the caller, which keeps the allowed HTML.
@@ -2266,7 +2282,8 @@ class Functions {
 		$content = str_replace( ']]>', ']]&gt;', $content );
 		$content = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );
 		$content = preg_replace( '/^(?:<br\s*\/?>\s*)+/', '', $content );
-		echo wp_kses( $content, $this->rendered_content_allowed_html() );
+		// Filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser).
+		echo $this->kses_rendered_content( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses() in kses_rendered_content().
 	}
 
 	/**
@@ -2300,6 +2317,18 @@ class Functions {
 	 */
 	public function rendered_content_allowed_html() {
 		return Rendered_Content_Allowed_Html::get();
+	}
+
+	/**
+	 * Filter rendered content (such as the_content output) with wp_kses() and rendered_content_allowed_html(),
+	 * keeping its <noscript> elements, which the HTML API parser of wp_kses() (WordPress 7.2+) stops at.
+	 *
+	 * @since 5.2.6
+	 * @param string $content Rendered content.
+	 * @return string Filtered content.
+	 */
+	public function kses_rendered_content( $content ) {
+		return Rendered_Content_Pre_Kses::kses_rendered_content( $content );
 	}
 
 	/**

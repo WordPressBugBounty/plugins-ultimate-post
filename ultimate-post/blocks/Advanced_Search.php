@@ -97,6 +97,8 @@ class Advanced_Search {
 		$attr['windowpopupText']        = wp_kses( $attr['windowpopupText'], $allowed_html_tags );
 		$attr['searchnoresult']         = wp_kses( $attr['searchnoresult'], $allowed_html_tags );
 		$attr['moreResultsText']        = wp_kses( $attr['moreResultsText'], $allowed_html_tags );
+		// searchnoresult and moreResultsText go into data-* attributes that advanced-search.js inserts as
+		// HTML: they are written with esc_html_data_attr(), not esc_attr(), so entities stay text.
 		$attr['searchButtonText']       = wp_kses( $attr['searchButtonText'], $allowed_html_tags );
 		$attr['searchInputPlaceholder'] = wp_kses( $attr['searchInputPlaceholder'], $allowed_html_tags );
 
@@ -107,7 +109,7 @@ class Advanced_Search {
 		$wraper_before .= '<div class="ultp-block-wrapper">';
 		$content       .= wp_kses(
 			'<div class="ultp-search-container ultp-search-frontend' . ( $attr['searchPopup'] ? ' ultp-search-animation-' . esc_attr( $attr['popupAnimation'] ) : '' ) . '"  data-ajax="' . esc_attr( $attr['searchAjaxEnable'] ) . '" data-gosearch="' . esc_attr( $attr['enableSearchPage'] ) . '" data-enablenewtab="' . esc_attr( $attr['btnNewTab'] ) . '" data-blockId="' . esc_attr( $attr['blockId'] ) . '"
-                    data-image="' . esc_attr( $attr['resImageEnable'] ) . '"  data-author="' . esc_attr( $attr['resAuthEnable'] ) . '" data-date="' . esc_attr( $attr['resDateEnable'] ) . '" data-excerpt="' . esc_attr( $attr['resExcerptEnable'] ) . '" data-excerptLimit="' . esc_attr( $attr['resExcerptLimit'] ) . '" data-allresult="' . esc_attr( $attr['moreResultsbtn'] ) . '" data-catEnable="' . esc_attr( $attr['resCatEnable'] ) . '"  data-postno="' . esc_attr( $attr['moreResultPosts'] ) . '" ' . ( $attr['searchPopup'] ? 'data-popuptype="' . esc_attr( $attr['popupAnimation'] ) . '" ' : '' ) . ' ' . ( $attr['searchAjaxEnable'] ? 'data-noresultext="' . esc_attr( $attr['searchnoresult'] ) . '" ' : '' ) . ' ' . ( $attr['moreResultsbtn'] ? 'data-viewmoretext="' . esc_attr( $attr['moreResultsText'] ) . '" ' : '' ) . ' data-popupposition="' . esc_attr( $attr['searchPopupPosition'] ) . '" ' . $data_var . '>',
+                    data-image="' . esc_attr( $attr['resImageEnable'] ) . '"  data-author="' . esc_attr( $attr['resAuthEnable'] ) . '" data-date="' . esc_attr( $attr['resDateEnable'] ) . '" data-excerpt="' . esc_attr( $attr['resExcerptEnable'] ) . '" data-excerptLimit="' . esc_attr( $attr['resExcerptLimit'] ) . '" data-allresult="' . esc_attr( $attr['moreResultsbtn'] ) . '" data-catEnable="' . esc_attr( $attr['resCatEnable'] ) . '"  data-postno="' . esc_attr( $attr['moreResultPosts'] ) . '" ' . ( $attr['searchPopup'] ? 'data-popuptype="' . esc_attr( $attr['popupAnimation'] ) . '" ' : '' ) . ' ' . ( $attr['searchAjaxEnable'] ? 'data-noresultext="' . ultimate_post()->esc_html_data_attr( $attr['searchnoresult'] ) . '" ' : '' ) . ' ' . ( $attr['moreResultsbtn'] ? 'data-viewmoretext="' . ultimate_post()->esc_html_data_attr( $attr['moreResultsText'] ) . '" ' : '' ) . ' data-popupposition="' . esc_attr( $attr['searchPopupPosition'] ) . '" ' . $data_var . '>',
 			ultimate_post()->rendered_content_allowed_html()
 		);
 		if ( $attr['searchPopup'] ) {

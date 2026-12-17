@@ -1,4 +1,19 @@
 == Changelog ==
+= 5.2.6 – 17 December 2026 =
+* Fix: Custom font loading in Global Style presets is opt-in to avoid unintended font changes
+* Fix: Lazy-loaded image data URIs are preserved without allowing unsafe content through KSES
+
+= 5.2.5 – 17 December 2026 =
+* Security: Advanced Search "no result" and "more results" texts and the filter's mobile label are kept as text on the front end, so saved entities can no longer become HTML
+* New: Move selected posts up and down to set their order
+* Fix: Custom fonts chosen in Global Style presets now load on the front end
+* Fix: Outline flash when a hover border is added to a block
+* Fix: Gallery block shows every image when Load More is off
+* Fix: Titles with special characters show correctly in PostX dashboard lists
+* Fix: Fatal error in the Post Excerpt block when the excerpt limit is not a number
+* Fix: Post content cut off after the first image on WordPress 7.2 when a lazy-load plugin adds noscript image fallbacks, in Site Builder templates, headers and footers, the PostX shortcode, Divi and WPBakery
+* Fix: Very large style, script or noscript blocks could leave builder content blank
+
 = 5.2.4 – 15 December 2026 =
 * New: Export and import Site Builder templates
 * New: Bluesky, Threads and Telegram share options in the Post Social Share block

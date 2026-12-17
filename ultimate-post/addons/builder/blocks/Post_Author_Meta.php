@@ -82,7 +82,7 @@ class Post_Author_Meta {
 			}
 			if ( $attr['authMetAvatar'] ) {
 				$content     .= '<div class="ultp-authMeta-avatar">';
-					$content .= wp_kses( get_avatar( $author_id, 32 ), ultimate_post()->rendered_content_allowed_html() );
+					$content .= ultimate_post()->kses_rendered_content( get_avatar( $author_id, 32 ) );
 				$content     .= '</div>';
 			}
 			if ( $attr['authMetaLabel'] ) {

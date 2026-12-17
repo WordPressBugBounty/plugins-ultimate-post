@@ -191,7 +191,7 @@ class Advance_Post_Meta {
 				$authContent .= wp_kses( $icons['author'], ultimate_post()->rendered_content_allowed_html() );
 			}
 			if ( $attr['authImgShow'] ) {
-				$authContent .= wp_kses( get_avatar( $author_id, 32 ), ultimate_post()->rendered_content_allowed_html() );
+				$authContent .= ultimate_post()->kses_rendered_content( get_avatar( $author_id, 32 ) );
 			}
 			if ( $attr['authLabelShow'] ) {
 				$authContent .= '<span class="ultp-auth-label">' . wp_kses( $attr['authLabel'], $allowed_html_tags ) . '</span>';

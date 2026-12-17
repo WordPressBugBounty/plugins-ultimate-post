@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.2.4
+Stable tag: 5.2.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -221,35 +221,19 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
-= 5.2.4 – 15 December 2026 =
-* New: Export and import Site Builder templates
-* New: Bluesky, Threads and Telegram share options in the Post Social Share block
-* New: Text alignment option for the Archive Title block
-* New: Change the text of the Advanced Sort Filter and Order By Filter blocks
-* New: Option to turn off the author link in the Post Author Box block
-* New: Support section on the PostX dashboard
-* Update: December and holiday sale offers on the PostX dashboard and the Plugins page
-* Update: Blocks use Block API version 3
-* Update: Plugin name is now "Post Grid & Slider Layouts – PostX"
-* Update: Tested up to WordPress 7.2 and ready for React 19
-* Security: Shortcodes in PostX templates run before blocks, so visitor input such as a search term is never run as a shortcode
-* Fix: Press Enter to split an Advanced List or Button Group item into a new one
-* Fix: Templates in the Accordion, Advanced List, Advanced Filter, Button Group and Menu blocks
-* Fix: Menu block layout in the editor
-* Fix: Random posts in Archive Builder no longer show duplicates
-* Fix: Layout shift (CLS) while the page loads
-* Fix: Preset typography font size
-* Fix: Clear button position in the Search block
-* Fix: Number of slides per device in sliders
-* Fix: "All Content" text in the Advanced Filter block when inline display is off
-* Fix: Terms sort in their parent and child order
-* Fix: Units for tablet and mobile settings
-* Fix: List block icons now look the same in the editor and on the front end
-* Fix: Image caption stays centred when an image block is aligned
-* Fix: Page no longer scrolls behind the video popup
-* Fix: Site Builder dashboard layout
+= 5.2.6 – 17 December 2026 =
+* Fix: Custom font loading in Global Style presets is opt-in to avoid unintended font changes
+* Fix: Lazy-loaded image data URIs are preserved without allowing unsafe content through KSES
 
-= 5.2.3 – 13 December 2026 =
-* Security: The Breadcrumb and Archive Title blocks on search results pages no longer let a search term be read as a shortcode
+= 5.2.5 – 17 December 2026 =
+* Security: Advanced Search "no result" and "more results" texts and the filter's mobile label are kept as text on the front end, so saved entities can no longer become HTML
+* New: Move selected posts up and down to set their order
+* Fix: Custom fonts chosen in Global Style presets now load on the front end
+* Fix: Outline flash when a hover border is added to a block
+* Fix: Gallery block shows every image when Load More is off
+* Fix: Titles with special characters show correctly in PostX dashboard lists
+* Fix: Fatal error in the Post Excerpt block when the excerpt limit is not a number
+* Fix: Post content cut off after the first image on WordPress 7.2 when a lazy-load plugin adds noscript image fallbacks, in Site Builder templates, headers and footers, the PostX shortcode, Divi and WPBakery
+* Fix: Very large style, script or noscript blocks could leave builder content blank
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/ultimate-post/trunk/changelog.txt).
