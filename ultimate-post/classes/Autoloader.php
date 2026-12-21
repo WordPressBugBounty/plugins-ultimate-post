@@ -17,6 +17,7 @@ final class Autoloader {
 		'ultp\\blockstyles' => 'classes/BlockStyles.php',
 		'ultp\\blockstyleschema' => 'classes/BlockStyleSchema.php',
 		'ultp\\globalstyles' => 'classes/GlobalStyles.php',
+		'ultp\\googlefonts' => 'classes/GoogleFonts.php',
 		'ultp\\blocks' => 'classes/Blocks.php',
 		'ultp\\blocks\\advance_post_meta' => 'addons/builder/blocks/Advance_Post_Meta.php',
 		'ultp\\blocks\\advanced_filter' => 'blocks/Advanced_Filter.php',

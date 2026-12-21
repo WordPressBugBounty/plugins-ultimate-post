@@ -285,6 +285,50 @@
 		$(this).parents(".ultp-block-toc").find(".ultp-block-toc-body").hide();
 	});
 
+	// Site Builder templates save an empty list: build it from the post's headings.
+	$(".ultp-block-toc[data-tags]").each(function () {
+		const $body = $(this).find(".ultp-block-toc-body");
+		const $content = $(".ultp-builder-content").first();
+		if (!$content.length) {
+			return;
+		}
+		// A list saved from the template's own headings is replaced.
+		$body.children(".ultp-toc-lists").remove();
+		const listTag = $body.hasClass("ultp-block-toc-style2") ? "ol" : "ul";
+		const newList = () => $("<" + listTag + ' class="ultp-toc-lists"></' + listTag + ">");
+		const $root = newList();
+		// Each entry: a heading level and the <li> under which deeper headings nest.
+		const stack = [{ level: 0, $li: null, $list: $root }];
+		$content.find($(this).attr("data-tags")).each(function () {
+			const text = $(this).text().trim();
+			if (!text) {
+				return;
+			}
+			const level = Number(this.tagName.substring(1));
+			if (!this.id) {
+				let id = text.replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_") || "ultp_toc";
+				while (document.getElementById(id)) {
+					id += "_";
+				}
+				this.id = id;
+			}
+			while (stack.length > 1 && stack[stack.length - 1].level >= level) {
+				stack.pop();
+			}
+			const top = stack[stack.length - 1];
+			if (!top.$list) {
+				top.$list = newList().appendTo(top.$li);
+			}
+			const $li = $("<li></li>")
+				.append($("<a></a>").attr("href", "#" + this.id).text(text))
+				.appendTo(top.$list);
+			stack.push({ level, $li, $list: null });
+		});
+		if ($root.children().length) {
+			$body.append($root);
+		}
+	});
+
 	$(".ultp-toc-lists li a").on("click", function () {
 		$([document.documentElement, document.body]).animate(
 			{

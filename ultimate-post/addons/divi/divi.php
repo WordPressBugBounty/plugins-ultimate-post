@@ -5,7 +5,9 @@ add_action( 'et_builder_ready', 'ultp_postx_template_divi_modules' );
 
 function ultp_postx_template_divi_modules() {
 
-	if ( ! class_exists( 'ET_Builder_Module' ) ) {
+	// Divi 5 can fire et_builder_ready more than once in a request (registering third-party modules,
+	// then loading its module framework): the module is declared and registered once.
+	if ( ! class_exists( 'ET_Builder_Module' ) || class_exists( 'PostX_Template_Module', false ) ) {
 		return; }
 
 	// init() writes $name and $icon_path, which ET_Builder_Module may not declare. The attribute stops
@@ -49,7 +51,22 @@ function ultp_postx_template_divi_modules() {
 					while ( $the_query->have_posts() ) {
 						$the_query->the_post();
 						// Builder preview only. The <style> element is printed by WordPress (build_css_for_inline_print()).
-						$css = in_array( 'et-fb', $body_class ) ? ultimate_post()->build_css_for_inline_print( $templates, true, true ) : '';
+						// Divi 5's builder renders this module in a preview of the page (et_vb_preview_id) and copies
+						// only the module's HTML into its canvas, without the page's enqueued styles.
+						$in_builder = in_array( 'et-fb', $body_class, true )
+							|| ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() )
+							|| ( is_preview() && isset( $_GET['et_vb_preview_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of Divi's builder preview.
+						$css        = $in_builder ? ultimate_post()->build_css_for_inline_print( $templates, true, true ) : '';
+						if ( ! $css ) {
+							// Front end: enqueue the template's CSS, as the [postx_template] shortcode does.
+							do_action(
+								'ultp_enqueue_postx_block_css',
+								array(
+									'post_id' => $templates,
+									'css'     => '',
+								)
+							);
+						}
 						// The same steps as the_content(), returned instead of echoed, so no output buffer is needed.
 						$post_content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
 						// The template's CSS (Divi builder preview only), printed by WordPress and outside

@@ -26,7 +26,7 @@ if ( $ultp_is_block_theme ) {
 		// Returned instead of echoed, so no output buffer is needed.
 		$ultp_header = ultimate_post()->get_block_template_part( 'header' );
 		// Filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser).
-		echo '<header class="wp-block-template-part">' . ultimate_post()->kses_rendered_content( $ultp_header ) . '</header>';
+		echo '<header class="wp-block-template-part">' . ultimate_post()->kses_rendered_content( $ultp_header ) . '</header>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses() in kses_rendered_content().
 	}
 } else {
 	get_header();
@@ -57,7 +57,7 @@ if ( $ultp_is_block_theme ) {
 		$ultp_footer = ultimate_post()->get_block_template_part( 'footer' );
 		if ( $ultp_footer ) {
 			// Filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser).
-			echo '<footer class="wp-block-template-part">' . ultimate_post()->kses_rendered_content( $ultp_footer ) . '</footer>';
+			echo '<footer class="wp-block-template-part">' . ultimate_post()->kses_rendered_content( $ultp_footer ) . '</footer>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses() in kses_rendered_content().
 		}
 	}
 	// wp_head(); // all ready wp head declared in header, i can not find any conflict to check that, if you find any conflict for removing then use it

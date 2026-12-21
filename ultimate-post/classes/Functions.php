@@ -27,6 +27,23 @@ defined( 'ABSPATH' ) || exit;
 class Functions {
 
 	/**
+	 * Depth of Site Builder template rendering in get_post_content().
+	 *
+	 * @var int
+	 */
+	public static $rendering_builder = 0;
+
+	/**
+	 * Depth of PostX template rendering (Site Builder templates and [postx_template]), where
+	 * shortcodes run before blocks. Synced patterns get their own shortcodes run then
+	 * (ULTP_Initialization::pattern_shortcodes()).
+	 *
+	 * @var int
+	 */
+	public static $rendering_template = 0;
+
+
+	/**
 	 * Funtion
 	 *
 	 * @since v.3.2.4
@@ -645,9 +662,11 @@ class Functions {
 		$data = array();
 		if ( is_array( $attr ) ) {
 			foreach ( $attr as $val ) {
-				if ( is_object( $val ) && isset( $val->value ) ) { // Skip anything that is not a { value, label } item.
+				if ( is_object( $val ) && isset( $val->value ) ) {
 					$data[] = $val->value;
-				}
+				} elseif ( is_numeric( $val ) && absint( $val ) > 0 ) { // Lists saved by older versions hold plain IDs.
+					$data[] = absint( $val );
+				} // Anything else is skipped.
 			}
 		}
 		return $data;
@@ -2277,7 +2296,15 @@ class Functions {
 			// visitor input (search query, comments), and running do_shortcode() over it would let that
 			// input run shortcodes.
 			$content = do_shortcode( $content );
-			$content = do_blocks( $content );
+			// Lets blocks tell they are rendered inside a Site Builder template (Table of Contents).
+			++self::$rendering_builder;
+			++self::$rendering_template;
+			try {
+				$content = do_blocks( $content );
+			} finally {
+				--self::$rendering_builder;
+				--self::$rendering_template;
+			}
 		}
 		$content = str_replace( ']]>', ']]&gt;', $content );
 		$content = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );

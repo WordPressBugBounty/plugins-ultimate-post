@@ -41,6 +41,7 @@ class Builder {
 			$this->header_id = $header_id;
 			if ( $this->is_block_theme ) {
 				add_action( 'wp_head', array( $this, 'ultp_header_builder_template' ) );
+				add_filter( 'render_block_core/template-part', array( $this, 'hide_theme_template_part' ), 10, 2 );
 			} else {
 				switch ( $this->theme_name ) {
 					case 'astra':
@@ -64,6 +65,7 @@ class Builder {
 			);
 			if ( $this->is_block_theme ) {
 				add_action( 'wp_footer', array( $this, 'ultp_footer_builder_template' ) );
+				add_filter( 'render_block_core/template-part', array( $this, 'hide_theme_template_part' ), 10, 2 );
 			} else {
 				switch ( $this->theme_name ) {
 					case 'astra':
@@ -80,6 +82,29 @@ class Builder {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Block themes: leave out the theme's header or footer template part when a PostX header or
+	 * footer template replaces it.
+	 *
+	 * @since 5.2.7
+	 * @param string $block_content Rendered template part.
+	 * @param array  $block         Parsed block.
+	 * @return string
+	 */
+	public function hide_theme_template_part( $block_content, $block ) {
+		$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
+		$area  = isset( $attrs['area'] ) ? $attrs['area'] : '';
+		if ( ! $area && ! empty( $attrs['slug'] ) ) {
+			$theme = ! empty( $attrs['theme'] ) ? $attrs['theme'] : get_stylesheet();
+			$part  = get_block_template( $theme . '//' . $attrs['slug'], 'wp_template_part' );
+			$area  = $part && ! empty( $part->area ) ? $part->area : '';
+		}
+		if ( ( 'header' === $area && $this->header_id ) || ( 'footer' === $area && $this->footer_id ) ) {
+			return '';
+		}
+		return $block_content;
 	}
 
 	public function ultp_header_builder_template() {

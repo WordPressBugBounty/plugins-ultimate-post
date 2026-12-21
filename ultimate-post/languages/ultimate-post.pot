@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: PostX 5.2.6\n"
+"Project-Id-Version: PostX 5.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ultimate-post\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T08:05:50+00:00\n"
+"POT-Creation-Date: 2026-12-21T06:50:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: ultimate-post\n"
@@ -41,7 +41,7 @@ msgstr ""
 
 #: addons/beaver_builder/beaverbuilder.php:9
 #: addons/bricks_builder/bricksbuilder.php:19
-#: addons/divi/divi.php:20
+#: addons/divi/divi.php:22
 #: addons/elementor/Elementor_Widget.php:11
 #: addons/wpbakery/wpbakery.php:62
 msgid "PostX Template"
@@ -65,7 +65,7 @@ msgid "Template Settings"
 msgstr ""
 
 #: addons/beaver_builder/beaverbuilder.php:32
-#: addons/divi/divi.php:27
+#: addons/divi/divi.php:29
 #: addons/oxygen/oxygen.php:65
 #: addons/wpbakery/wpbakery.php:69
 msgid "Select Your Template"
@@ -92,7 +92,7 @@ msgstr ""
 #. translators: %s: Navigation path to the Saved Templates page.
 #: addons/beaver_builder/includes/frontend.php:22
 #: addons/bricks_builder/bricksbuilder.php:72
-#: addons/divi/divi.php:64
+#: addons/divi/divi.php:81
 #: addons/elementor/Elementor_Widget.php:80
 #: addons/oxygen/oxygen.php:57
 #: addons/wpbakery/wpbakery.php:51
@@ -103,7 +103,7 @@ msgstr ""
 #. translators: %s: Navigation path to the Saved Templates page.
 #: addons/beaver_builder/includes/frontend.php:22
 #: addons/bricks_builder/bricksbuilder.php:72
-#: addons/divi/divi.php:64
+#: addons/divi/divi.php:81
 #: addons/elementor/Elementor_Widget.php:80
 #: addons/oxygen/oxygen.php:57
 #: addons/wpbakery/wpbakery.php:51
@@ -118,79 +118,79 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: addons/builder/Builder.php:190
+#: addons/builder/Builder.php:215
 msgid "PostX Builder Settings"
 msgstr ""
 
-#: addons/builder/Builder.php:212
+#: addons/builder/Builder.php:237
 msgid "Enable PostX Single Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:214
+#: addons/builder/Builder.php:239
 msgid "Featured Video"
 msgstr ""
 
-#: addons/builder/Builder.php:219
+#: addons/builder/Builder.php:244
 msgid "Note: "
 msgstr ""
 
-#: addons/builder/Builder.php:219
+#: addons/builder/Builder.php:244
 msgid "Enter Youtube/ Vimeo/ Self Hosted URL"
 msgstr ""
 
-#: addons/builder/Builder.php:220
+#: addons/builder/Builder.php:245
 msgid "Featured Video Caption"
 msgstr ""
 
-#: addons/builder/Builder.php:286
+#: addons/builder/Builder.php:311
 #: addons/builder/assets/js/conditions.js:24
 #: assets/js/ultp_dashboard_min.js:24
 msgid "Container Width"
 msgstr ""
 
-#: addons/builder/Builder.php:290
+#: addons/builder/Builder.php:315
 msgid "Sidebar"
 msgstr ""
 
-#: addons/builder/Builder.php:292
-#: addons/builder/Builder.php:300
+#: addons/builder/Builder.php:317
+#: addons/builder/Builder.php:325
 #: assets/js/editor.blocks.js:2
 msgid "- None -"
 msgstr ""
 
-#: addons/builder/Builder.php:293
+#: addons/builder/Builder.php:318
 msgid "Left Sidebar"
 msgstr ""
 
-#: addons/builder/Builder.php:294
+#: addons/builder/Builder.php:319
 msgid "Right Sidebar"
 msgstr ""
 
-#: addons/builder/Builder.php:298
+#: addons/builder/Builder.php:323
 msgid "Select Sidebar(Widget Area)"
 msgstr ""
 
-#: addons/builder/Builder.php:443
-#: addons/builder/Builder.php:444
+#: addons/builder/Builder.php:468
+#: addons/builder/Builder.php:469
 msgctxt "Builder"
 msgid "Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:445
-#: addons/builder/Builder.php:447
+#: addons/builder/Builder.php:470
+#: addons/builder/Builder.php:472
 msgid "Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:446
+#: addons/builder/Builder.php:471
 msgid "Parent Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:448
+#: addons/builder/Builder.php:473
 msgid "View Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:449
-#: addons/builder/Builder.php:450
+#: addons/builder/Builder.php:474
+#: addons/builder/Builder.php:475
 #: addons/custom_font/Custom_Font.php:428
 #: addons/custom_font/Custom_Font.php:429
 #: addons/builder/assets/js/conditions.js:24
@@ -198,23 +198,23 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: addons/builder/Builder.php:451
+#: addons/builder/Builder.php:476
 msgid "Edit Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:452
+#: addons/builder/Builder.php:477
 msgid "Update Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:453
+#: addons/builder/Builder.php:478
 msgid "Search Builder"
 msgstr ""
 
-#: addons/builder/Builder.php:454
+#: addons/builder/Builder.php:479
 msgid "No Builder Found"
 msgstr ""
 
-#: addons/builder/Builder.php:455
+#: addons/builder/Builder.php:480
 msgid "Not Builder found in Trash"
 msgstr ""
 
@@ -283,7 +283,7 @@ msgstr ""
 
 #: addons/custom_font/Custom_Font.php:172
 #: addons/builder/assets/js/conditions.js:24
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 #: assets/js/ultp_dashboard_min.js:24
 msgid "Font Family"
 msgstr ""
@@ -304,7 +304,7 @@ msgstr ""
 
 #: addons/custom_font/Custom_Font.php:297
 #: addons/custom_font/Custom_Font.php:299
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Weight"
 msgstr ""
 
@@ -472,7 +472,7 @@ msgstr ""
 msgid "This SVG file is not a valid SVG font, so it was not uploaded. PostX accepts SVG files only when they contain a font."
 msgstr ""
 
-#: addons/divi/divi.php:31
+#: addons/divi/divi.php:33
 msgid "Pick a Template from your saved ones. Or create a template from: <strong><i>Dashboard > PostX > Saved Templates</i></strong>"
 msgstr ""
 
@@ -515,7 +515,7 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:12
 #: addons/builder/assets/js/conditions.js:24
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:12
 #: assets/js/ultp_dashboard_min.js:24
 msgid "Settings"
@@ -584,12 +584,12 @@ msgid "Pick a Template from your saved ones. Or create a template from: \"Dashbo
 msgstr ""
 
 #: blocks/Advanced_Filter.php:21
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "DESC"
 msgstr ""
 
 #: blocks/Advanced_Filter.php:25
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "ASC"
 msgstr ""
 
@@ -764,26 +764,26 @@ msgstr ""
 msgid "You are not allowed to do this to this item."
 msgstr ""
 
-#: classes/Functions.php:1458
-#: classes/Functions.php:1949
+#: classes/Functions.php:1478
+#: classes/Functions.php:1969
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
 #: assets/js/ultp_initial_setup_min.js:2
 msgid "Previous"
 msgstr ""
 
-#: classes/Functions.php:1459
-#: classes/Functions.php:1954
+#: classes/Functions.php:1479
+#: classes/Functions.php:1974
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
 msgid "Next"
 msgstr ""
 
-#: classes/Functions.php:2239
+#: classes/Functions.php:2259
 msgid "Your browser does not support the video tag."
 msgstr ""
 
-#: classes/Functions.php:2991
+#: classes/Functions.php:3032
 msgid "- Select Template -"
 msgstr ""
 
@@ -972,11 +972,11 @@ msgstr ""
 msgid "You are not allowed to create imported terms."
 msgstr ""
 
-#: classes/Initialization.php:209
+#: classes/Initialization.php:211
 msgid "PostX - Gutenberg Post Blocks"
 msgstr ""
 
-#: classes/Initialization.php:213
+#: classes/Initialization.php:215
 msgid "PostX Site Builder"
 msgstr ""
 
@@ -1149,8 +1149,8 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:33
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:16
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:17
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:1
 #: assets/js/ultp_dashboard_min.js:29
 #: assets/js/ultp_dashboard_min.js:31
@@ -1180,9 +1180,9 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:13
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:14
 #: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:1
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Pro"
@@ -1270,7 +1270,6 @@ msgid "Save Settings"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:10
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Choose from the suggested options."
 msgstr ""
@@ -1386,43 +1385,43 @@ msgid "Post Grid Blocks"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #1"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #2"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #3"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #4"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #5"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #6"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Grid #7"
 msgstr ""
@@ -1433,25 +1432,25 @@ msgid "Post List Blocks"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post List #1"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post List #2"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post List #3"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post List #4"
 msgstr ""
@@ -1462,13 +1461,13 @@ msgid "Post Slider Blocks"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Slider #1"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Slider #2"
 msgstr ""
@@ -1484,13 +1483,13 @@ msgid "Mega Menu - PostX"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Module #1"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Post Module #2"
 msgstr ""
@@ -1510,7 +1509,7 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Taxonomy"
 msgstr ""
@@ -1526,13 +1525,13 @@ msgid "News Ticker"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "List - PostX"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Button Group"
 msgstr ""
@@ -1545,7 +1544,7 @@ msgid "Row"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Search - PostX"
 msgstr ""
@@ -1562,25 +1561,25 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Accordion"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Tabs"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "PostX Gallery"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:12
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:12
 msgid "Youtube Gallery"
 msgstr ""
@@ -2438,7 +2437,7 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:24
 #: assets/js/editor.blocks.js:10
-#: assets/js/editor.blocks.js:12
+#: assets/js/editor.blocks.js:13
 #: assets/js/ultp_dashboard_min.js:24
 msgid "Search"
 msgstr ""
@@ -2455,7 +2454,7 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:24
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:24
 msgid "Title"
 msgstr ""
@@ -2621,7 +2620,7 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:27
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:27
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Category"
@@ -2654,7 +2653,7 @@ msgid "Template types"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:27
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:27
 msgid "Back"
 msgstr ""
@@ -2668,7 +2667,7 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:28
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:28
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Synchronize"
@@ -2682,8 +2681,8 @@ msgstr ""
 #: addons/builder/assets/js/conditions.js:28
 #: addons/builder/assets/js/conditions.js:29
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:16
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:17
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:28
 #: assets/js/ultp_dashboard_min.js:29
 msgid "Import"
@@ -2764,7 +2763,7 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:30
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:30
 msgid "Dark Mode"
 msgstr ""
@@ -2791,7 +2790,7 @@ msgid "Change Font & Typography"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:31
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 #: assets/js/ultp_dashboard_min.js:31
 msgid "Reset typography"
 msgstr ""
@@ -2953,82 +2952,82 @@ msgid "Unable to load starter sites. Please try again."
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "All Categories"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 #: assets/js/ultp_initial_setup_min.js:1
 msgid "News"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 #: assets/js/ultp_initial_setup_min.js:1
 msgid "Magazine"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 #: assets/js/ultp_initial_setup_min.js:1
 msgid "Blog"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Sports"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Fashion"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Tech"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Travel"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Food"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Movie"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Health"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Gaming"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "NFT"
 msgstr ""
@@ -3054,21 +3053,21 @@ msgid "Latest"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Free or Pro"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Free / Pro"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
 #: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Free"
 msgstr ""
@@ -3085,14 +3084,14 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Two columns"
 msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Three columns"
 msgstr ""
@@ -3109,7 +3108,7 @@ msgstr ""
 
 #: addons/builder/assets/js/conditions.js:32
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 #: assets/js/ultp_dashboard_min.js:32
 msgid "Live Preview"
 msgstr ""
@@ -3322,7 +3321,7 @@ msgstr ""
 
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "None"
 msgstr ""
 
@@ -3393,7 +3392,7 @@ msgid "Accordion Closed"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Style"
 msgstr ""
 
@@ -3461,7 +3460,7 @@ msgid "Accordion Bar Wrapper"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Background"
 msgstr ""
 
@@ -3499,7 +3498,7 @@ msgid "Individual Icon"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Layout"
 msgstr ""
 
@@ -3580,8 +3579,8 @@ msgstr ""
 
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:16
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:17
+#: assets/js/editor.blocks.js:20
 msgid "Typography"
 msgstr ""
 
@@ -3665,7 +3664,7 @@ msgstr ""
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:4
 #: assets/js/editor.blocks.js:5
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Solid"
 msgstr ""
 
@@ -3808,7 +3807,7 @@ msgid "Available Options"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "All"
 msgstr ""
 
@@ -4493,7 +4492,7 @@ msgid "Load More Text…"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Add Item"
 msgstr ""
 
@@ -4729,7 +4728,7 @@ msgid "Link Type"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Link"
 msgstr ""
 
@@ -4799,7 +4798,7 @@ msgid "Enable Dark Image"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Upload Dark Mode Image"
 msgstr ""
 
@@ -4844,7 +4843,7 @@ msgid "Item Icon"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Spacing"
 msgstr ""
 
@@ -5029,7 +5028,7 @@ msgid "Save"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Menu - PostX"
 msgstr ""
 
@@ -5597,7 +5596,7 @@ msgid "Fallback Image"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Post Sorting"
 msgstr ""
 
@@ -5630,7 +5629,7 @@ msgid "Hover Radius"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Height"
 msgstr ""
 
@@ -6521,6 +6520,10 @@ msgid "Heading Table of Contents…"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
+msgid "The list is built from each post’s headings on the front end."
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
 msgid "Tab Text..."
 msgstr ""
 
@@ -6898,7 +6901,7 @@ msgstr ""
 
 #: assets/js/editor.blocks.js:2
 #: assets/js/editor.blocks.js:4
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Size"
 msgstr ""
 
@@ -7391,6 +7394,38 @@ msgid "Horizontal Space"
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
+msgid "Ads"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "Insert Ads in Content"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "Ad Code"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "HTML, JavaScript or a shortcode, such as your AdSense code. Scripts are kept only for users who may post unfiltered HTML (administrators)."
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "After Paragraph"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "Repeat Every (Paragraphs, 0 = No Repeat)"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "Maximum Ads"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
+msgid "Ad"
+msgstr ""
+
+#: assets/js/editor.blocks.js:2
 msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eget faucibus enim. Vivamus ac dui euismod velit convallis consequat. Aliquam eget malesuada nisi. Etiam mauris neque, varius vel blandit non, imperdiet facilisis eros. Aliquam ac odio id mi cursus posuere. Nunc in ex nec justo iaculis sodales. Donec ullamcorper sem non metus eleifend, sed molestie urna egestas. Vestibulum gravida mattis varius. Vivamus nec nulla mi. Nulla varius quam in lorem molestie posuere."
 msgstr ""
 
@@ -7749,7 +7784,7 @@ msgid "Set 0 for get all taxonomy."
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Grid Spacing"
 msgstr ""
 
@@ -8505,7 +8540,7 @@ msgid "Could not load premade designs. Try synchronizing again."
 msgstr ""
 
 #: assets/js/editor.blocks.js:2
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Could not import this design."
 msgstr ""
 
@@ -8547,7 +8582,7 @@ msgid "Templates"
 msgstr ""
 
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Template Kits"
 msgstr ""
 
@@ -8756,7 +8791,7 @@ msgid "Post Number of Comments"
 msgstr ""
 
 #: assets/js/editor.blocks.js:3
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Name"
 msgstr ""
 
@@ -8918,7 +8953,7 @@ msgid "PostX Color"
 msgstr ""
 
 #: assets/js/editor.blocks.js:4
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Customize"
 msgstr ""
 
@@ -8952,7 +8987,7 @@ msgid "Select image"
 msgstr ""
 
 #: assets/js/editor.blocks.js:4
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Gradient"
 msgstr ""
 
@@ -9189,12 +9224,23 @@ msgid "Search for more"
 msgstr ""
 
 #: assets/js/editor.blocks.js:10
-#: assets/js/editor.blocks.js:12
 msgid "Could not load search results."
 msgstr ""
 
 #: assets/js/editor.blocks.js:10
 msgid "No results found."
+msgstr ""
+
+#: assets/js/editor.blocks.js:10
+msgid "Search and pick to add. Use the arrows to change the order."
+msgstr ""
+
+#: assets/js/editor.blocks.js:10
+msgid "Search and pick to add."
+msgstr ""
+
+#: assets/js/editor.blocks.js:10
+msgid "Search to add…"
 msgstr ""
 
 #. translators: %s: The selected item to move.
@@ -9210,322 +9256,323 @@ msgstr ""
 #. translators: %s: The selected item to remove.
 #. translators: %s: Selected option to remove.
 #: assets/js/editor.blocks.js:13
-#: assets/js/editor.blocks.js:15
+#: assets/js/editor.blocks.js:14
+#: assets/js/editor.blocks.js:16
 msgid "Remove %s"
 msgstr ""
 
-#: assets/js/editor.blocks.js:13
+#: assets/js/editor.blocks.js:14
 msgid "Select an option"
 msgstr ""
 
 #. translators: %s: Option name.
-#: assets/js/editor.blocks.js:14
+#: assets/js/editor.blocks.js:15
 msgid "%s (Pro)"
 msgstr ""
 
 #. translators: %s: Name of the item whose visibility is controlled.
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Visibility for %s"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Could not load designs."
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Premium"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Go Pro"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Importing…"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Custom font size"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Italic"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Underline"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Strikethrough"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Uppercase"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Lowercase"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Capitalize"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Custom Fonts"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "System Fonts"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Google Fonts"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Select Font"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Search fonts"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Google Fonts Disabled"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Text style"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Select Global Style"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Select Global"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Desktop"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Tablet"
 msgstr ""
 
-#: assets/js/editor.blocks.js:16
+#: assets/js/editor.blocks.js:17
 msgid "Mobile"
 msgstr ""
 
 #. translators: %s: Current responsive device.
-#: assets/js/editor.blocks.js:17
+#: assets/js/editor.blocks.js:18
 msgid "Change device (%s)"
 msgstr ""
 
 #. translators: %s: Current measurement unit.
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Change unit (%s)"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Change unit"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Created Date"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Date Modified"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Menu Order"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Random"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Number of Comments"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Search templates"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "News ticker"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Table of Contents"
 msgstr ""
 
-#: assets/js/editor.blocks.js:18
+#: assets/js/editor.blocks.js:19
 msgid "Star Ratings"
 msgstr ""
 
 #. translators: %d: Number of templates in the starter pack.
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "%d template"
 msgid_plural "%d templates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "View Templates"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Go to Site Builder"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Import Template"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Template"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "This template is available in Site Builder."
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "No templates found."
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Could not import this template. Please try again."
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Patterns"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Layout and Advanced Style"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "- Most viewed posts published in the last 24 hours"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "- Most viewed posts published in the last 7 days"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "- Most viewed posts published in the last 30 days"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "- Most viewed posts of all time"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Grid Content Alignment"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Features"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Insert Blocks"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Rename"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Remove preset"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Add gradient"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Add color"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Font Size"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Line Height"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Override Theme Typography"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Font Size & Line Height"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Go Back"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "PostX Settings"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Save changes"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Override Theme Style & Color"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Choose Style"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Editor Width"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Breakpoints"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Tablet (Max Width)"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Mobile (Max Width)"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Youtube Developer API Key"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Enter YouTube Developer API Key"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Enter your YouTube developer API Key"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "YouTube API key setup instructions"
 msgstr ""
 
-#: assets/js/editor.blocks.js:19
+#: assets/js/editor.blocks.js:20
 msgid "Enable Dark Mode Logo(PostX)"
 msgstr ""
 

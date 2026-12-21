@@ -11,6 +11,11 @@ class Post_Content {
 
 		return array(
 			'blockId'        => '',
+			'adEnable'       => false,
+			'adCode'         => '',
+			'adAfter'        => 3,
+			'adRepeat'       => 0,
+			'adMax'          => 1,
 
 			// --------------------------
 			// Advanced Settings
@@ -65,12 +70,52 @@ class Post_Content {
 			$wrapper_before      .= '<div ' . ( $attr['advanceId'] ? 'id="' . esc_attr( $attr['advanceId'] ) . '" ' : '' ) . ' class="wp-block-ultimate-post-' . esc_attr( $block_name ) . ' ultp-block-' . esc_attr( $attr['blockId'] ) . ( $attr['className'] ? ' ' . esc_attr( $attr['className'] ) : '' ) . '' . ( $attr['align'] ? ' align' . esc_attr( $attr['align'] ) : '' ) . '">';
 				$wrapper_before  .= '<div class="ultp-block-wrapper">';
 					$content     .= '<div class="ultp-builder-content" data-postid="' . esc_attr( $post_id ) . '">';
-						// The post's rendered content (the_content), filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser).
-						$content .= ultimate_post()->kses_rendered_content( $post_content );
+						// The post's rendered content (the_content), filtered by wp_kses() with its <noscript> fallbacks kept (WordPress 7.2+ parser), then the block's ads.
+						$content .= $this->insert_ads( ultimate_post()->kses_rendered_content( $post_content ), $attr );
 					$content     .= '</div>';
 				$wrapper_after   .= '</div>';
 			$wrapper_after       .= '</div>';
 		}
 		return $wrapper_before . $content . $wrapper_after;
+	}
+
+	/**
+	 * Insert the block's ad code after the chosen paragraphs of the post content.
+	 *
+	 * The ad code is output as saved. WordPress runs block attributes through wp_kses() when a
+	 * user without the unfiltered_html capability saves them, so only such users can save scripts.
+	 *
+	 * @since 5.2.7
+	 * @param string $content Post content, already filtered.
+	 * @param array  $attr    Block attributes.
+	 * @return string
+	 */
+	private function insert_ads( $content, $attr ) {
+		$code = is_string( $attr['adCode'] ) ? trim( $attr['adCode'] ) : '';
+		if ( ! filter_var( $attr['adEnable'], FILTER_VALIDATE_BOOLEAN ) || '' === $code || is_admin() || is_feed() ) {
+			return $content;
+		}
+		$after  = max( 1, absint( $attr['adAfter'] ) );
+		$repeat = absint( $attr['adRepeat'] );
+		$max    = $repeat ? max( 1, absint( $attr['adMax'] ) ) : 1;
+		$ad     = '<div class="ultp-content-ad">' . do_shortcode( $code ) . '</div>';
+
+		$parts  = explode( '</p>', $content );
+		$last   = count( $parts ) - 1; // No ad after the final paragraph.
+		$out    = '';
+		$placed = 0;
+		foreach ( $parts as $i => $part ) {
+			$out .= $part;
+			if ( $i === $last ) {
+				break;
+			}
+			$out .= '</p>';
+			$n    = $i + 1;
+			if ( $placed < $max && ( $n === $after || ( $repeat && $n > $after && 0 === ( $n - $after ) % $repeat ) ) ) {
+				$out .= $ad;
+				++$placed;
+			}
+		}
+		return $out;
 	}
 }

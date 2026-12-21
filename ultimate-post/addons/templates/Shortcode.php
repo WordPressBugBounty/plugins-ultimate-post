@@ -82,7 +82,13 @@ class Shortcode {
 						$content .= $content_post->post_content;
 						// Shortcodes before blocks, so visitor input in block output (search query, comments) is never parsed as a shortcode.
 						$content = do_shortcode( $content );
-						$content = do_blocks( $content );
+						// Synced patterns in the template get their own shortcodes run (ULTP_Initialization::pattern_shortcodes()).
+						++Functions::$rendering_template;
+						try {
+							$content = do_blocks( $content );
+						} finally {
+							--Functions::$rendering_template;
+						}
 						$content  = str_replace( ']]>', ']]&gt;', $content );
 						$content  = preg_replace( '%<p>&nbsp;\s*</p>%', '', $content );
 						$content  = preg_replace( '/^(?:<br\s*\/?>\s*)+/', '', $content );

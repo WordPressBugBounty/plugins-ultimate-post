@@ -42,6 +42,8 @@ class ULTP_Initialization {
 		add_filter( 'body_class', array( $this, 'add_body_class' ) );  // add body class in front end.
 
 		add_action( 'wp', array( $this, 'popular_posts_tracker_callback' ) );
+		add_filter( 'render_block_ultimate-post/table-of-content', array( $this, 'toc_heading_tags' ), 10, 2 );
+		add_filter( 'render_block_core/block', array( $this, 'pattern_shortcodes' ), 10, 2 );
 		add_action( 'after_setup_theme', array( $this, 'add_image_size' ) );
 		add_filter( 'block_categories_all', array( $this, 'register_category_callback' ), 999999999, 2 );  // Block Category Register.
 
@@ -481,6 +483,14 @@ class ULTP_Initialization {
 				'editor_api'         => ULTP_EDITOR_API,
 				'block_style_api'    => ULTP_BLOCK_STYLE_API,
 				'plugins_url'        => admin_url( 'plugins.php' ),
+				/**
+				 * Whether Specific Posts and Custom Selections show the posts in the order they were picked.
+				 * The editor then hides Order By and Order for them, as they have no effect.
+				 *
+				 * @since 5.2.7
+				 * @param bool $selection_order False.
+				 */
+				'specific_posts_order' => (bool) apply_filters( 'ultp_specific_posts_selection_order', false ),
 			)
 		);
 		wp_set_script_translations( 'ultp-blocks-editor-script', 'ultimate-post', ULTP_PATH . 'languages/' );
@@ -570,5 +580,62 @@ class ULTP_Initialization {
 		if ( ! get_transient( 'wpxpo_installation_date' ) ) {
 			set_transient( 'wpxpo_installation_date', 'yes', 5 * DAY_IN_SECONDS ); // 5 Days Notice
 		}
+	}
+
+	/**
+	 * Run the shortcodes of a synced pattern rendered inside a PostX template (Site Builder template
+	 * or [postx_template]).
+	 *
+	 * PostX runs shortcodes before blocks there, so visitor input in block output (search query,
+	 * comments) is never parsed as a shortcode; the content of a synced pattern only appears when its
+	 * block renders, after that pass. Only the shortcodes written in the pattern's own saved content
+	 * are run, each where its text appears in the pattern's output.
+	 *
+	 * @since 5.2.7
+	 * @param string $block_content Rendered synced pattern.
+	 * @param array  $block         Parsed block.
+	 * @return string
+	 */
+	public function pattern_shortcodes( $block_content, $block ) {
+		if ( Functions::$rendering_template < 1 || empty( $block['attrs']['ref'] ) || false === strpos( $block_content, '[' ) ) {
+			return $block_content;
+		}
+		$pattern = get_post( absint( $block['attrs']['ref'] ) );
+		if ( ! $pattern || 'wp_block' !== $pattern->post_type || false === strpos( $pattern->post_content, '[' ) ) {
+			return $block_content;
+		}
+		if ( ! preg_match_all( '/' . get_shortcode_regex() . '/', $pattern->post_content, $matches ) ) {
+			return $block_content;
+		}
+		foreach ( array_unique( $matches[0] ) as $shortcode ) {
+			if ( false !== strpos( $block_content, $shortcode ) ) {
+				$block_content = str_replace( $shortcode, do_shortcode( $shortcode ), $block_content );
+			}
+		}
+		return $block_content;
+	}
+
+	/**
+	 * Add the Table of Contents' heading tags as a data attribute, so ultp.js can build the list
+	 * from the post content: in a Site Builder template, or when the saved list is empty.
+	 *
+	 * @since 5.2.7
+	 * @param string $block_content Rendered block.
+	 * @param array  $block         Parsed block.
+	 * @return string
+	 */
+	public function toc_heading_tags( $block_content, $block ) {
+		$in_builder = class_exists( '\\ULTP\\Functions' ) && Functions::$rendering_builder > 0;
+		if ( ! class_exists( 'WP_HTML_Tag_Processor' ) || ( ! $in_builder && false !== strpos( $block_content, 'ultp-toc-lists' ) ) ) {
+			return $block_content;
+		}
+		$tags = isset( $block['attrs']['tag'] ) ? json_decode( $block['attrs']['tag'], true ) : null;
+		$tags = is_array( $tags ) ? array_intersect( $tags, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' ) ) : array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
+		$html = new \WP_HTML_Tag_Processor( $block_content );
+		if ( $tags && $html->next_tag( array( 'class_name' => 'ultp-block-toc' ) ) ) {
+			$html->set_attribute( 'data-tags', implode( ',', $tags ) );
+			return $html->get_updated_html();
+		}
+		return $block_content;
 	}
 }

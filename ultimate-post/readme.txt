@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.2.6
+Stable tag: 5.2.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -221,19 +221,29 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.2.7 – 21 December 2026 =
+* Security: Advanced Search "no result" and "more results" texts are shown as saved, so text shaped like a JSON list can no longer become HTML in the search results
+* New: Ads in the Site Builder Post Content block
+* New: The Table of Contents block now works in Site Builder templates
+* New: You can now create patterns from all PostX blocks except the Site Builder blocks
+* Update: Google Fonts now load in one request, so pages load faster
+* Update: Order By and Order are hidden for Specific Posts and Custom Selections when PostX Pro shows those posts in the order you set
+* Fix: The PostX module's styles did not load on the front end in Divi 4
+* Fix: The PostX module works in Divi 5, on the front end and in the Visual Builder
+* Fix: The Filter Clear block's alignment and the Menu block's mobile popup width are kept after the page is reloaded
+* Fix: Specific Posts lists saved by older versions show the chosen posts again
+* Fix: Block themes showed both the theme header and footer and the Site Builder ones
+* Fix: Shortcodes inside synced patterns now run in PostX Saved Templates and Site Builder templates
+* Fix: Multi-select search fields list each selected item once, with up, down and remove buttons, and no longer crash on lists saved by older versions
+* Fix: The cards on the PostX dashboard's Our Plugins page have a divider between the description and the buttons
+* Fix: In Post List #1 layouts with a large first post, Large Title Typography now styles the large title and Typography styles the small titles
+* Fix: Large Global Style typography presets no longer overflow the preset list in Typography settings
+* Fix: Large and small post settings that were missing from the sidebar now show: Small Item Meta (Post Grid #3), the large post's full excerpt and excerpt limit (Post List #1, #2 and #4), Small Item Read More (Post Module #1), and Small Excerpt Limit and Large Excerpt Color (Post Module #2)
+* Fix: Post Module #2's "Padding Large Item" and Post List #1's "Padding ( Large Post )" now apply
+
 = 5.2.6 – 17 December 2026 =
 * Fix: Custom font loading in Global Style presets is opt-in to avoid unintended font changes
 * Fix: Lazy-loaded image data URIs are preserved without allowing unsafe content through KSES
 
-= 5.2.5 – 17 December 2026 =
-* Security: Advanced Search "no result" and "more results" texts and the filter's mobile label are kept as text on the front end, so saved entities can no longer become HTML
-* New: Move selected posts up and down to set their order
-* Fix: Custom fonts chosen in Global Style presets now load on the front end
-* Fix: Outline flash when a hover border is added to a block
-* Fix: Gallery block shows every image when Load More is off
-* Fix: Titles with special characters show correctly in PostX dashboard lists
-* Fix: Fatal error in the Post Excerpt block when the excerpt limit is not a number
-* Fix: Post content cut off after the first image on WordPress 7.2 when a lazy-load plugin adds noscript image fallbacks, in Site Builder templates, headers and footers, the PostX shortcode, Divi and WPBakery
-* Fix: Very large style, script or noscript blocks could leave builder content blank
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/ultimate-post/trunk/changelog.txt).

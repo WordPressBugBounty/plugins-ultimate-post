@@ -457,7 +457,7 @@ class Styles {
 
 		wp_register_style( 'wpxpo-global-style', false, array(), ULTP_VER );
 		wp_enqueue_style( 'wpxpo-global-style' );
-		wp_add_inline_style( 'wpxpo-global-style', CSS_Sanitizer::ultp_esc_css( $theme_css ) );
+		wp_add_inline_style( 'wpxpo-global-style', GoogleFonts::extract( CSS_Sanitizer::ultp_esc_css( $theme_css ) ) );
 
 		// preset Colors.
 		$ultpPresetColors = get_option( 'ultpPresetColors', array() );
@@ -493,7 +493,7 @@ class Styles {
 		$ultpPresetTypos = get_option( 'ultpPresetTypos', array() );
 		wp_register_style( 'ultp-preset-typo-style', false, array(), ULTP_VER );
 		wp_enqueue_style( 'ultp-preset-typo-style' );
-		wp_add_inline_style( 'ultp-preset-typo-style', CSS_Sanitizer::ultp_esc_css( GlobalStyles::preset_typo_css( $ultpPresetTypos ) ) );
+		wp_add_inline_style( 'ultp-preset-typo-style', GoogleFonts::extract( CSS_Sanitizer::ultp_esc_css( GlobalStyles::preset_typo_css( $ultpPresetTypos ) ) ) );
 	}
 
 	/**
@@ -652,7 +652,7 @@ class Styles {
 		ultimate_post()->register_scripts_common();
 		wp_register_style( 'ultp-post-' . $id, false, array(), ULTP_VER );
 		wp_enqueue_style( 'ultp-post-' . $id );
-		wp_add_inline_style( 'ultp-post-' . $id, CSS_Sanitizer::ultp_esc_css( $css ) );
+		wp_add_inline_style( 'ultp-post-' . $id, GoogleFonts::extract( CSS_Sanitizer::ultp_esc_css( $css ) ) );
 	}
 
 	/**
