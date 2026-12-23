@@ -31,7 +31,6 @@ class Options {
 	public function __construct() {
 		add_action( 'admin_init', array( $this, 'handle_external_redirects' ) );
 		add_action( 'admin_menu', array( $this, 'menu_page_callback' ) );
-		// add_action( 'in_admin_header', array( $this, 'remove_all_notices' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_settings_meta' ), 10, 2 );
 		add_filter( 'plugin_action_links_' . ULTP_BASE, array( $this, 'plugin_action_links_callback' ) );
 	}
@@ -223,24 +222,5 @@ class Options {
 	 */
 	public static function ultp_dashboard() {
 		echo '<div id="ultp-dashboard"></div>';
-	}
-
-	/**
-	 * Remove all notifications from menu page.
-	 *
-	 * @since v.1.0.0
-	 * @return void No return value.
-	 */
-	public static function remove_all_notices() {
-		if ( isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page slug.
-			$page = sanitize_key( $_GET['page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page slug.
-			if (
-				$page === 'ultp-settings' ||
-				$page === 'ultp-setup-wizard'
-			) {
-				remove_all_actions( 'admin_notices' );
-				remove_all_actions( 'all_admin_notices' );
-			}
-		}
 	}
 }

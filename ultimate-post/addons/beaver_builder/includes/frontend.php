@@ -5,6 +5,15 @@ $id = $settings->template;//phpcs:ignore WordPress.WP.GlobalVariablesOverride.Pr
 <div class="ultp-shortcode" data-postid="<?php echo esc_attr( $id ); ?>">
 	<?php
 	if ( $id ) {
+		// Enqueue the template's CSS, as the [postx_template] shortcode does. Blocks without a saved
+		// currentPostId (YouTube Gallery) would otherwise render unstyled.
+		do_action(
+			'ultp_enqueue_postx_block_css',
+			array(
+				'post_id' => absint( $id ),
+				'css'     => '',
+			)
+		);
 		$args      = array(
 			'p'         => $id,
 			'post_type' => 'ultp_templates',

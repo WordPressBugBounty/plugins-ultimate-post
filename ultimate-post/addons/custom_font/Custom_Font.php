@@ -15,6 +15,7 @@ class Custom_Font {
 		add_filter( 'wp_handle_upload_prefilter', array( $this, 'sanitize_svg_upload' ) );
 		add_filter( 'wp_handle_sideload_prefilter', array( $this, 'sanitize_svg_upload' ) );
 		add_filter( 'enter_title_here', array( $this, 'update_custom_font_title' ), 10, 2 );
+		add_action( 'load-post-new.php', array( $this, 'redirect_add_new' ) );
 	}
 
 	public function update_custom_font_title( $title, $post ) {
@@ -446,6 +447,36 @@ class Custom_Font {
 			'exclude_from_search' => true,
 			'capability_type'     => 'page',
 		);
+		if ( ! self::can_create() ) {
+			// Existing fonts can still be edited, published and deleted; no screen or API creates one.
+			// WordPress maps the other capabilities only with map_meta_cap, which it turns on by
+			// itself only while no capability is given.
+			$args['capabilities'] = array( 'create_posts' => 'do_not_allow' );
+			$args['map_meta_cap'] = true;
+		}
 		register_post_type( 'ultp_custom_font', $args );
+	}
+
+	/**
+	 * Whether new Custom Fonts can be created. Once WordPress has Appearance > Fonts, new fonts are
+	 * added there; existing Custom Fonts keep working and stay editable.
+	 *
+	 * @return bool
+	 */
+	public static function can_create() {
+		return ! Font_Library::has_admin_screen();
+	}
+
+	/**
+	 * Send the Add New screen of Custom Fonts to Appearance > Fonts when fonts are added there.
+	 * Without this, WordPress refuses the screen with a bare permission error.
+	 */
+	public function redirect_add_new() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reads which screen is opened; changes nothing.
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+		if ( 'ultp_custom_font' === $post_type && ! self::can_create() && current_user_can( 'edit_theme_options' ) ) {
+			wp_safe_redirect( Font_Library::admin_screen_url() );
+			exit;
+		}
 	}
 }

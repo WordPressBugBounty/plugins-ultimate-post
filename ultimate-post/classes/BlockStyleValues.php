@@ -29,6 +29,7 @@ final class BlockStyleValues {
 		if ( 'family' === $kind ) {
 			if ( ! is_string( $value ) || strlen( $value ) > 300 ) { return self::error(); }
 			if ( '' === $value || preg_match( '/^[\p{L}\p{N} ._-]{1,100}$/uD', $value ) || preg_match( '/^var\(--[A-Za-z0-9_-]{1,100}\)$/D', $value ) ) { return $value; }
+			if ( Font_Library::is_site_font( $value ) ) { return $value; }
 			if ( 'true' === ultimate_post()->get_setting( 'ultp_custom_font' ) && get_posts( array( 'post_type' => 'ultp_custom_font', 'post_status' => 'publish', 'title' => $value, 'numberposts' => 1 ) ) ) { return $value; }
 			return self::error();
 		}

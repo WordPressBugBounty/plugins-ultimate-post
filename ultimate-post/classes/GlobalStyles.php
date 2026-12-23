@@ -166,7 +166,9 @@ final class GlobalStyles {
 		$google     = 'yes' === ultimate_post()->get_setting( 'enable_google_fonts' );
 		$imports    = array();
 		$font_faces = array();
-		$vars       = '';
+		// Families whose Custom Font files were written: never sent to Google.
+		$custom_loaded = array();
+		$vars          = '';
 		foreach ( self::TYPO_KEYS as $key ) {
 			$typo = $typos[ $key ] ?? null;
 			if ( ! is_array( $typo ) ) {
@@ -182,9 +184,22 @@ final class GlobalStyles {
 				$faces = self::custom_font_faces( $family );
 				if ( '' !== $faces ) {
 					$font_faces[ $family ] = $faces;
+					$custom_loaded[ $family ] = true;
 				}
 			}
-			if ( '' !== $family && $google && ! isset( $font_faces[ $family ] ) && ! in_array( $family, self::SYSTEM_FONTS, true ) && 0 !== strpos( $family, 'var(' ) ) {
+			// A Font Library font loads from its own files, whatever the theme. A Custom Font of the same
+			// name keeps priority, as in blocks, so its preset stays as it was.
+			if ( '' !== $family && ! isset( $font_faces[ $family ] ) && Font_Library::has( $family ) && '' === self::custom_font_faces( $family ) ) {
+				$faces = Font_Library::font_face_css( $family );
+				if ( '' !== $faces ) {
+					$font_faces[ $family ] = $faces;
+				}
+			}
+			// A Font Library or theme font is served from the site, never from Google Fonts, unless it has no
+			// file for the weight in use: that weight still comes from Google, as up to 5.2.7, instead of a
+			// faked one. A loaded Custom Font is never sent to Google.
+			$site_font = Font_Library::is_site_font( $family );
+			if ( '' !== $family && $google && ! isset( $custom_loaded[ $family ] ) && ( $site_font || ! isset( $font_faces[ $family ] ) ) && ! in_array( $family, self::SYSTEM_FONTS, true ) && 0 !== strpos( $family, 'var(' ) && ( ! $site_font || ! Font_Library::has_weight( $family, $typo['weight'] ?? '' ) ) ) {
 				$variant = self::weight( $typo['weight'] ?? null ) . ( 'italic' === self::value( $typo['style'] ?? '', 'component' ) ? 'i' : '' );
 				$imports[ $family ][ $variant ] = true;
 			}
@@ -349,6 +364,9 @@ final class GlobalStyles {
 	 * BlockStyles quotes a font family, so no multibyte extension is needed.
 	 */
 	private static function family_css( $family ) {
+		if ( Font_Library::is_site_font( $family ) ) {
+			return Font_Library::css_name( $family );
+		}
 		if ( preg_match( '/^[\p{L}\p{N} _-]{1,100}$/uD', $family ) || 0 === strpos( $family, 'var(' ) ) {
 			return $family;
 		}

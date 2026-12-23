@@ -38,9 +38,19 @@ class PostXOxygenElement extends OxyEl {
 		if ( $templates ) {
 			if ( isset( $_GET['action'] ) && strpos( sanitize_key( $_GET['action'] ), 'oxy_render_oxy' ) !== false ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Oxygen editor detection.
 				ultimate_post()->print_inline_css( $templates, true );
+			} else {
+				// Front end: enqueue the template's CSS, as the [postx_template] shortcode does. Blocks
+				// without a saved currentPostId (YouTube Gallery) would otherwise render unstyled.
+				do_action(
+					'ultp_enqueue_postx_block_css',
+					array(
+						'post_id' => absint( $templates ),
+						'css'     => '',
+					)
+				);
 			}
 
-			$args      = array(
+			$args     = array(
 				'p'         => $templates,
 				'post_type' => 'ultp_templates',
 			);

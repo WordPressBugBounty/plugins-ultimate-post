@@ -1,4 +1,22 @@
 == Changelog ==
+= 5.2.8 – 23 December 2026 =
+* Security: Comment text in the Tabs and Accordion blocks can no longer become HTML through an icon placeholder (reported by Wordfence, CVE-2026-157887)
+* New: Fonts installed in Appearance > Fonts (the WordPress Font Library) can be chosen in every PostX font setting and Global Style preset, listed as "WordPress Fonts"
+* New: Fonts that come with the active theme can be chosen in PostX font settings, listed as "Theme Fonts"
+* New: "Copy to Font Library" action on the Custom Fonts screen adds a Custom Font to Appearance > Fonts with the same files
+* Update: On WordPress 7.0 and later, new fonts are added in Appearance > Fonts instead of as Custom Fonts. Existing Custom Fonts keep working and can still be edited
+* Update: Text that uses a Google font also included with the active theme now loads the theme's font files instead of loading the font from Google. A weight the theme does not include still loads from Google
+* Update: Draft previews and visitors that run no JavaScript (most bots) are no longer counted as views
+* Fix: Post views are counted in the browser after the page loads, so single posts no longer set a cookie and page caches (such as SiteGround) can cache them. Clear your page cache after updating so cached posts get the new counter
+* Fix: Post views that arrived at the same moment could be lost; every view is now saved
+* Fix: The chosen font weight is kept when the font family is changed
+* Fix: Google fonts were listed twice in the font picker
+* Fix: The Custom Fonts screen preview was cut off on screens narrower than 1350px
+* Fix: PostX no longer hides other plugins' admin notices. On the Site Builder page they show at the bottom
+* Fix: Saved Templates shown with the [postx_template] shortcode or in Elementor, WPBakery, Oxygen and Beaver Builder could load without their styles
+* Fix: PostX blocks in posts shown inside a loop (Query Loop Post Content, full-content archives and theme builder post content widgets) could load without their styles
+* Fix: YouTube Gallery and Tabs blocks could show without their styles when used outside their own post
+
 = 5.2.7 – 21 December 2026 =
 * Security: Advanced Search "no result" and "more results" texts are shown as saved, so text shaped like a JSON list can no longer become HTML in the search results
 * New: Ads in the Site Builder Post Content block

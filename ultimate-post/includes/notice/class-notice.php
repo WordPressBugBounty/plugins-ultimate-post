@@ -204,7 +204,8 @@ class Notice {
 	 * Whether PostX promotions may show on the current screen.
 	 *
 	 * Only to users who manage the site, and only on the Dashboard, the Plugins page and PostX's own
-	 * screens (its settings pages and post types). Everywhere else wp-admin is left alone.
+	 * screens (its settings pages and post types), except the PostX dashboard app. Everywhere else
+	 * wp-admin is left alone.
 	 *
 	 * @return bool
 	 */
@@ -218,6 +219,10 @@ class Notice {
 		}
 		if ( in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) ) {
 			return true;
+		}
+		// The PostX dashboard app has its own banners, so PostX's promos stay off it.
+		if ( 'toplevel_page_ultp-settings' === $screen->id ) {
+			return false;
 		}
 		return false !== strpos( (string) $screen->id, 'ultp' ) || 0 === strpos( (string) $screen->post_type, 'ultp' );
 	}

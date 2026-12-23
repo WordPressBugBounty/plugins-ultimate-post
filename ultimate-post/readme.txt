@@ -4,7 +4,7 @@ Tags: post grid, post slider, blog post grid, post carousel, post display
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.2.7
+Stable tag: 5.2.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,7 +123,7 @@ https://bitbucket.org/wpstabon/ultimate-post/src/dev/
 
 PostX stores view totals in WordPress. The browser's local storage keeps editor preferences, dashboard notice state, and data loaded from your own site. The Post Comments block uses WordPress's comment form and its optional comment cookies.
 
-* `ultp_view_<post_id>`: default on individual posts; stores `1` for 24 hours to avoid recounting a browser. Saving **Disable Post View Cookies** (PostX > Settings > General Settings) stops new cookies and counts; existing cookies expire.
+* `ultp_view_<post_id>`: default on individual posts. After the page loads, PostX's script stores the time the view counts until (24 hours) in the browser's local storage, so the same browser is not counted again, and sends the view to your own site through `admin-ajax.php`. If local storage is blocked, the script keeps a first-party cookie with the same name for 24 hours instead. On AMP pages the view is sent by an AMP pixel, and that response sets the cookie. Nothing is sent to other sites. Saving **Disable Post View Cookies** (PostX > Settings > General Settings) stops counting; existing entries expire.
 * `ultplocalDLMode`: saves a visitor's dark/light choice for 60 days after using the toggle, separately from view counting. Both cookies are first-party and contain no name or email.
 
 == External services ==
@@ -221,6 +221,24 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 
 
 == Changelog ==
+= 5.2.8 – 23 December 2026 =
+* Security: Comment text in the Tabs and Accordion blocks can no longer become HTML through an icon placeholder (reported by Wordfence, CVE-2026-157887)
+* New: Fonts installed in Appearance > Fonts (the WordPress Font Library) can be chosen in every PostX font setting and Global Style preset, listed as "WordPress Fonts"
+* New: Fonts that come with the active theme can be chosen in PostX font settings, listed as "Theme Fonts"
+* New: "Copy to Font Library" action on the Custom Fonts screen adds a Custom Font to Appearance > Fonts with the same files
+* Update: On WordPress 7.0 and later, new fonts are added in Appearance > Fonts instead of as Custom Fonts. Existing Custom Fonts keep working and can still be edited
+* Update: Text that uses a Google font also included with the active theme now loads the theme's font files instead of loading the font from Google. A weight the theme does not include still loads from Google
+* Update: Draft previews and visitors that run no JavaScript (most bots) are no longer counted as views
+* Fix: Post views are counted in the browser after the page loads, so single posts no longer set a cookie and page caches (such as SiteGround) can cache them. Clear your page cache after updating so cached posts get the new counter
+* Fix: Post views that arrived at the same moment could be lost; every view is now saved
+* Fix: The chosen font weight is kept when the font family is changed
+* Fix: Google fonts were listed twice in the font picker
+* Fix: The Custom Fonts screen preview was cut off on screens narrower than 1350px
+* Fix: PostX no longer hides other plugins' admin notices. On the Site Builder page they show at the bottom
+* Fix: Saved Templates shown with the [postx_template] shortcode or in Elementor, WPBakery, Oxygen and Beaver Builder could load without their styles
+* Fix: PostX blocks in posts shown inside a loop (Query Loop Post Content, full-content archives and theme builder post content widgets) could load without their styles
+* Fix: YouTube Gallery and Tabs blocks could show without their styles when used outside their own post
+
 = 5.2.7 – 21 December 2026 =
 * Security: Advanced Search "no result" and "more results" texts are shown as saved, so text shaped like a JSON list can no longer become HTML in the search results
 * New: Ads in the Site Builder Post Content block
@@ -240,10 +258,6 @@ No. PostX requires WordPress 6.0 or greater and PHP 7.4 or greater.
 * Fix: Large Global Style typography presets no longer overflow the preset list in Typography settings
 * Fix: Large and small post settings that were missing from the sidebar now show: Small Item Meta (Post Grid #3), the large post's full excerpt and excerpt limit (Post List #1, #2 and #4), Small Item Read More (Post Module #1), and Small Excerpt Limit and Large Excerpt Color (Post Module #2)
 * Fix: Post Module #2's "Padding Large Item" and Post List #1's "Padding ( Large Post )" now apply
-
-= 5.2.6 – 17 December 2026 =
-* Fix: Custom font loading in Global Style presets is opt-in to avoid unintended font changes
-* Fix: Lazy-loaded image data URIs are preserved without allowing unsafe content through KSES
 
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/ultimate-post/trunk/changelog.txt).

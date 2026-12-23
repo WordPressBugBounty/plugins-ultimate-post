@@ -28,6 +28,16 @@ if ( ! class_exists( 'PostX_WPBakery_Widget' ) ) {
 					// The <style> element is printed by WordPress (build_css_for_inline_print()). It stays outside
 					// wp_kses(), which would turn the `>` of a child selector into `&gt;`.
 					$output .= ultimate_post()->build_css_for_inline_print( $templates, true, true );
+				} else {
+					// Front end: enqueue the template's CSS, as the [postx_template] shortcode does. Blocks
+					// without a saved currentPostId (YouTube Gallery) would otherwise render unstyled.
+					do_action(
+						'ultp_enqueue_postx_block_css',
+						array(
+							'post_id' => absint( $templates ),
+							'css'     => '',
+						)
+					);
 				}
 
 				$args      = array(

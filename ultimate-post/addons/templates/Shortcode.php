@@ -61,7 +61,8 @@ class Shortcode {
 						do_action(
 							'ultp_enqueue_postx_block_css',
 							array(
-								'post_id' => $id,
+								// An integer: BlockStyleSource::target() rejects the float $id, which left the template without its CSS.
+								'post_id' => (int) $id,
 								'css'     => '',
 							)
 						);

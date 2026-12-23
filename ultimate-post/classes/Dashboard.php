@@ -321,18 +321,26 @@ class Dashboard {
 								}
 							}
 							$final['font_settings'] = $settings;
+							// Whether the font can be copied to the WordPress Font Library, or already is.
+							$final['library'] = Font_Library_Copy::status( get_post() );
 						}
 						$data[] = $final;
 					}
 				}
 				wp_reset_postdata();
-				return array(
+				$response = array(
 					'success' => true,
 					'data'    => $data,
 					'new'     => ( $pType == 'ultp_custom_font' ? admin_url( 'post-new.php?post_type=ultp_custom_font' ) : admin_url( 'post-new.php?post_type=ultp_templates' ) ),
 					'found'   => $the_query->found_posts,
 					'pages'   => $the_query->max_num_pages,
 				);
+				// New fonts are added in Appearance > Fonts once WordPress has it; the list keeps the existing ones.
+				if ( 'ultp_custom_font' === $pType && ! Custom_Font::can_create() ) {
+					$response['new']          = '';
+					$response['font_library'] = Font_Library::admin_screen_url();
+				}
+				return $response;
 				break;
 
 			case 'action_draft':
@@ -372,6 +380,26 @@ class Dashboard {
 				return array(
 					'success' => true,
 					'message' => __( 'The selected item is deleted.', 'ultimate-post' ),
+				);
+
+			case 'copy_to_font_library':
+				$font = $this->template_action_post( isset( $post['id'] ) ? absint( $post['id'] ) : 0, 'copy' );
+				if ( ! $font || 'ultp_custom_font' !== $font->post_type ) {
+					return $this->template_action_refused();
+				}
+				$copied = Font_Library_Copy::copy( $font );
+				if ( is_wp_error( $copied ) ) {
+					return array(
+						'success' => false,
+						'message' => $copied->get_error_message(),
+					);
+				}
+				return array(
+					'success' => true,
+					'message' => $copied['skipped']
+						/* translators: %d: Number of font variations that were not copied. */
+						? sprintf( _n( 'Copied to the Font Library. %d variation without a WOFF2, WOFF or TTF file, or with a repeated weight, was left out. PostX keeps using this Custom Font until you delete it.', 'Copied to the Font Library. %d variations without a WOFF2, WOFF or TTF file, or with a repeated weight, were left out. PostX keeps using this Custom Font until you delete it.', $copied['skipped'], 'ultimate-post' ), $copied['skipped'] )
+						: __( 'Copied to the Font Library. PostX keeps using this Custom Font until you delete it.', 'ultimate-post' ),
 				);
 
 			case 'helloBarAction':
@@ -592,12 +620,16 @@ class Dashboard {
 	 *
 	 * @since 5.1.2
 	 * @param int    $post_id Post ID.
-	 * @param string $action  delete, duplicate, publish or draft.
+	 * @param string $action  delete, duplicate, publish, draft or copy.
 	 * @return \WP_Post|null The post, or null when the action is not allowed.
 	 */
 	private function template_action_post( $post_id, $action ) {
 		$the_post = $post_id ? get_post( $post_id ) : null;
 		if ( ! $the_post || ! in_array( $the_post->post_type, self::TEMPLATE_ACTION_POST_TYPES, true ) ) {
+			return null;
+		}
+		// A copy is a new Custom Font, which is added in Appearance > Fonts once WordPress has it.
+		if ( 'duplicate' === $action && 'ultp_custom_font' === $the_post->post_type && ! Custom_Font::can_create() ) {
 			return null;
 		}
 		$type_object = get_post_type_object( $the_post->post_type );
@@ -609,6 +641,7 @@ class Dashboard {
 				'duplicate' => array( 'edit_others_pages' ),
 				'publish'   => array( 'edit_others_pages', 'publish_pages' ),
 				'draft'     => array( 'edit_others_pages' ),
+				'copy'      => array( 'edit_others_pages', 'edit_theme_options' ),
 			);
 			if ( ! isset( $fallback_caps[ $action ] ) ) {
 				return null;
@@ -632,6 +665,10 @@ class Dashboard {
 				break;
 			case 'draft':
 				$allowed = current_user_can( 'edit_post', $the_post->ID );
+				break;
+			case 'copy':
+				// Reads the post and adds fonts to the site's Font Library.
+				$allowed = current_user_can( 'edit_post', $the_post->ID ) && current_user_can( 'edit_theme_options' );
 				break;
 			default:
 				$allowed = false;

@@ -68,6 +68,8 @@ final class Autoloader {
 		'ultp\\css_sanitizer' => 'classes/CSS_Sanitizer.php',
 		'ultp\\custom_font' => 'addons/custom_font/Custom_Font.php',
 		'ultp\\dashboard' => 'classes/Dashboard.php',
+		'ultp\\font_library' => 'classes/Font_Library.php',
+		'ultp\\font_library_copy' => 'addons/custom_font/Font_Library_Copy.php',
 		'ultp\\dccontroller' => 'addons/dynamic_content/includes/DCController.php',
 		'ultp\\dcservice' => 'addons/dynamic_content/includes/DCService.php',
 		'ultp\\functions' => 'classes/Functions.php',

@@ -15,6 +15,7 @@ class Youtube_Gallery {
 
 		return array(
 			'blockId'                   => '',
+			'currentPostId'             => '',
 			'previewImg'                => '',
 			'advanceId'                 => '',
 			'className'                 => '',

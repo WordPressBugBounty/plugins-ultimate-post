@@ -60,6 +60,16 @@ class ULTP_Elementor_Post_Blocks_Widget extends \Elementor\Widget_Base {
 		if ( $id ) {
 			if ( isset( $_GET['action'] ) || isset( $_POST['action'] ) ) { //phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
 				ultimate_post()->print_inline_css( $id, true );
+			} else {
+				// Front end: enqueue the template's CSS, as the [postx_template] shortcode does. Blocks
+				// without a saved currentPostId (YouTube Gallery) would otherwise render unstyled.
+				do_action(
+					'ultp_enqueue_postx_block_css',
+					array(
+						'post_id' => absint( $id ),
+						'css'     => '',
+					)
+				);
 			}
 			echo '<div class="ultp-shortcode" data-postid="' . esc_attr( $id ) . '">';
 				$args      = array(

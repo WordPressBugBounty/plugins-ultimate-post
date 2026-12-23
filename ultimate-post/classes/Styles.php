@@ -35,6 +35,7 @@ class Styles {
 		add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_global_css' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_postx_block_css' ) );
 		add_filter( 'render_block', array( $this, 'render_block_callback' ), 10, 2 ); // render block to enqueue corresponding css.
+		add_filter( 'the_content', array( $this, 'enqueue_content_post_css' ), 8 ); // Before do_blocks (9): CSS of a post shown in a loop.
 		add_action( 'ultp_enqueue_postx_block_css', array( $this, 'ultp_enqueue_postx_block_css_callback' ), 10, 1 ); // action to enqueue the block css.
 
 		add_action( 'after_delete_post', array( $this, 'ultp_delete_post_callback' ), 10, 2 ); // Delete Plugin Data CSS file delete Action.
@@ -362,6 +363,10 @@ class Styles {
 			}
 		}
 		wp_reset_postdata();
+		// Font Library and theme fonts load from the site, so their declarations stay too.
+		foreach ( Font_Library::site_font_names() as $library_font ) {
+			$custom_fonts[] = preg_quote( $library_font, '/' );
+		}
 		$custom_fonts = implode( '|', $custom_fonts );
 		// system font.
 		$exclude_typo = implode( '|', array( 'Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia' ) );
@@ -584,8 +589,10 @@ class Styles {
 						$end = '_ultp_toc_ic_end_';
 						break;
 				}
-				// ultimate-post/list
-				$pattern = '/' . $start . '(.*?)' . $end . '/';
+				// Only an icon name may stand between the two tokens. The block content here includes inner
+				// blocks, such as comments a visitor wrote, so a looser match could delete text across tags and
+				// attributes and turn that text into markup.
+				$pattern = '/' . preg_quote( $start, '/' ) . '([A-Za-z0-9_-]+?)' . preg_quote( $end, '/' ) . '/';
 				preg_match_all( $pattern, $block_content, $matches );
 				if ( is_array( $matches[1] ) ) {
 					foreach ( $matches[1] as $m ) {
@@ -632,6 +639,30 @@ class Styles {
 			);
 		}
 		return $block_content;
+	}
+
+	/**
+	 * Enqueue the CSS of the post whose content is being rendered.
+	 *
+	 * The page's own CSS is enqueued for the queried post only. A post shown elsewhere, in a Query
+	 * Loop's Post Content, a full-content archive or a theme builder's post content widget, relied on
+	 * each block's saved currentPostId, which some blocks (YouTube Gallery, Tabs) never saved. Runs
+	 * before do_blocks(); a post whose CSS is already enqueued is skipped by the callback.
+	 *
+	 * @since 5.2.8
+	 * @param string $content Post content.
+	 * @return string Unchanged content.
+	 */
+	public function enqueue_content_post_css( $content ) {
+		if ( is_admin() || ! is_string( $content ) || false === strpos( $content, '<!-- wp:ultimate-post/' ) ) {
+			return $content;
+		}
+		$post_id = get_the_ID();
+		// Only the post that holds PostX blocks itself, so CSS of an unrelated post is never added.
+		if ( $post_id && false !== strpos( (string) get_post_field( 'post_content', $post_id ), '<!-- wp:ultimate-post/' ) ) {
+			$this->ultp_enqueue_postx_block_css_callback( array( 'post_id' => (int) $post_id ) );
+		}
+		return $content;
 	}
 
 	/**

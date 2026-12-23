@@ -337,13 +337,17 @@ class BlockStyles {
 		}
 		$family = $value['family'] ?? '';
 		$custom = is_string( $family ) && '' !== $family && 'none' !== $family ? $this->custom_fonts( $family ) : array();
-		if ( is_string( $family ) && '' !== $family && 'none' !== $family && strlen( $family ) <= 300 && ( isset( $custom[ $family ] ) || preg_match( '/^[\p{L}\p{N} ._-]{1,100}$/uD', $family ) || preg_match( '/^var\(--[A-Za-z0-9_-]{1,100}\)$/D', $family ) ) ) {
+		// A Font Library font loads from its own files, like a Custom Font. A Custom Font of the same name keeps priority.
+		$library = ! isset( $custom[ $family ] ) && Font_Library::has( $family );
+		// A font of the active theme: WordPress loads it, so it is only named, quoted, and never sent to Google.
+		$theme = ! isset( $custom[ $family ] ) && ! $library && Font_Library::is_theme_font( $family );
+		if ( is_string( $family ) && '' !== $family && 'none' !== $family && strlen( $family ) <= 300 && ( isset( $custom[ $family ] ) || $library || $theme || preg_match( '/^[\p{L}\p{N} ._-]{1,100}$/uD', $family ) || preg_match( '/^var\(--[A-Za-z0-9_-]{1,100}\)$/D', $family ) ) ) {
 			$quoted_family = "'" . str_replace( array( '\\', "'", '<', '>', "\n", "\r", "\f" ), array( '\\\\', "\\'", '\\3c ', '\\3e ', '\\a ', '\\d ', '\\c ' ), $family ) . "'";
 			$google = 'yes' === ultimate_post()->get_setting( 'enable_google_fonts' );
 			$system = 0 === strpos( $family, 'var(' ) || in_array( $family, array( 'Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia' ), true );
 			$font_type = $this->component( $value['type'] ?? 'sans-serif' );
 			$font_type = is_string( $font_type ) && '' !== $font_type ? $font_type : 'sans-serif';
-			$css       = 'font-family:' . ( isset( $custom[$family] ) ? $quoted_family : $family ) . ',' . $font_type . ';' . $css;
+			$css       = 'font-family:' . ( isset( $custom[$family] ) ? $quoted_family : ( $library || $theme ? Font_Library::css_name( $family ) : $family ) ) . ',' . $font_type . ';' . $css;
 			if ( isset( $custom[ $family ] ) ) {
 				foreach ( $custom[ $family ] as $face ) {
 					if ( ! is_array( $face ) ) {
@@ -367,8 +371,18 @@ class BlockStyles {
 						$this->fonts[] = '@font-face{font-family:' . $quoted_family . ';font-weight:' . $weight . ';font-display:auto;src:' . implode( ',', $sources ) . ';}';
 					}
 				}
-			} elseif ( $google && ! $system ) {
-				$this->imports[] = "@import url('https://fonts.googleapis.com/css?family=" . rawurlencode( $family ) . ':' . $this->number( $value['weight'] ?? 400 ) . "');";
+			} else {
+				if ( $library ) {
+					$faces = Font_Library::font_face_css( $family );
+					if ( '' !== $faces ) {
+						$this->fonts[] = $faces;
+					}
+				}
+				// A site font is never sent to Google, unless it has no file for the weight in use:
+				// that weight still comes from Google, as up to 5.2.7, instead of a faked one.
+				if ( $google && ! $system && ( ! ( $library || $theme ) || ! Font_Library::has_weight( $family, $value['weight'] ?? '' ) ) ) {
+					$this->imports[] = "@import url('https://fonts.googleapis.com/css?family=" . rawurlencode( $family ) . ':' . $this->number( $value['weight'] ?? 400 ) . "');";
+				}
 			}
 		}
 		$this->append( $selector, $css );

@@ -27,6 +27,13 @@ use ULTP\Includes\Notice\Notice;
 class ULTP_Initialization {
 
 	/**
+	 * The post whose view the browser counts on this page; 0 when there is none.
+	 *
+	 * @var int
+	 */
+	private $view_count_post_id = 0;
+
+	/**
 	 * Setup class.
 	 *
 	 * @since 4.0.0
@@ -42,6 +49,8 @@ class ULTP_Initialization {
 		add_filter( 'body_class', array( $this, 'add_body_class' ) );  // add body class in front end.
 
 		add_action( 'wp', array( $this, 'popular_posts_tracker_callback' ) );
+		add_action( 'wp_ajax_ultp_post_view', array( $this, 'post_view_ajax_callback' ) );
+		add_action( 'wp_ajax_nopriv_ultp_post_view', array( $this, 'post_view_ajax_callback' ) );
 		add_filter( 'render_block_ultimate-post/table-of-content', array( $this, 'toc_heading_tags' ), 10, 2 );
 		add_filter( 'render_block_core/block', array( $this, 'pattern_shortcodes' ), 10, 2 );
 		add_action( 'after_setup_theme', array( $this, 'add_image_size' ) );
@@ -103,6 +112,7 @@ class ULTP_Initialization {
 		new \ULTP\REST_API();
 		new \ULTP\Options();
 		new \ULTP\Caches();
+		Font_Library::init();
 		new \ULTP\Styles();
 		new \ULTP\Importer();
 		new \ULTP\Dashboard();
@@ -166,18 +176,224 @@ class ULTP_Initialization {
 			return;
 		}
 		global $post;
-		$post_id  = isset( $post->ID ) ? $post->ID : '';
-		$isEnable = apply_filters( 'ultp_view_cookies', true );
-		// add_filter( 'ultp_view_cookies', '__return_false' );
-		$cookies_disable = ultimate_post()->get_setting( 'disable_view_cookies' );
-		if ( $post_id && $isEnable && $cookies_disable != 'yes' ) {
-			$has_cookie = isset( $_COOKIE[ 'ultp_view_' . $post_id ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ 'ultp_view_' . $post_id ] ) ) : false;
-			if ( ! $has_cookie ) {
-				$count = (int) get_post_meta( $post_id, '_ultp_post_views_count', true );
-				update_post_meta( $post_id, '_ultp_post_views_count', $count ? (int) $count + 1 : 1 );
-				setcookie( 'ultp_view_' . $post_id, 1, time() + 86400, COOKIEPATH ); // 1 days cookies
-			}
+		$post_id = isset( $post->ID ) ? $post->ID : '';
+		if ( ! $post_id || ! $this->is_post_view_counting_enabled() ) {
+			return;
 		}
+
+		/**
+		 * Count post views in the browser instead of while PHP builds the page.
+		 *
+		 * A script on the page (an amp-pixel on AMP pages) sends the view to admin-ajax.php, so the
+		 * page response carries no Set-Cookie header and page caches (SiteGround, Varnish, ...) can
+		 * store it. Return false to go back to the server-side counter, which sets the cookie from
+		 * PHP and makes those caches skip the page.
+		 *
+		 * @since 5.2.8
+		 * @param bool $use_js  Whether to count views in the browser. Default true.
+		 * @param int  $post_id The post being viewed.
+		 */
+		if ( apply_filters( 'ultp_view_count_js', true, $post_id ) ) {
+			$this->view_count_post_id = (int) $post_id;
+			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_post_view_counter' ) );
+			add_action( 'wp_footer', array( $this, 'print_post_view_counter' ), 5 );
+			return;
+		}
+
+		$has_cookie = isset( $_COOKIE[ 'ultp_view_' . $post_id ] ) ? sanitize_text_field( wp_unslash( $_COOKIE[ 'ultp_view_' . $post_id ] ) ) : false;
+		if ( ! $has_cookie ) {
+			$this->increase_post_view_count( $post_id );
+			setcookie( 'ultp_view_' . $post_id, 1, time() + 86400, COOKIEPATH ); // 1 days cookies
+		}
+	}
+
+	/**
+	 * Whether post views are counted: on unless the "Disable Post View Cookies" setting or the
+	 * `ultp_view_cookies` filter turns them off.
+	 *
+	 * @since 5.2.8
+	 * @return bool
+	 */
+	private function is_post_view_counting_enabled() {
+		// add_filter( 'ultp_view_cookies', '__return_false' );
+		$is_enable       = apply_filters( 'ultp_view_cookies', true );
+		$cookies_disable = ultimate_post()->get_setting( 'disable_view_cookies' );
+		return $is_enable && 'yes' !== $cookies_disable;
+	}
+
+	/**
+	 * Add one view to a post.
+	 *
+	 * The database adds the 1 itself, so views that arrive at the same moment are all kept: reading
+	 * the count in PHP and saving count + 1 lost some of them. Only the first view of a post adds the
+	 * meta row; if another request added it a moment earlier, this view is added to that row.
+	 *
+	 * @since 5.2.8
+	 * @param int $post_id The post ID.
+	 * @return void
+	 */
+	private function increase_post_view_count( $post_id ) {
+		global $wpdb;
+		$post_id = (int) $post_id;
+		$key     = '_ultp_post_views_count';
+		$sql     = "UPDATE {$wpdb->postmeta} SET meta_value = CAST(meta_value AS UNSIGNED) + 1 WHERE post_id = %d AND meta_key = %s";
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- atomic counter; the post meta cache is cleared below.
+		$updated = $wpdb->query( $wpdb->prepare( $sql, $post_id, $key ) );
+		if ( ! $updated && ! add_post_meta( $post_id, $key, 1, true ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- as above.
+			$wpdb->query( $wpdb->prepare( $sql, $post_id, $key ) );
+		}
+		wp_cache_delete( $post_id, 'post_meta' );
+	}
+
+	/**
+	 * Whether the current request is an AMP page (official AMP plugin).
+	 *
+	 * @since 5.2.8
+	 * @return bool
+	 */
+	private function is_amp_request() {
+		if ( function_exists( 'amp_is_request' ) ) {
+			return (bool) amp_is_request();
+		}
+		return function_exists( 'is_amp_endpoint' ) && is_amp_endpoint();
+	}
+
+	/**
+	 * Load the view counter script on the post being viewed (not on AMP pages, which allow no
+	 * custom scripts: they get the pixel from print_post_view_counter()).
+	 *
+	 * @since 5.2.8
+	 * @return void
+	 */
+	public function enqueue_post_view_counter() {
+		if ( ! $this->view_count_post_id || $this->is_amp_request() ) {
+			return;
+		}
+		wp_enqueue_script( 'ultp-post-view', ULTP_URL . 'assets/js/ultp-post-view.js', array(), ULTP_VER, true );
+		add_filter( 'script_loader_tag', array( $this, 'post_view_script_tag' ), 10, 2 );
+		// WP Rocket "Delay JavaScript execution" and LiteSpeed "Load JS Deferred": the view is sent on load.
+		add_filter( 'rocket_delay_js_exclusions', array( $this, 'post_view_script_exclusion' ) );
+		add_filter( 'litespeed_optm_js_defer_exc', array( $this, 'post_view_script_exclusion' ) );
+	}
+
+	/**
+	 * Mark the counter script so script optimizers run it on page load instead of delaying it until
+	 * the visitor scrolls or clicks: Cloudflare Rocket Loader (data-cfasync), LiteSpeed Cache
+	 * (data-no-optimize, data-no-defer), WP Rocket (nowprocket), Google PageSpeed
+	 * (data-pagespeed-no-defer).
+	 *
+	 * @since 5.2.8
+	 * @param string $tag    The script tag.
+	 * @param string $handle The script handle.
+	 * @return string
+	 */
+	public function post_view_script_tag( $tag, $handle ) {
+		if ( 'ultp-post-view' !== $handle ) {
+			return $tag;
+		}
+		return str_replace( '<script ', '<script data-cfasync="false" data-no-optimize="1" data-no-defer="1" nowprocket data-pagespeed-no-defer ', $tag );
+	}
+
+	/**
+	 * Add the counter script to an optimizer's list of scripts it must not delay.
+	 *
+	 * @since 5.2.8
+	 * @param array $exclusions Patterns the optimizer leaves alone.
+	 * @return array
+	 */
+	public function post_view_script_exclusion( $exclusions ) {
+		$exclusions   = is_array( $exclusions ) ? $exclusions : array();
+		$exclusions[] = 'ultp-post-view';
+		return $exclusions;
+	}
+
+	/**
+	 * Print what the counter needs in the footer: on normal pages a hidden element holding the post
+	 * ID and URLs for ultp-post-view.js (no inline script, so a Content Security Policy that blocks
+	 * inline scripts does not stop it); on AMP pages an amp-pixel that sends the view.
+	 *
+	 * @since 5.2.8
+	 * @return void
+	 */
+	public function print_post_view_counter() {
+		if ( ! $this->view_count_post_id ) {
+			return;
+		}
+		$ajax_url = admin_url( 'admin-ajax.php' );
+		if ( $this->is_amp_request() ) {
+			$pixel = add_query_arg(
+				array(
+					'action'  => 'ultp_post_view',
+					'post_id' => $this->view_count_post_id,
+				),
+				$ajax_url
+			);
+			echo '<amp-pixel src="' . esc_url( $pixel ) . '" layout="nodisplay"></amp-pixel>';
+			return;
+		}
+		printf(
+			'<span id="ultp-post-view" data-post="%1$d" data-url="%2$s" data-path="%3$s" hidden></span>',
+			(int) $this->view_count_post_id,
+			esc_url( $ajax_url ),
+			esc_attr( COOKIEPATH ? COOKIEPATH : '/' )
+		);
+	}
+
+	/**
+	 * Count one view of a post, sent by the counter script (POST) or the AMP pixel (GET).
+	 *
+	 * Open to every visitor without a nonce on purpose: the page holding the counter is usually
+	 * served from a page cache, where a nonce would be stale, and any visitor of a public post
+	 * could always add a view by loading the page.
+	 *
+	 * Counted: published posts the public can see, and private posts the logged-in visitor may
+	 * read. Not counted: pages, drafts, previews and anything the visitor cannot read.
+	 *
+	 * The script keeps its own 24-hour record in the browser. The AMP pixel cannot, so for it this
+	 * response checks and sets the `ultp_view_<post ID>` cookie; this response is never cached.
+	 *
+	 * @since 5.2.8
+	 * @return void
+	 */
+	public function post_view_ajax_callback() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public view counter, see the doc block.
+		$post_id = isset( $_REQUEST['post_id'] ) ? absint( wp_unslash( $_REQUEST['post_id'] ) ) : 0;
+		$post    = $post_id ? get_post( $post_id ) : null;
+		if ( ! $post || 'page' === $post->post_type || ! is_post_type_viewable( $post->post_type ) ) {
+			wp_send_json_error( null, 404 );
+		}
+		$readable = is_post_publicly_viewable( $post )
+			|| ( 'private' === $post->post_status && current_user_can( 'read_post', $post->ID ) );
+		if ( ! $readable ) {
+			wp_send_json_error( null, 404 );
+		}
+		if ( ! $this->is_post_view_counting_enabled() ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$is_pixel = isset( $_SERVER['REQUEST_METHOD'] ) && 'GET' === $_SERVER['REQUEST_METHOD'];
+		if ( $is_pixel ) {
+			$name = 'ultp_view_' . $post->ID;
+			if ( isset( $_COOKIE[ $name ] ) ) {
+				wp_send_json_success();
+			}
+			setcookie(
+				$name,
+				'1',
+				array(
+					'expires'  => time() + 86400,
+					'path'     => COOKIEPATH ? COOKIEPATH : '/',
+					'secure'   => is_ssl(),
+					// AMP pages are often shown from an AMP cache on another domain.
+					'samesite' => is_ssl() ? 'None' : 'Lax',
+				)
+			);
+		}
+
+		$this->increase_post_view_count( $post->ID );
+		wp_send_json_success();
 	}
 
 	/**
@@ -379,6 +595,8 @@ class ULTP_Initialization {
 						'home_url'          => home_url(),
 						'generalDiscount'   => get_transient( 'ultp_generalDiscount' ),
 						'helloBar'          => Notice::get_hellobar_config(),
+						'library_fonts'     => Font_Library::editor_fonts(),
+						'theme_fonts'       => Font_Library::editor_theme_fonts(),
 					),
 					Xpo::get_wow_products_details()
 				)
@@ -480,6 +698,8 @@ class ULTP_Initialization {
 				'dark_logo'          => get_option( 'ultp_site_dark_logo' ) ? get_option( 'ultp_site_dark_logo' ) : false,
 				'builder_url'        => admin_url( 'admin.php?page=ultp-settings#builder' ),
 				'custom_fonts'       => $custom_fonts,
+				'library_fonts'      => Font_Library::editor_fonts(),
+				'theme_fonts'        => Font_Library::editor_theme_fonts(),
 				'editor_api'         => ULTP_EDITOR_API,
 				'block_style_api'    => ULTP_BLOCK_STYLE_API,
 				'plugins_url'        => admin_url( 'plugins.php' ),
